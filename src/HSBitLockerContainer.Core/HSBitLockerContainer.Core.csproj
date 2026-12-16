@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Container-Logik ohne Oberfläche: virtuelle Datenträger, Formatieren, BitLocker, Schlüssel, Protokoll -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>HSBitLockerContainer.Core</AssemblyName>
+    <AssemblyTitle>HS-BitLockerContainer – Container-Logik</AssemblyTitle>
+    <Description>Gemeinsame Logik von HS-BitLockerContainer.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Management" />
+    <InternalsVisibleTo Include="HSBitLockerContainer.Tests" />
+  </ItemGroup>
+
+  <!-- Sprachwahl aus dem HubeSoft-Design: hier übersetzt, damit auch die Texte der Kernbibliothek sie nutzen -->
+  <ItemGroup>
+    <Compile Include="..\HSBitLockerContainer\Design\Sprache.cs" Link="Sprache.cs" />
+  </ItemGroup>
+
+</Project>

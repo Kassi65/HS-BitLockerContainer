@@ -1,0 +1,304 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Beschreibung" xml:space="preserve"><value>Create, open and close encrypted BitLocker containers on any drive</value></data>
+  <data name="Menu_Datei" xml:space="preserve"><value>&amp;File</value></data>
+  <data name="Menu_Neu" xml:space="preserve"><value>&amp;New container …</value></data>
+  <data name="Menu_Hinzufuegen" xml:space="preserve"><value>Add &amp;existing container …</value></data>
+  <data name="Menu_Beenden" xml:space="preserve"><value>E&amp;xit</value></data>
+  <data name="Menu_Darstellung" xml:space="preserve"><value>&amp;Appearance</value></data>
+  <data name="Menu_Sprache" xml:space="preserve"><value>Lan&amp;guage</value></data>
+  <data name="Menu_Extras" xml:space="preserve"><value>&amp;Tools</value></data>
+  <data name="Menu_Aktualisieren" xml:space="preserve"><value>&amp;Refresh status</value></data>
+  <data name="Menu_LetztesProtokoll" xml:space="preserve"><value>Show &amp;last log</value></data>
+  <data name="Menu_Protokolle" xml:space="preserve"><value>Open log &amp;folder</value></data>
+  <data name="Menu_Hilfe" xml:space="preserve"><value>&amp;Help</value></data>
+  <data name="Menu_Beschreibung" xml:space="preserve"><value>Program &amp;description (GitHub)</value></data>
+  <data name="Menu_Webseite" xml:space="preserve"><value>HubeSoft on the &amp;web (hubesoft.de)</value></data>
+  <data name="Menu_Ueber" xml:space="preserve"><value>A&amp;bout {0} …</value></data>
+  <data name="Menuezeile" xml:space="preserve"><value>Menu bar</value></data>
+  <data name="Ueber_Titel" xml:space="preserve"><value>About {0}</value></data>
+  <data name="Ueber_Text" xml:space="preserve"><value>{0}  version {1} (64-bit)
+{2}
+
+{3}
+Licence text: see LICENSE.txt.
+
+Website: {4}
+
+Open the website in your browser now?</value></data>
+  <data name="Karte_Container" xml:space="preserve"><value>Containers</value></data>
+  <data name="Knopf_Neu" xml:space="preserve"><value>&amp;New container …</value></data>
+  <data name="Knopf_Hinzufuegen" xml:space="preserve"><value>Add e&amp;xisting …</value></data>
+  <data name="Knopf_Entfernen" xml:space="preserve"><value>&amp;Remove from list</value></data>
+  <data name="Spalte_Container" xml:space="preserve"><value>Container file</value></data>
+  <data name="Spalte_Groesse" xml:space="preserve"><value>Size on disk</value></data>
+  <data name="Spalte_Zustand" xml:space="preserve"><value>Status</value></data>
+  <data name="Liste_Name" xml:space="preserve"><value>Containers</value></data>
+  <data name="Liste_Info" xml:space="preserve"><value>Known containers with their status. Enter opens or closes the selected container, Del removes it from the list (the file is kept).</value></data>
+  <data name="Ablage_Haupt" xml:space="preserve"><value>No containers yet</value></data>
+  <data name="Ablage_Unter" xml:space="preserve"><value>Create a new container, drag an existing .vhdx file here or click to select one</value></data>
+  <data name="Ablage_Name" xml:space="preserve"><value>Add existing container – or drag a .vhdx file here</value></data>
+  <data name="Feld_Windows" xml:space="preserve"><value>Windows:</value></data>
+  <data name="Feld_Netzwerk" xml:space="preserve"><value>Network drives:</value></data>
+  <data name="Hinweis_Netzwerk" xml:space="preserve"><value>enter as a UNC path (\\server\share\…) and never open a container on two PCs at the same time</value></data>
+  <data name="Windows_Pruefe" xml:space="preserve"><value>checking …</value></data>
+  <data name="Windows_Kann" xml:space="preserve"><value>{0} – containers can be created, opened and closed</value></data>
+  <data name="Windows_Home" xml:space="preserve"><value>{0} – open and close only; creating requires Windows Pro, Enterprise or Education</value></data>
+  <data name="Windows_KeinBitLocker" xml:space="preserve"><value>{0} – BitLocker is not available</value></data>
+  <data name="Windows_TestModus" xml:space="preserve"><value>(test mode: containers are created without BitLocker)</value></data>
+  <data name="Name_Aktuell" xml:space="preserve"><value>Current step</value></data>
+  <data name="Name_Fortschritt" xml:space="preserve"><value>Progress</value></data>
+  <data name="Name_Zahlpfeile" xml:space="preserve"><value>Increase or decrease value</value></data>
+  <data name="Knopf_Laufwerk" xml:space="preserve"><value>Show &amp;drive</value></data>
+  <data name="Knopf_Oeffnen" xml:space="preserve"><value>&amp;Open</value></data>
+  <data name="Knopf_Schliessen" xml:space="preserve"><value>&amp;Close</value></data>
+  <data name="Knopf_Abbrechen" xml:space="preserve"><value>Canc&amp;el</value></data>
+  <data name="Ein_Eintrag" xml:space="preserve"><value>1 container</value></data>
+  <data name="Eintraege" xml:space="preserve"><value>{0} containers</value></data>
+  <data name="Zustand_Pruefe" xml:space="preserve"><value>checking …</value></data>
+  <data name="Zustand_Geoeffnet" xml:space="preserve"><value>open as drive {0}</value></data>
+  <data name="Zustand_GeoeffnetOhne" xml:space="preserve"><value>open (no drive letter)</value></data>
+  <data name="Zustand_Gesperrt" xml:space="preserve"><value>attached, locked</value></data>
+  <data name="Zustand_Geschlossen" xml:space="preserve"><value>closed</value></data>
+  <data name="Zustand_Fehlt" xml:space="preserve"><value>file not found</value></data>
+  <data name="Zustand_Unbekannt" xml:space="preserve"><value>status unknown</value></data>
+  <data name="Status_Bereit" xml:space="preserve"><value>Ready.</value></data>
+  <data name="Status_Abbruch" xml:space="preserve"><value>Cancelling …</value></data>
+  <data name="Status_Entfernt" xml:space="preserve"><value>Removed from the list. The container file has been kept.</value></data>
+  <data name="Status_Erstelle" xml:space="preserve"><value>Creating {0} …</value></data>
+  <data name="Status_Erstellt" xml:space="preserve"><value>{0} has been created and is open as drive {1}.</value></data>
+  <data name="Status_ErstellenAbgebrochen" xml:space="preserve"><value>Creation cancelled; the incomplete file has been removed.</value></data>
+  <data name="Status_ErstellenFehler" xml:space="preserve"><value>The container could not be created.</value></data>
+  <data name="Status_Oeffne" xml:space="preserve"><value>Opening {0} …</value></data>
+  <data name="Status_Geoeffnet" xml:space="preserve"><value>{0} is open as drive {1}.</value></data>
+  <data name="Status_OeffnenFehler" xml:space="preserve"><value>The container could not be opened.</value></data>
+  <data name="Status_OeffnenAbgebrochen" xml:space="preserve"><value>Opening cancelled.</value></data>
+  <data name="Status_Schliesse" xml:space="preserve"><value>Closing {0} …</value></data>
+  <data name="Status_Geschlossen" xml:space="preserve"><value>{0} has been locked and closed.</value></data>
+  <data name="Status_SchliessenFehler" xml:space="preserve"><value>The container could not be closed.</value></data>
+  <data name="Status_InBenutzung" xml:space="preserve"><value>Not closed: files in the container are still open. Close them and try again.</value></data>
+  <data name="Frage_Erzwingen" xml:space="preserve"><value>Files in {0} are still open.
+
+Close anyway? Unsaved changes in these files will be lost.</value></data>
+  <data name="Frage_OffeneContainer" xml:space="preserve"><value>Containers still open: {0}
+
+Yes: close them now
+No: leave them open (they stay open until you close them or restart Windows)
+Cancel: do not exit the program</value></data>
+  <data name="Meldung_Home" xml:space="preserve"><value>{0} cannot encrypt drives with BitLocker itself; this requires Windows Pro, Enterprise or Education.
+
+This program can still open and close existing containers here.</value></data>
+  <data name="Meldung_KeinBitLocker" xml:space="preserve"><value>BitLocker is not available on {0}. Please check that the BitLocker service is installed and enabled.</value></data>
+  <data name="Meldung_KeinProtokoll" xml:space="preserve"><value>No log has been written yet.</value></data>
+  <data name="Meldung_Kopiert" xml:space="preserve"><value>Copied to the clipboard. Paste it into a safe place and then clear the clipboard.</value></data>
+  <data name="Meldung_Gespeichert" xml:space="preserve"><value>Saved: {0}</value></data>
+  <data name="Hinweis_Protokoll" xml:space="preserve"><value>Details in the log: {0}</value></data>
+  <data name="Dialog_Hinzufuegen" xml:space="preserve"><value>Add existing container</value></data>
+  <data name="Filter_Vhd" xml:space="preserve"><value>Virtual hard disks (*.vhdx, *.vhd)</value></data>
+  <data name="Filter_Vhdx" xml:space="preserve"><value>Virtual hard disk (*.vhdx)</value></data>
+  <data name="Filter_Text" xml:space="preserve"><value>Text file (*.txt)</value></data>
+  <data name="Dialog_Speicherort" xml:space="preserve"><value>Location of the new container</value></data>
+  <data name="Dialog_SchluesselSpeichern" xml:space="preserve"><value>Save recovery key</value></data>
+  <data name="Fehler_KeinAdmin" xml:space="preserve"><value>HS-BitLockerContainer needs administrator rights to attach virtual hard disks and use BitLocker.
+
+Please start the program with “Run as administrator”.</value></data>
+  <data name="Fehler_Erstellen" xml:space="preserve"><value>The container could not be created:
+{0}
+
+The incomplete file has been removed.</value></data>
+  <data name="Fehler_Oeffnen" xml:space="preserve"><value>The container could not be opened:
+{0}</value></data>
+  <data name="Fehler_Schliessen" xml:space="preserve"><value>The container could not be closed:
+{0}</value></data>
+  <data name="Fehler_Oeffnen_Pfad" xml:space="preserve"><value>This cannot be opened:
+{1}
+
+{0}</value></data>
+  <data name="Fehler_Speichern" xml:space="preserve"><value>The file could not be saved:
+{0}
+
+Please choose another location.</value></data>
+  <data name="Fehler_Drucken" xml:space="preserve"><value>Printing failed:
+{0}</value></data>
+  <data name="Fehler_VhdAnlegen" xml:space="preserve"><value>Windows could not create the virtual hard disk: {0} ({1})</value></data>
+  <data name="Fehler_VhdAnhaengen" xml:space="preserve"><value>Windows could not attach the virtual hard disk: {0} ({1})</value></data>
+  <data name="Fehler_VhdAbhaengen" xml:space="preserve"><value>Windows could not detach the virtual hard disk: {0} ({1})</value></data>
+  <data name="Fehler_DateiInBenutzung" xml:space="preserve"><value>The container file is in use – it may be open on another PC or in another program.</value></data>
+  <data name="Fehler_DateiFehlt" xml:space="preserve"><value>The container file was not found. Please check the path (is the network drive connected?).</value></data>
+  <data name="Fehler_DateiVorhanden" xml:space="preserve"><value>A file with this name already exists.</value></data>
+  <data name="Fehler_KeinPlatz" xml:space="preserve"><value>There is not enough free space on the drive.</value></data>
+  <data name="Fehler_KeineDatentraegernummer" xml:space="preserve"><value>Windows did not report a disk number for the attached container.</value></data>
+  <data name="Fehler_KeinVolume" xml:space="preserve"><value>No data partition was found in the container.</value></data>
+  <data name="Fehler_Online" xml:space="preserve"><value>The disk could not be brought online: {0} (code {1})</value></data>
+  <data name="Fehler_Initialisieren" xml:space="preserve"><value>The disk could not be initialised: {0} (code {1})</value></data>
+  <data name="Fehler_Partition" xml:space="preserve"><value>The partition could not be created: {0} (code {1})</value></data>
+  <data name="Fehler_Formatieren" xml:space="preserve"><value>Formatting failed: {0} (code {1})</value></data>
+  <data name="Fehler_Laufwerksbuchstabe" xml:space="preserve"><value>No drive letter could be assigned (are all letters in use?): {0} (code {1})</value></data>
+  <data name="Fehler_BitLockerVolume" xml:space="preserve"><value>BitLocker does not recognise the container’s drive.</value></data>
+  <data name="Fehler_Wiederherstellungsschluessel" xml:space="preserve"><value>The recovery key could not be created: {0} ({1})</value></data>
+  <data name="Fehler_Zugangscode" xml:space="preserve"><value>The access code could not be set (does a group policy require a different length or complexity?): {0} ({1})</value></data>
+  <data name="Fehler_Verschluesseln" xml:space="preserve"><value>Encryption failed: {0} ({1})</value></data>
+  <data name="Fehler_KeinFortschritt" xml:space="preserve"><value>BitLocker did not start encrypting.</value></data>
+  <data name="Fehler_Entsperren" xml:space="preserve"><value>Unlocking failed: {0} ({1})</value></data>
+  <data name="Fehler_Sperren" xml:space="preserve"><value>Locking failed: {0} ({1})</value></data>
+  <data name="Fehler_Status" xml:space="preserve"><value>The BitLocker status could not be read: {0} ({1})</value></data>
+  <data name="Pruefung_PfadUngueltig" xml:space="preserve"><value>Please enter a complete path for the container file, e.g. D:\Containers\Vault.vhdx.</value></data>
+  <data name="Pruefung_OrdnerFehlt" xml:space="preserve"><value>The folder “{0}” does not exist or cannot be reached. For network drives please enter the UNC path (\\server\share\…).</value></data>
+  <data name="Pruefung_DateiVorhanden" xml:space="preserve"><value>“{0}” already exists. Please choose another name – an existing file is never overwritten.</value></data>
+  <data name="Pruefung_Groesse" xml:space="preserve"><value>The size must be between {0} and {1} GB.</value></data>
+  <data name="Pruefung_PlatzFest" xml:space="preserve"><value>Only {0} are free at the location – not enough for a container of fixed size.</value></data>
+  <data name="Pruefung_PlatzDynamisch" xml:space="preserve"><value>Only {0} are free at the location. The dynamic container can be created, but it cannot grow to its full size.</value></data>
+  <data name="Pruefung_Fat32" xml:space="preserve"><value>The location is formatted with FAT32, which allows files of at most 4 GB. Please choose a size below 4 GB or another drive.</value></data>
+  <data name="Pruefung_Laufwerksbuchstabe" xml:space="preserve"><value>The location is a network drive letter. Programs with administrator rights often cannot see such letters – if problems occur, use the UNC path (\\server\share\…).</value></data>
+  <data name="Pruefung_Netzwerk" xml:space="preserve"><value>The container will be stored on the network. On some NAS devices (e.g. FRITZ!Box) only containers of fixed size work. Never open the container on two PCs at the same time – this can destroy its contents.</value></data>
+  <data name="Pruefung_CodeLeer" xml:space="preserve"><value>Please enter an access code.</value></data>
+  <data name="Pruefung_CodeKurz" xml:space="preserve"><value>The access code must be at least {0} characters long.</value></data>
+  <data name="Pruefung_CodeLang" xml:space="preserve"><value>The access code may be at most {1} characters long.</value></data>
+  <data name="Pruefung_CodeZeichen" xml:space="preserve"><value>The access code must not contain control characters.</value></data>
+  <data name="Pruefung_CodeUngleich" xml:space="preserve"><value>The two entries of the access code do not match.</value></data>
+  <data name="Pruefung_CodeLeerEingabe" xml:space="preserve"><value>Please enter the access code.</value></data>
+  <data name="Pruefung_SchluesselFormat" xml:space="preserve"><value>This is not a valid recovery key. It consists of 48 digits in 8 groups of 6, e.g. 111111-222222-…</value></data>
+  <data name="Pruefung_SchluesselImContainer" xml:space="preserve"><value>The key file must not be saved inside the container – it would be locked together with it.</value></data>
+  <data name="Pruefung_SchluesselGleichesLaufwerk" xml:space="preserve"><value>The key file would be on the same drive as the container file, so anyone who has this drive would have both. Better: a separately kept USB stick, a password manager or a printout.</value></data>
+  <data name="Frage_TrotzdemErstellen" xml:space="preserve"><value>Create the container anyway?</value></data>
+  <data name="Frage_TrotzdemSpeichern" xml:space="preserve"><value>Save here anyway?</value></data>
+  <data name="Frage_SchluesselNichtGesichert" xml:space="preserve"><value>You have not confirmed that the recovery key is kept in a safe place. Without the access code and the recovery key, the data in the container cannot be recovered.
+
+Close anyway?</value></data>
+  <data name="Neu_Titel" xml:space="preserve"><value>New container</value></data>
+  <data name="Neu_Speicherort" xml:space="preserve"><value>&amp;Location:</value></data>
+  <data name="Neu_Speicherort_Name" xml:space="preserve"><value>Location of the container file</value></data>
+  <data name="Knopf_Durchsuchen" xml:space="preserve"><value>B&amp;rowse …</value></data>
+  <data name="Neu_Durchsuchen_Name" xml:space="preserve"><value>Choose location</value></data>
+  <data name="Neu_Groesse" xml:space="preserve"><value>&amp;Size (GB):</value></data>
+  <data name="Neu_Groesse_Name" xml:space="preserve"><value>Size in gigabytes</value></data>
+  <data name="Hinweis_Groesse" xml:space="preserve"><value>1 GB to 64 TB</value></data>
+  <data name="Hinweis_GroesseFrei" xml:space="preserve"><value>free at the location: {0}</value></data>
+  <data name="Neu_Art" xml:space="preserve"><value>Type:</value></data>
+  <data name="Art_DynamischLang" xml:space="preserve"><value>&amp;dynamic (grows with the content)</value></data>
+  <data name="Art_FestLang" xml:space="preserve"><value>fi&amp;xed size (takes up all the space at once)</value></data>
+  <data name="Art_Dynamisch" xml:space="preserve"><value>dynamic</value></data>
+  <data name="Art_Fest" xml:space="preserve"><value>fixed size</value></data>
+  <data name="Neu_Dateisystem" xml:space="preserve"><value>File s&amp;ystem:</value></data>
+  <data name="Neu_Dateisystem_Name" xml:space="preserve"><value>File system</value></data>
+  <data name="Hinweis_Dateisystem" xml:space="preserve"><value>NTFS recommended; exFAT only if required</value></data>
+  <data name="Neu_Verschluesselung" xml:space="preserve"><value>E&amp;ncryption:</value></data>
+  <data name="Neu_Verschluesselung_Name" xml:space="preserve"><value>Encryption method</value></data>
+  <data name="Hinweis_Verschluesselung" xml:space="preserve"><value>XTS-AES 256 recommended; AES-CBC only for Windows 7 and 8</value></data>
+  <data name="Neu_Zugangscode" xml:space="preserve"><value>Access code:</value></data>
+  <data name="Code_Erzeugen" xml:space="preserve"><value>&amp;generate (recommended)</value></data>
+  <data name="Code_Eigen" xml:space="preserve"><value>choose my o&amp;wn</value></data>
+  <data name="Neu_EigenerCode" xml:space="preserve"><value>Own &amp;code:</value></data>
+  <data name="Neu_EigenerCode_Name" xml:space="preserve"><value>Own access code</value></data>
+  <data name="Code_Anzeigen" xml:space="preserve"><value>Show c&amp;haracters</value></data>
+  <data name="Code_AnzeigenKurz" xml:space="preserve"><value>Show c&amp;haracters</value></data>
+  <data name="Neu_Wiederholen" xml:space="preserve"><value>Re&amp;peat:</value></data>
+  <data name="Neu_Wiederholen_Name" xml:space="preserve"><value>Repeat access code</value></data>
+  <data name="Hinweis_Code" xml:space="preserve"><value>at least {0} characters; long passphrases are safest</value></data>
+  <data name="Hinweis_NetzwerkDialog" xml:space="preserve"><value>Network location: on some NAS devices (e.g. FRITZ!Box) only “fixed size” works; never open the container on two PCs at the same time.</value></data>
+  <data name="Hinweis_Laufwerksbuchstabe" xml:space="preserve"><value>Better use the UNC path (\\server\share\…) instead of the drive letter.</value></data>
+  <data name="Hinweis_Fest" xml:space="preserve"><value>Fixed size: creating takes longer because Windows writes the whole file.</value></data>
+  <data name="Knopf_AbbrechenDialog" xml:space="preserve"><value>C&amp;ancel</value></data>
+  <data name="Knopf_Erstellen" xml:space="preserve"><value>Cr&amp;eate</value></data>
+  <data name="Vorgabe_Dateiname" xml:space="preserve"><value>Vault</value></data>
+  <data name="Ergebnis_Titel" xml:space="preserve"><value>Container created – keep the key safe</value></data>
+  <data name="Ergebnis_Text" xml:space="preserve"><value>The container has been created and is open as drive {0}. Keep the recovery key and the access code in a safe place, separately from the container. Without them nobody – not even HubeSoft – can recover the data.</value></data>
+  <data name="Ergebnis_TextOhne" xml:space="preserve"><value>Test mode: the container has been created WITHOUT BitLocker and is open as drive {0}.</value></data>
+  <data name="Ergebnis_Container" xml:space="preserve"><value>Container:</value></data>
+  <data name="Ergebnis_Schluessel" xml:space="preserve"><value>&amp;Recovery key:</value></data>
+  <data name="Ergebnis_Schluessel_Name" xml:space="preserve"><value>Recovery key (48 digits)</value></data>
+  <data name="Ergebnis_Kennung" xml:space="preserve"><value>Key ID:</value></data>
+  <data name="Ergebnis_Code" xml:space="preserve"><value>Access &amp;code:</value></data>
+  <data name="Ergebnis_Code_Name" xml:space="preserve"><value>Access code</value></data>
+  <data name="Ergebnis_CodeErzeugt" xml:space="preserve"><value>generated – note it down exactly, including the hyphens</value></data>
+  <data name="Ergebnis_CodeEigen" xml:space="preserve"><value>chosen by you – not shown again</value></data>
+  <data name="Ergebnis_CodeAufnehmen" xml:space="preserve"><value>&amp;Include the access code in the file, printout and copy</value></data>
+  <data name="Ergebnis_CodeAufnehmen_Info" xml:space="preserve"><value>Safer: keep the access code and the recovery key separately.</value></data>
+  <data name="Knopf_KopierenSchluessel" xml:space="preserve"><value>Cop&amp;y</value></data>
+  <data name="Knopf_Speichern" xml:space="preserve"><value>&amp;Save …</value></data>
+  <data name="Knopf_Drucken" xml:space="preserve"><value>&amp;Print …</value></data>
+  <data name="Ergebnis_Gesichert" xml:space="preserve"><value>I have &amp;kept the recovery key in a safe place</value></data>
+  <data name="Knopf_Fertig" xml:space="preserve"><value>&amp;Done</value></data>
+  <data name="Entsperren_Titel" xml:space="preserve"><value>Unlock container</value></data>
+  <data name="Entsperren_Text" xml:space="preserve"><value>{0} is protected with BitLocker. Please enter the access code or the recovery key.</value></data>
+  <data name="Entsperren_Mit" xml:space="preserve"><value>Unlock with:</value></data>
+  <data name="Entsperren_Code" xml:space="preserve"><value>Access &amp;code</value></data>
+  <data name="Entsperren_Schluessel" xml:space="preserve"><value>&amp;Recovery key</value></data>
+  <data name="Entsperren_Eingabe" xml:space="preserve"><value>&amp;Input:</value></data>
+  <data name="Entsperren_Code_Name" xml:space="preserve"><value>Access code</value></data>
+  <data name="Entsperren_Schluessel_Name" xml:space="preserve"><value>Recovery key</value></data>
+  <data name="Hinweis_CodeEingabe" xml:space="preserve"><value>the access code generated or chosen when the container was created</value></data>
+  <data name="Hinweis_Schluesselformat" xml:space="preserve"><value>48 digits; hyphens and spaces are optional</value></data>
+  <data name="Knopf_Entsperren" xml:space="preserve"><value>&amp;Unlock</value></data>
+  <data name="Entsperren_FalscherCode" xml:space="preserve"><value>The access code is not correct. Please try again (upper and lower case matter).</value></data>
+  <data name="Entsperren_FalscherSchluessel" xml:space="preserve"><value>The recovery key does not match this container.</value></data>
+  <data name="Schluessel_Titel" xml:space="preserve"><value>BitLocker recovery key – HS-BitLockerContainer</value></data>
+  <data name="Schluessel_Container" xml:space="preserve"><value>Container file</value></data>
+  <data name="Schluessel_Erstellt" xml:space="preserve"><value>Created</value></data>
+  <data name="Schluessel_Kennung" xml:space="preserve"><value>Key ID</value></data>
+  <data name="Schluessel_Schluessel" xml:space="preserve"><value>Recovery key</value></data>
+  <data name="Schluessel_Code" xml:space="preserve"><value>Access code</value></data>
+  <data name="Schluessel_Hinweis" xml:space="preserve"><value>How to open the container:
+  • with HS-BitLockerContainer: select it in the list and choose “Open”, or
+  • without the program: double-click the .vhdx file in Explorer, open the new drive and enter the access code.
+If the access code has been forgotten, choose “More options” → “Enter recovery key” and type the 48-digit key above.
+
+Keep this document in a safe place, separately from the container.</value></data>
+  <data name="Schluessel_Fuss" xml:space="preserve"><value>Created with {0} {1} – {2}</value></data>
+  <data name="Schluessel_Dateiname" xml:space="preserve"><value>{0} – recovery key.txt</value></data>
+  <data name="Schritt_Anlegen" xml:space="preserve"><value>Creating the virtual hard disk …</value></data>
+  <data name="Schritt_Anhaengen" xml:space="preserve"><value>Attaching the virtual hard disk …</value></data>
+  <data name="Schritt_Formatieren" xml:space="preserve"><value>Partitioning and formatting …</value></data>
+  <data name="Schritt_Verschluesseln" xml:space="preserve"><value>Encrypting with BitLocker …</value></data>
+  <data name="Schritt_Fertig" xml:space="preserve"><value>Done.</value></data>
+  <data name="Schritt_Abhaengen" xml:space="preserve"><value>Detaching the virtual hard disk …</value></data>
+  <data name="Log_Titel" xml:space="preserve"><value>{0} {1} – log</value></data>
+  <data name="Log_Vorgang" xml:space="preserve"><value>Operation</value></data>
+  <data name="Log_Op_Erstellen" xml:space="preserve"><value>create container</value></data>
+  <data name="Log_Op_Oeffnen" xml:space="preserve"><value>open container</value></data>
+  <data name="Log_Op_Schliessen" xml:space="preserve"><value>close container</value></data>
+  <data name="Log_Container" xml:space="preserve"><value>Container</value></data>
+  <data name="Log_Windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Log_Gestartet" xml:space="preserve"><value>Started</value></data>
+  <data name="Log_Beendet" xml:space="preserve"><value>Finished</value></data>
+  <data name="Log_Dauer" xml:space="preserve"><value>Duration</value></data>
+  <data name="Log_Groesse" xml:space="preserve"><value>Size</value></data>
+  <data name="Log_Dateisystem" xml:space="preserve"><value>File system</value></data>
+  <data name="Log_Verfahren" xml:space="preserve"><value>Encryption</value></data>
+  <data name="Log_Codeherkunft" xml:space="preserve"><value>Access code</value></data>
+  <data name="Log_CodeErzeugt" xml:space="preserve"><value>generated by the program (not logged)</value></data>
+  <data name="Log_CodeEigen" xml:space="preserve"><value>chosen by the user (not logged)</value></data>
+  <data name="Log_Speicherort" xml:space="preserve"><value>Location</value></data>
+  <data name="Log_Netzwerk" xml:space="preserve"><value>network</value></data>
+  <data name="Log_OhneBitLocker" xml:space="preserve"><value>without BitLocker</value></data>
+  <data name="Log_Schritte" xml:space="preserve"><value>Steps:</value></data>
+  <data name="Log_Datentraeger" xml:space="preserve"><value>Attached as disk {0}.</value></data>
+  <data name="Log_Laufwerk" xml:space="preserve"><value>Drive letter: {0}</value></data>
+  <data name="Log_Schluesselkennung" xml:space="preserve"><value>Recovery key created, ID {0} (the key itself is not logged).</value></data>
+  <data name="Log_Aufgeraeumt" xml:space="preserve"><value>Incomplete container removed.</value></data>
+  <data name="Log_AufraeumenFehler" xml:space="preserve"><value>Clean-up failed: {0}</value></data>
+  <data name="Log_Gesperrt" xml:space="preserve"><value>Drive is locked with BitLocker.</value></data>
+  <data name="Log_Entsperrt" xml:space="preserve"><value>Drive is unlocked.</value></data>
+  <data name="Log_EntsperrenCode" xml:space="preserve"><value>Unlocking with access code …</value></data>
+  <data name="Log_EntsperrenSchluessel" xml:space="preserve"><value>Unlocking with recovery key …</value></data>
+  <data name="Log_FalscherCode" xml:space="preserve"><value>Wrong access code or recovery key.</value></data>
+  <data name="Log_Abgehaengt" xml:space="preserve"><value>Opening cancelled; disk detached again.</value></data>
+  <data name="Log_NichtAngehaengt" xml:space="preserve"><value>The container was not attached.</value></data>
+  <data name="Log_Sperren" xml:space="preserve"><value>Locking with BitLocker …</value></data>
+  <data name="Log_SperrenErzwungen" xml:space="preserve"><value>Locking with BitLocker (forced, files were open) …</value></data>
+  <data name="Log_InBenutzung" xml:space="preserve"><value>Files in the container are still open – not closed.</value></data>
+  <data name="Log_Ergebnis" xml:space="preserve"><value>Result: {0}</value></data>
+  <data name="Log_Ausgang_Laeuft" xml:space="preserve"><value>incomplete</value></data>
+  <data name="Log_Ausgang_Erfolgreich" xml:space="preserve"><value>successful</value></data>
+  <data name="Log_Ausgang_Fehler" xml:space="preserve"><value>error</value></data>
+  <data name="Log_Ausgang_Abgebrochen" xml:space="preserve"><value>cancelled</value></data>
+  <data name="Log_KeineGeheimnisse" xml:space="preserve"><value>This log never contains the access code or the recovery key.</value></data>
+  <data name="Fehler_Edition" xml:space="preserve"><value>{0} does not support this BitLocker function. Creating containers requires Windows Pro, Enterprise or Education.</value></data>
+  <data name="Fehler_NetzDynamisch" xml:space="preserve"><value>This network location does not support dynamic containers. Please choose “fixed size”.
+
+Details: {0}</value></data>
+</root>

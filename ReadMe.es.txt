@@ -1,0 +1,107 @@
+﻿HS-BitLockerContainer 0.9.0
+===========================
+HubeSoft – Licencia MIT – https://hubesoft.de
+
+Crear, abrir y cerrar contenedores cifrados con BitLocker en cualquier
+unidad.
+
+Un contenedor es un único archivo (.vhdx) en un SSD, una memoria USB o
+una unidad de red. Solo se cifra el contenido de este archivo, no la
+unidad completa. Una vez abierto, el contenedor aparece como una unidad
+propia en el Explorador.
+
+VERSIÓN PRELIMINAR: la versión 0.9.0 solo se ha probado en Windows 11
+Home. Allí no es posible cifrar ni desbloquear con BitLocker, por lo que
+esta parte aún no se ha probado. Haga además una copia de seguridad de
+los datos importantes.
+
+Requisitos
+----------
+- Windows 10 u 11 (64 bits).
+- Derechos de administrador: conectar contenedores y BitLocker los
+  requieren. Windows pide confirmación en cada inicio.
+- Para CREAR contenedores cifrados: Windows Pro, Enterprise o Education.
+  Windows Home no puede crear contenedores BitLocker; en ese caso el
+  programa muestra un aviso.
+
+Instalación
+-----------
+Con el instalador (recomendado):
+  Ejecute HS-BitLockerContainer_Setup.exe y siga el asistente.
+  Se instala para todos los usuarios en "Archivos de programa" (con
+  derechos de administrador, porque el propio programa se ejecuta con
+  ellos). Desinstalar en Configuración de Windows > Aplicaciones.
+
+Nota sobre Windows SmartScreen:
+  El programa y el instalador no están firmados digitalmente. Por eso,
+  al iniciarlo por primera vez, Windows puede mostrar "Windows protegió
+  su PC" o "Editor desconocido". Inicie con "Más información" >
+  "Ejecutar de todas formas".
+
+Sin instalación (portátil):
+  Descomprima el archivo ZIP y haga doble clic en
+  HS-BitLockerContainer.exe. Es preferible colocar la carpeta en un
+  lugar donde solo los administradores puedan escribir.
+
+Uso
+---
+1. "Nuevo contenedor …": elija ubicación y tamaño, además del tipo
+   (dinámico o tamaño fijo), el sistema de archivos (NTFS o exFAT) y el
+   cifrado (por defecto XTS-AES de 256 bits).
+2. Código de acceso: dejar que se genere (recomendado) o elegirlo usted
+   mismo (de 8 a 256 caracteres).
+3. Tras crearlo, el programa muestra el código de acceso y la clave de
+   recuperación de 48 dígitos. Cópielos, guárdelos como archivo de
+   texto o imprímalos y consérvelos en un lugar seguro – NO dentro del
+   propio contenedor. Sin código ni clave, los datos se pierden.
+4. A continuación, el nuevo contenedor queda abierto como unidad.
+   "Cerrar" lo bloquea y lo desconecta.
+5. "Abrir" conecta un contenedor de la lista y pide el código de acceso
+   o la clave de recuperación.
+6. "Añadir existente …" agrega un archivo .vhdx a la lista; también se
+   puede arrastrar a la ventana.
+
+Unidades de red
+---------------
+Es posible usar contenedores en unidades de red. Algunos almacenamientos
+de red (p. ej. el NAS de una FRITZ!Box) solo admiten contenedores de
+tamaño fijo. Mientras el contenedor esté abierto, la conexión de red debe
+mantenerse.
+
+Registro
+--------
+Cada operación (crear, abrir, cerrar) se registra en
+  %LOCALAPPDATA%\HubeSoft\HS-BitLockerContainer\Protokolle
+El registro no contiene ni el código de acceso ni la clave de
+recuperación, solo el ID de la clave. El menú "Herramientas" abre el
+último registro y la carpeta. Se conservan los últimos 200 registros.
+
+Notas
+-----
+- Menú "Idioma": "Como Windows" (por defecto) sigue el idioma de
+  visualización de Windows (alemán, inglés, español o francés; si no,
+  inglés). El parámetro de inicio /lang:de, /lang:en, /lang:es o
+  /lang:fr solo se aplica a ese inicio.
+- Menú "Apariencia": "Sistema" (por defecto) sigue el modo de aplicación
+  claro/oscuro de Windows; alternativamente siempre "Claro" u "Oscuro".
+  La selección y la lista de contenedores se guardan en
+  %APPDATA%\HubeSoft\HS-BitLockerContainer\einstellungen.ini
+- Al salir, el programa pregunta si se deben cerrar los contenedores
+  abiertos.
+- Uso con teclado: Alt muestra las teclas de acceso; Tab cambia de
+  campo.
+- Accesibilidad: la fuente sigue el ajuste "Tamaño del texto" de Windows
+  (al menos 10 pt), todos los textos cumplen el contraste mínimo de
+  WCAG 2.1 AA y los mensajes de estado se anuncian a los lectores de
+  pantalla. Un tema de contraste de Windows se aplica automáticamente.
+
+Licencia
+--------
+HS-BitLockerContainer es gratuito: Licencia MIT, Copyright (c) 2026
+HubeSoft (ver LICENSE.txt).
+
+Sitio web: https://hubesoft.de
+
+Versiones
+---------
+0.9.0  Primera versión preliminar en alemán, inglés, español y francés.

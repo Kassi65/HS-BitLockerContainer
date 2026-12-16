@@ -1,0 +1,304 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Beschreibung" xml:space="preserve"><value>Verschlüsselte BitLocker-Container auf beliebigen Laufwerken erstellen, öffnen und schließen</value></data>
+  <data name="Menu_Datei" xml:space="preserve"><value>&amp;Datei</value></data>
+  <data name="Menu_Neu" xml:space="preserve"><value>&amp;Neuer Container …</value></data>
+  <data name="Menu_Hinzufuegen" xml:space="preserve"><value>Vorhandenen Container &amp;hinzufügen …</value></data>
+  <data name="Menu_Beenden" xml:space="preserve"><value>&amp;Beenden</value></data>
+  <data name="Menu_Darstellung" xml:space="preserve"><value>D&amp;arstellung</value></data>
+  <data name="Menu_Sprache" xml:space="preserve"><value>S&amp;prache</value></data>
+  <data name="Menu_Extras" xml:space="preserve"><value>E&amp;xtras</value></data>
+  <data name="Menu_Aktualisieren" xml:space="preserve"><value>Zustand &amp;aktualisieren</value></data>
+  <data name="Menu_LetztesProtokoll" xml:space="preserve"><value>&amp;Letztes Protokoll anzeigen</value></data>
+  <data name="Menu_Protokolle" xml:space="preserve"><value>&amp;Protokollordner öffnen</value></data>
+  <data name="Menu_Hilfe" xml:space="preserve"><value>&amp;Hilfe</value></data>
+  <data name="Menu_Beschreibung" xml:space="preserve"><value>&amp;Programmbeschreibung (GitHub)</value></data>
+  <data name="Menu_Webseite" xml:space="preserve"><value>HubeSoft im &amp;Web (hubesoft.de)</value></data>
+  <data name="Menu_Ueber" xml:space="preserve"><value>Ü&amp;ber {0} …</value></data>
+  <data name="Menuezeile" xml:space="preserve"><value>Menüzeile</value></data>
+  <data name="Ueber_Titel" xml:space="preserve"><value>Über {0}</value></data>
+  <data name="Ueber_Text" xml:space="preserve"><value>{0}  Version {1} (64 Bit)
+{2}
+
+{3}
+Lizenztext: siehe LICENSE.txt.
+
+Webseite: {4}
+
+Webseite jetzt im Browser öffnen?</value></data>
+  <data name="Karte_Container" xml:space="preserve"><value>Container</value></data>
+  <data name="Knopf_Neu" xml:space="preserve"><value>&amp;Neuer Container …</value></data>
+  <data name="Knopf_Hinzufuegen" xml:space="preserve"><value>Vorhandenen hin&amp;zufügen …</value></data>
+  <data name="Knopf_Entfernen" xml:space="preserve"><value>Aus Liste &amp;entfernen</value></data>
+  <data name="Spalte_Container" xml:space="preserve"><value>Containerdatei</value></data>
+  <data name="Spalte_Groesse" xml:space="preserve"><value>Belegter Platz</value></data>
+  <data name="Spalte_Zustand" xml:space="preserve"><value>Zustand</value></data>
+  <data name="Liste_Name" xml:space="preserve"><value>Container</value></data>
+  <data name="Liste_Info" xml:space="preserve"><value>Bekannte Container mit Zustand. Eingabe öffnet oder schließt den markierten Container, Entf entfernt ihn aus der Liste (die Datei bleibt erhalten).</value></data>
+  <data name="Ablage_Haupt" xml:space="preserve"><value>Noch keine Container</value></data>
+  <data name="Ablage_Unter" xml:space="preserve"><value>Neuen Container erstellen, vorhandene .vhdx-Datei hierher ziehen oder hier klicken, um eine auszuwählen</value></data>
+  <data name="Ablage_Name" xml:space="preserve"><value>Vorhandenen Container hinzufügen – oder .vhdx-Datei hierher ziehen</value></data>
+  <data name="Feld_Windows" xml:space="preserve"><value>Windows:</value></data>
+  <data name="Feld_Netzwerk" xml:space="preserve"><value>Netzlaufwerke:</value></data>
+  <data name="Hinweis_Netzwerk" xml:space="preserve"><value>als UNC-Pfad angeben (\\Server\Freigabe\…) und einen Container nie auf zwei PCs gleichzeitig öffnen</value></data>
+  <data name="Windows_Pruefe" xml:space="preserve"><value>wird geprüft …</value></data>
+  <data name="Windows_Kann" xml:space="preserve"><value>{0} – Container erstellen, öffnen und schließen möglich</value></data>
+  <data name="Windows_Home" xml:space="preserve"><value>{0} – nur öffnen und schließen; Erstellen braucht Windows Pro, Enterprise oder Education</value></data>
+  <data name="Windows_KeinBitLocker" xml:space="preserve"><value>{0} – BitLocker ist nicht verfügbar</value></data>
+  <data name="Windows_TestModus" xml:space="preserve"><value>(Testmodus: Container werden ohne BitLocker erstellt)</value></data>
+  <data name="Name_Aktuell" xml:space="preserve"><value>Aktueller Schritt</value></data>
+  <data name="Name_Fortschritt" xml:space="preserve"><value>Fortschritt</value></data>
+  <data name="Name_Zahlpfeile" xml:space="preserve"><value>Wert erhöhen oder verringern</value></data>
+  <data name="Knopf_Laufwerk" xml:space="preserve"><value>&amp;Laufwerk anzeigen</value></data>
+  <data name="Knopf_Oeffnen" xml:space="preserve"><value>Ö&amp;ffnen</value></data>
+  <data name="Knopf_Schliessen" xml:space="preserve"><value>S&amp;chließen</value></data>
+  <data name="Knopf_Abbrechen" xml:space="preserve"><value>Abbre&amp;chen</value></data>
+  <data name="Ein_Eintrag" xml:space="preserve"><value>1 Container</value></data>
+  <data name="Eintraege" xml:space="preserve"><value>{0} Container</value></data>
+  <data name="Zustand_Pruefe" xml:space="preserve"><value>wird geprüft …</value></data>
+  <data name="Zustand_Geoeffnet" xml:space="preserve"><value>geöffnet als Laufwerk {0}</value></data>
+  <data name="Zustand_GeoeffnetOhne" xml:space="preserve"><value>geöffnet (ohne Laufwerksbuchstaben)</value></data>
+  <data name="Zustand_Gesperrt" xml:space="preserve"><value>angehängt, gesperrt</value></data>
+  <data name="Zustand_Geschlossen" xml:space="preserve"><value>geschlossen</value></data>
+  <data name="Zustand_Fehlt" xml:space="preserve"><value>Datei nicht gefunden</value></data>
+  <data name="Zustand_Unbekannt" xml:space="preserve"><value>Zustand unbekannt</value></data>
+  <data name="Status_Bereit" xml:space="preserve"><value>Bereit.</value></data>
+  <data name="Status_Abbruch" xml:space="preserve"><value>Wird abgebrochen …</value></data>
+  <data name="Status_Entfernt" xml:space="preserve"><value>Aus der Liste entfernt. Die Containerdatei bleibt erhalten.</value></data>
+  <data name="Status_Erstelle" xml:space="preserve"><value>{0} wird erstellt …</value></data>
+  <data name="Status_Erstellt" xml:space="preserve"><value>{0} ist erstellt und als Laufwerk {1} geöffnet.</value></data>
+  <data name="Status_ErstellenAbgebrochen" xml:space="preserve"><value>Erstellen abgebrochen; die angefangene Datei wurde entfernt.</value></data>
+  <data name="Status_ErstellenFehler" xml:space="preserve"><value>Der Container konnte nicht erstellt werden.</value></data>
+  <data name="Status_Oeffne" xml:space="preserve"><value>{0} wird geöffnet …</value></data>
+  <data name="Status_Geoeffnet" xml:space="preserve"><value>{0} ist als Laufwerk {1} geöffnet.</value></data>
+  <data name="Status_OeffnenFehler" xml:space="preserve"><value>Der Container konnte nicht geöffnet werden.</value></data>
+  <data name="Status_OeffnenAbgebrochen" xml:space="preserve"><value>Öffnen abgebrochen.</value></data>
+  <data name="Status_Schliesse" xml:space="preserve"><value>{0} wird geschlossen …</value></data>
+  <data name="Status_Geschlossen" xml:space="preserve"><value>{0} ist gesperrt und geschlossen.</value></data>
+  <data name="Status_SchliessenFehler" xml:space="preserve"><value>Der Container konnte nicht geschlossen werden.</value></data>
+  <data name="Status_InBenutzung" xml:space="preserve"><value>Nicht geschlossen: Im Container sind noch Dateien geöffnet. Bitte schließen und erneut versuchen.</value></data>
+  <data name="Frage_Erzwingen" xml:space="preserve"><value>In {0} sind noch Dateien geöffnet.
+
+Trotzdem schließen? Nicht gespeicherte Änderungen in diesen Dateien gehen verloren.</value></data>
+  <data name="Frage_OffeneContainer" xml:space="preserve"><value>Noch geöffnete Container: {0}
+
+Ja: jetzt schließen
+Nein: geöffnet lassen (sie bleiben bis zum Schließen oder bis zum Neustart von Windows geöffnet)
+Abbrechen: Programm nicht beenden</value></data>
+  <data name="Meldung_Home" xml:space="preserve"><value>{0} kann Laufwerke nicht selbst mit BitLocker verschlüsseln; das geht nur mit Windows Pro, Enterprise oder Education.
+
+Vorhandene Container lassen sich hier trotzdem öffnen und schließen.</value></data>
+  <data name="Meldung_KeinBitLocker" xml:space="preserve"><value>BitLocker ist unter {0} nicht verfügbar. Bitte prüfen, ob der BitLocker-Dienst installiert und aktiviert ist.</value></data>
+  <data name="Meldung_KeinProtokoll" xml:space="preserve"><value>Es wurde noch kein Protokoll geschrieben.</value></data>
+  <data name="Meldung_Kopiert" xml:space="preserve"><value>In die Zwischenablage kopiert. An einem sicheren Ort einfügen und danach die Zwischenablage leeren.</value></data>
+  <data name="Meldung_Gespeichert" xml:space="preserve"><value>Gespeichert: {0}</value></data>
+  <data name="Hinweis_Protokoll" xml:space="preserve"><value>Einzelheiten im Protokoll: {0}</value></data>
+  <data name="Dialog_Hinzufuegen" xml:space="preserve"><value>Vorhandenen Container hinzufügen</value></data>
+  <data name="Filter_Vhd" xml:space="preserve"><value>Virtuelle Festplatten (*.vhdx, *.vhd)</value></data>
+  <data name="Filter_Vhdx" xml:space="preserve"><value>Virtuelle Festplatte (*.vhdx)</value></data>
+  <data name="Filter_Text" xml:space="preserve"><value>Textdatei (*.txt)</value></data>
+  <data name="Dialog_Speicherort" xml:space="preserve"><value>Speicherort des neuen Containers</value></data>
+  <data name="Dialog_SchluesselSpeichern" xml:space="preserve"><value>Wiederherstellungsschlüssel speichern</value></data>
+  <data name="Fehler_KeinAdmin" xml:space="preserve"><value>HS-BitLockerContainer braucht Administratorrechte, um virtuelle Festplatten anzuhängen und BitLocker zu nutzen.
+
+Bitte das Programm mit „Als Administrator ausführen“ starten.</value></data>
+  <data name="Fehler_Erstellen" xml:space="preserve"><value>Der Container konnte nicht erstellt werden:
+{0}
+
+Die angefangene Datei wurde entfernt.</value></data>
+  <data name="Fehler_Oeffnen" xml:space="preserve"><value>Der Container konnte nicht geöffnet werden:
+{0}</value></data>
+  <data name="Fehler_Schliessen" xml:space="preserve"><value>Der Container konnte nicht geschlossen werden:
+{0}</value></data>
+  <data name="Fehler_Oeffnen_Pfad" xml:space="preserve"><value>Kann nicht geöffnet werden:
+{1}
+
+{0}</value></data>
+  <data name="Fehler_Speichern" xml:space="preserve"><value>Die Datei konnte nicht gespeichert werden:
+{0}
+
+Bitte einen anderen Speicherort wählen.</value></data>
+  <data name="Fehler_Drucken" xml:space="preserve"><value>Drucken fehlgeschlagen:
+{0}</value></data>
+  <data name="Fehler_VhdAnlegen" xml:space="preserve"><value>Windows konnte die virtuelle Festplatte nicht anlegen: {0} ({1})</value></data>
+  <data name="Fehler_VhdAnhaengen" xml:space="preserve"><value>Windows konnte die virtuelle Festplatte nicht anhängen: {0} ({1})</value></data>
+  <data name="Fehler_VhdAbhaengen" xml:space="preserve"><value>Windows konnte die virtuelle Festplatte nicht abhängen: {0} ({1})</value></data>
+  <data name="Fehler_DateiInBenutzung" xml:space="preserve"><value>Die Containerdatei wird gerade verwendet – vielleicht ist sie auf einem anderen PC oder in einem anderen Programm geöffnet.</value></data>
+  <data name="Fehler_DateiFehlt" xml:space="preserve"><value>Die Containerdatei wurde nicht gefunden. Bitte den Pfad prüfen (Netzlaufwerk verbunden?).</value></data>
+  <data name="Fehler_DateiVorhanden" xml:space="preserve"><value>Eine Datei mit diesem Namen gibt es bereits.</value></data>
+  <data name="Fehler_KeinPlatz" xml:space="preserve"><value>Auf dem Laufwerk ist nicht genug Platz frei.</value></data>
+  <data name="Fehler_KeineDatentraegernummer" xml:space="preserve"><value>Windows hat für den angehängten Container keine Datenträgernummer gemeldet.</value></data>
+  <data name="Fehler_KeinVolume" xml:space="preserve"><value>Im Container wurde keine Datenpartition gefunden.</value></data>
+  <data name="Fehler_Online" xml:space="preserve"><value>Der Datenträger konnte nicht online geschaltet werden: {0} (Code {1})</value></data>
+  <data name="Fehler_Initialisieren" xml:space="preserve"><value>Der Datenträger konnte nicht initialisiert werden: {0} (Code {1})</value></data>
+  <data name="Fehler_Partition" xml:space="preserve"><value>Die Partition konnte nicht angelegt werden: {0} (Code {1})</value></data>
+  <data name="Fehler_Formatieren" xml:space="preserve"><value>Formatieren fehlgeschlagen: {0} (Code {1})</value></data>
+  <data name="Fehler_Laufwerksbuchstabe" xml:space="preserve"><value>Es konnte kein Laufwerksbuchstabe vergeben werden (alle Buchstaben belegt?): {0} (Code {1})</value></data>
+  <data name="Fehler_BitLockerVolume" xml:space="preserve"><value>BitLocker erkennt das Laufwerk des Containers nicht.</value></data>
+  <data name="Fehler_Wiederherstellungsschluessel" xml:space="preserve"><value>Der Wiederherstellungsschlüssel konnte nicht angelegt werden: {0} ({1})</value></data>
+  <data name="Fehler_Zugangscode" xml:space="preserve"><value>Der Zugangscode konnte nicht festgelegt werden (verlangt eine Gruppenrichtlinie eine andere Länge oder Komplexität?): {0} ({1})</value></data>
+  <data name="Fehler_Verschluesseln" xml:space="preserve"><value>Verschlüsseln fehlgeschlagen: {0} ({1})</value></data>
+  <data name="Fehler_KeinFortschritt" xml:space="preserve"><value>BitLocker hat nicht mit dem Verschlüsseln begonnen.</value></data>
+  <data name="Fehler_Entsperren" xml:space="preserve"><value>Entsperren fehlgeschlagen: {0} ({1})</value></data>
+  <data name="Fehler_Sperren" xml:space="preserve"><value>Sperren fehlgeschlagen: {0} ({1})</value></data>
+  <data name="Fehler_Status" xml:space="preserve"><value>Der BitLocker-Zustand konnte nicht gelesen werden: {0} ({1})</value></data>
+  <data name="Pruefung_PfadUngueltig" xml:space="preserve"><value>Bitte einen vollständigen Pfad für die Containerdatei angeben, z. B. D:\Container\Tresor.vhdx.</value></data>
+  <data name="Pruefung_OrdnerFehlt" xml:space="preserve"><value>Der Ordner „{0}“ existiert nicht oder ist nicht erreichbar. Bei Netzlaufwerken bitte den UNC-Pfad angeben (\\Server\Freigabe\…).</value></data>
+  <data name="Pruefung_DateiVorhanden" xml:space="preserve"><value>„{0}“ gibt es bereits. Bitte einen anderen Namen wählen – eine vorhandene Datei wird nie überschrieben.</value></data>
+  <data name="Pruefung_Groesse" xml:space="preserve"><value>Die Größe muss zwischen {0} und {1} GB liegen.</value></data>
+  <data name="Pruefung_PlatzFest" xml:space="preserve"><value>Am Speicherort sind nur {0} frei – zu wenig für einen Container fester Größe.</value></data>
+  <data name="Pruefung_PlatzDynamisch" xml:space="preserve"><value>Am Speicherort sind nur {0} frei. Der dynamische Container lässt sich anlegen, kann aber nicht bis zur vollen Größe wachsen.</value></data>
+  <data name="Pruefung_Fat32" xml:space="preserve"><value>Der Speicherort ist mit FAT32 formatiert; dort sind Dateien nur bis 4 GB möglich. Bitte eine Größe unter 4 GB oder ein anderes Laufwerk wählen.</value></data>
+  <data name="Pruefung_Laufwerksbuchstabe" xml:space="preserve"><value>Der Speicherort ist ein Netzlaufwerksbuchstabe. Programme mit Administratorrechten sehen solche Buchstaben oft nicht – bei Problemen den UNC-Pfad (\\Server\Freigabe\…) verwenden.</value></data>
+  <data name="Pruefung_Netzwerk" xml:space="preserve"><value>Der Container wird im Netzwerk gespeichert. Auf manchen NAS (z. B. FRITZ!Box) funktionieren nur Container fester Größe. Den Container nie auf zwei PCs gleichzeitig öffnen – das kann den Inhalt zerstören.</value></data>
+  <data name="Pruefung_CodeLeer" xml:space="preserve"><value>Bitte einen Zugangscode eingeben.</value></data>
+  <data name="Pruefung_CodeKurz" xml:space="preserve"><value>Der Zugangscode muss mindestens {0} Zeichen lang sein.</value></data>
+  <data name="Pruefung_CodeLang" xml:space="preserve"><value>Der Zugangscode darf höchstens {1} Zeichen lang sein.</value></data>
+  <data name="Pruefung_CodeZeichen" xml:space="preserve"><value>Der Zugangscode darf keine Steuerzeichen enthalten.</value></data>
+  <data name="Pruefung_CodeUngleich" xml:space="preserve"><value>Die beiden Eingaben des Zugangscodes stimmen nicht überein.</value></data>
+  <data name="Pruefung_CodeLeerEingabe" xml:space="preserve"><value>Bitte den Zugangscode eingeben.</value></data>
+  <data name="Pruefung_SchluesselFormat" xml:space="preserve"><value>Das ist kein gültiger Wiederherstellungsschlüssel. Er besteht aus 48 Ziffern in 8 Gruppen zu 6, z. B. 111111-222222-…</value></data>
+  <data name="Pruefung_SchluesselImContainer" xml:space="preserve"><value>Die Schlüsseldatei darf nicht im Container liegen – sie wäre mit ihm zusammen gesperrt.</value></data>
+  <data name="Pruefung_SchluesselGleichesLaufwerk" xml:space="preserve"><value>Die Schlüsseldatei läge auf demselben Laufwerk wie die Containerdatei – wer das Laufwerk hat, hätte dann beides. Besser: ein getrennt aufbewahrter USB-Stick, ein Kennwort-Manager oder ein Ausdruck.</value></data>
+  <data name="Frage_TrotzdemErstellen" xml:space="preserve"><value>Container trotzdem erstellen?</value></data>
+  <data name="Frage_TrotzdemSpeichern" xml:space="preserve"><value>Trotzdem hier speichern?</value></data>
+  <data name="Frage_SchluesselNichtGesichert" xml:space="preserve"><value>Es ist nicht bestätigt, dass der Wiederherstellungsschlüssel sicher aufbewahrt ist. Ohne Zugangscode und Wiederherstellungsschlüssel sind die Daten im Container nicht wiederherstellbar.
+
+Trotzdem schließen?</value></data>
+  <data name="Neu_Titel" xml:space="preserve"><value>Neuer Container</value></data>
+  <data name="Neu_Speicherort" xml:space="preserve"><value>&amp;Speicherort:</value></data>
+  <data name="Neu_Speicherort_Name" xml:space="preserve"><value>Speicherort der Containerdatei</value></data>
+  <data name="Knopf_Durchsuchen" xml:space="preserve"><value>D&amp;urchsuchen …</value></data>
+  <data name="Neu_Durchsuchen_Name" xml:space="preserve"><value>Speicherort auswählen</value></data>
+  <data name="Neu_Groesse" xml:space="preserve"><value>&amp;Größe (GB):</value></data>
+  <data name="Neu_Groesse_Name" xml:space="preserve"><value>Größe in Gigabyte</value></data>
+  <data name="Hinweis_Groesse" xml:space="preserve"><value>1 GB bis 64 TB</value></data>
+  <data name="Hinweis_GroesseFrei" xml:space="preserve"><value>frei am Speicherort: {0}</value></data>
+  <data name="Neu_Art" xml:space="preserve"><value>Art:</value></data>
+  <data name="Art_DynamischLang" xml:space="preserve"><value>dyna&amp;misch (wächst mit dem Inhalt)</value></data>
+  <data name="Art_FestLang" xml:space="preserve"><value>&amp;feste Größe (belegt den Platz sofort)</value></data>
+  <data name="Art_Dynamisch" xml:space="preserve"><value>dynamisch</value></data>
+  <data name="Art_Fest" xml:space="preserve"><value>feste Größe</value></data>
+  <data name="Neu_Dateisystem" xml:space="preserve"><value>Dateis&amp;ystem:</value></data>
+  <data name="Neu_Dateisystem_Name" xml:space="preserve"><value>Dateisystem</value></data>
+  <data name="Hinweis_Dateisystem" xml:space="preserve"><value>NTFS empfohlen; exFAT nur bei Bedarf</value></data>
+  <data name="Neu_Verschluesselung" xml:space="preserve"><value>&amp;Verschlüsselung:</value></data>
+  <data name="Neu_Verschluesselung_Name" xml:space="preserve"><value>Verschlüsselungsverfahren</value></data>
+  <data name="Hinweis_Verschluesselung" xml:space="preserve"><value>XTS-AES 256 empfohlen; AES-CBC nur für Windows 7 und 8</value></data>
+  <data name="Neu_Zugangscode" xml:space="preserve"><value>Zugangscode:</value></data>
+  <data name="Code_Erzeugen" xml:space="preserve"><value>&amp;erzeugen (empfohlen)</value></data>
+  <data name="Code_Eigen" xml:space="preserve"><value>selbst &amp;wählen</value></data>
+  <data name="Neu_EigenerCode" xml:space="preserve"><value>Eigener &amp;Code:</value></data>
+  <data name="Neu_EigenerCode_Name" xml:space="preserve"><value>Eigener Zugangscode</value></data>
+  <data name="Code_Anzeigen" xml:space="preserve"><value>Zeichen &amp;anzeigen</value></data>
+  <data name="Code_AnzeigenKurz" xml:space="preserve"><value>Zeichen &amp;anzeigen</value></data>
+  <data name="Neu_Wiederholen" xml:space="preserve"><value>Wiederh&amp;olen:</value></data>
+  <data name="Neu_Wiederholen_Name" xml:space="preserve"><value>Zugangscode wiederholen</value></data>
+  <data name="Hinweis_Code" xml:space="preserve"><value>mindestens {0} Zeichen; lange Sätze sind am sichersten</value></data>
+  <data name="Hinweis_NetzwerkDialog" xml:space="preserve"><value>Netzwerk-Speicherort: Auf manchen NAS (z. B. FRITZ!Box) funktioniert nur „feste Größe“; den Container nie auf zwei PCs gleichzeitig öffnen.</value></data>
+  <data name="Hinweis_Laufwerksbuchstabe" xml:space="preserve"><value>Besser den UNC-Pfad (\\Server\Freigabe\…) statt des Laufwerksbuchstabens verwenden.</value></data>
+  <data name="Hinweis_Fest" xml:space="preserve"><value>Feste Größe: Das Anlegen dauert länger, weil Windows die ganze Datei schreibt.</value></data>
+  <data name="Knopf_AbbrechenDialog" xml:space="preserve"><value>Abbrec&amp;hen</value></data>
+  <data name="Knopf_Erstellen" xml:space="preserve"><value>E&amp;rstellen</value></data>
+  <data name="Vorgabe_Dateiname" xml:space="preserve"><value>Tresor</value></data>
+  <data name="Ergebnis_Titel" xml:space="preserve"><value>Container erstellt – Schlüssel sicher aufbewahren</value></data>
+  <data name="Ergebnis_Text" xml:space="preserve"><value>Der Container ist erstellt und als Laufwerk {0} geöffnet. Wiederherstellungsschlüssel und Zugangscode sicher und getrennt vom Container aufbewahren. Ohne sie kann niemand – auch HubeSoft nicht – die Daten wiederherstellen.</value></data>
+  <data name="Ergebnis_TextOhne" xml:space="preserve"><value>Testmodus: Der Container wurde OHNE BitLocker erstellt und ist als Laufwerk {0} geöffnet.</value></data>
+  <data name="Ergebnis_Container" xml:space="preserve"><value>Container:</value></data>
+  <data name="Ergebnis_Schluessel" xml:space="preserve"><value>&amp;Wiederherstellungsschlüssel:</value></data>
+  <data name="Ergebnis_Schluessel_Name" xml:space="preserve"><value>Wiederherstellungsschlüssel (48 Ziffern)</value></data>
+  <data name="Ergebnis_Kennung" xml:space="preserve"><value>Schlüsselkennung:</value></data>
+  <data name="Ergebnis_Code" xml:space="preserve"><value>&amp;Zugangscode:</value></data>
+  <data name="Ergebnis_Code_Name" xml:space="preserve"><value>Zugangscode</value></data>
+  <data name="Ergebnis_CodeErzeugt" xml:space="preserve"><value>erzeugt – genau so notieren, mit Bindestrichen</value></data>
+  <data name="Ergebnis_CodeEigen" xml:space="preserve"><value>selbst gewählt – wird nicht noch einmal angezeigt</value></data>
+  <data name="Ergebnis_CodeAufnehmen" xml:space="preserve"><value>Zugangscode in Datei, Ausdruck und Kopie &amp;aufnehmen</value></data>
+  <data name="Ergebnis_CodeAufnehmen_Info" xml:space="preserve"><value>Sicherer: Zugangscode und Wiederherstellungsschlüssel getrennt aufbewahren.</value></data>
+  <data name="Knopf_KopierenSchluessel" xml:space="preserve"><value>&amp;Kopieren</value></data>
+  <data name="Knopf_Speichern" xml:space="preserve"><value>&amp;Speichern …</value></data>
+  <data name="Knopf_Drucken" xml:space="preserve"><value>&amp;Drucken …</value></data>
+  <data name="Ergebnis_Gesichert" xml:space="preserve"><value>&amp;Ich habe den Wiederherstellungsschlüssel sicher aufbewahrt</value></data>
+  <data name="Knopf_Fertig" xml:space="preserve"><value>&amp;Fertig</value></data>
+  <data name="Entsperren_Titel" xml:space="preserve"><value>Container entsperren</value></data>
+  <data name="Entsperren_Text" xml:space="preserve"><value>{0} ist mit BitLocker geschützt. Bitte Zugangscode oder Wiederherstellungsschlüssel eingeben.</value></data>
+  <data name="Entsperren_Mit" xml:space="preserve"><value>Entsperren mit:</value></data>
+  <data name="Entsperren_Code" xml:space="preserve"><value>&amp;Zugangscode</value></data>
+  <data name="Entsperren_Schluessel" xml:space="preserve"><value>&amp;Wiederherstellungsschlüssel</value></data>
+  <data name="Entsperren_Eingabe" xml:space="preserve"><value>&amp;Eingabe:</value></data>
+  <data name="Entsperren_Code_Name" xml:space="preserve"><value>Zugangscode</value></data>
+  <data name="Entsperren_Schluessel_Name" xml:space="preserve"><value>Wiederherstellungsschlüssel</value></data>
+  <data name="Hinweis_CodeEingabe" xml:space="preserve"><value>der beim Erstellen erzeugte oder gewählte Zugangscode</value></data>
+  <data name="Hinweis_Schluesselformat" xml:space="preserve"><value>48 Ziffern; Bindestriche und Leerzeichen sind beliebig</value></data>
+  <data name="Knopf_Entsperren" xml:space="preserve"><value>Ent&amp;sperren</value></data>
+  <data name="Entsperren_FalscherCode" xml:space="preserve"><value>Der Zugangscode stimmt nicht. Bitte erneut versuchen (auf Groß- und Kleinschreibung achten).</value></data>
+  <data name="Entsperren_FalscherSchluessel" xml:space="preserve"><value>Der Wiederherstellungsschlüssel passt nicht zu diesem Container.</value></data>
+  <data name="Schluessel_Titel" xml:space="preserve"><value>BitLocker-Wiederherstellungsschlüssel – HS-BitLockerContainer</value></data>
+  <data name="Schluessel_Container" xml:space="preserve"><value>Containerdatei</value></data>
+  <data name="Schluessel_Erstellt" xml:space="preserve"><value>Erstellt am</value></data>
+  <data name="Schluessel_Kennung" xml:space="preserve"><value>Schlüsselkennung</value></data>
+  <data name="Schluessel_Schluessel" xml:space="preserve"><value>Wiederherstellungsschlüssel</value></data>
+  <data name="Schluessel_Code" xml:space="preserve"><value>Zugangscode</value></data>
+  <data name="Schluessel_Hinweis" xml:space="preserve"><value>So wird der Container geöffnet:
+  • mit HS-BitLockerContainer: in der Liste markieren und „Öffnen“ wählen, oder
+  • ohne das Programm: die .vhdx-Datei im Explorer doppelklicken, das neue Laufwerk öffnen und den Zugangscode eingeben.
+Ist der Zugangscode vergessen, „Weitere Optionen“ → „Wiederherstellungsschlüssel eingeben“ wählen und den 48-stelligen Schlüssel oben eintippen.
+
+Dieses Dokument sicher und getrennt vom Container aufbewahren.</value></data>
+  <data name="Schluessel_Fuss" xml:space="preserve"><value>Erstellt mit {0} {1} – {2}</value></data>
+  <data name="Schluessel_Dateiname" xml:space="preserve"><value>{0} – Wiederherstellungsschlüssel.txt</value></data>
+  <data name="Schritt_Anlegen" xml:space="preserve"><value>Virtuelle Festplatte wird angelegt …</value></data>
+  <data name="Schritt_Anhaengen" xml:space="preserve"><value>Virtuelle Festplatte wird angehängt …</value></data>
+  <data name="Schritt_Formatieren" xml:space="preserve"><value>Partitionieren und Formatieren …</value></data>
+  <data name="Schritt_Verschluesseln" xml:space="preserve"><value>Verschlüsseln mit BitLocker …</value></data>
+  <data name="Schritt_Fertig" xml:space="preserve"><value>Fertig.</value></data>
+  <data name="Schritt_Abhaengen" xml:space="preserve"><value>Virtuelle Festplatte wird abgehängt …</value></data>
+  <data name="Log_Titel" xml:space="preserve"><value>{0} {1} – Protokoll</value></data>
+  <data name="Log_Vorgang" xml:space="preserve"><value>Vorgang</value></data>
+  <data name="Log_Op_Erstellen" xml:space="preserve"><value>Container erstellen</value></data>
+  <data name="Log_Op_Oeffnen" xml:space="preserve"><value>Container öffnen</value></data>
+  <data name="Log_Op_Schliessen" xml:space="preserve"><value>Container schließen</value></data>
+  <data name="Log_Container" xml:space="preserve"><value>Container</value></data>
+  <data name="Log_Windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Log_Gestartet" xml:space="preserve"><value>Gestartet</value></data>
+  <data name="Log_Beendet" xml:space="preserve"><value>Beendet</value></data>
+  <data name="Log_Dauer" xml:space="preserve"><value>Dauer</value></data>
+  <data name="Log_Groesse" xml:space="preserve"><value>Größe</value></data>
+  <data name="Log_Dateisystem" xml:space="preserve"><value>Dateisystem</value></data>
+  <data name="Log_Verfahren" xml:space="preserve"><value>Verschlüsselung</value></data>
+  <data name="Log_Codeherkunft" xml:space="preserve"><value>Zugangscode</value></data>
+  <data name="Log_CodeErzeugt" xml:space="preserve"><value>vom Programm erzeugt (nicht protokolliert)</value></data>
+  <data name="Log_CodeEigen" xml:space="preserve"><value>selbst gewählt (nicht protokolliert)</value></data>
+  <data name="Log_Speicherort" xml:space="preserve"><value>Speicherort</value></data>
+  <data name="Log_Netzwerk" xml:space="preserve"><value>Netzwerk</value></data>
+  <data name="Log_OhneBitLocker" xml:space="preserve"><value>ohne BitLocker</value></data>
+  <data name="Log_Schritte" xml:space="preserve"><value>Schritte:</value></data>
+  <data name="Log_Datentraeger" xml:space="preserve"><value>Angehängt als Datenträger {0}.</value></data>
+  <data name="Log_Laufwerk" xml:space="preserve"><value>Laufwerksbuchstabe: {0}</value></data>
+  <data name="Log_Schluesselkennung" xml:space="preserve"><value>Wiederherstellungsschlüssel angelegt, Kennung {0} (der Schlüssel selbst wird nicht protokolliert).</value></data>
+  <data name="Log_Aufgeraeumt" xml:space="preserve"><value>Angefangener Container entfernt.</value></data>
+  <data name="Log_AufraeumenFehler" xml:space="preserve"><value>Aufräumen fehlgeschlagen: {0}</value></data>
+  <data name="Log_Gesperrt" xml:space="preserve"><value>Laufwerk ist mit BitLocker gesperrt.</value></data>
+  <data name="Log_Entsperrt" xml:space="preserve"><value>Laufwerk ist entsperrt.</value></data>
+  <data name="Log_EntsperrenCode" xml:space="preserve"><value>Entsperren mit Zugangscode …</value></data>
+  <data name="Log_EntsperrenSchluessel" xml:space="preserve"><value>Entsperren mit Wiederherstellungsschlüssel …</value></data>
+  <data name="Log_FalscherCode" xml:space="preserve"><value>Falscher Zugangscode bzw. Wiederherstellungsschlüssel.</value></data>
+  <data name="Log_Abgehaengt" xml:space="preserve"><value>Öffnen abgebrochen; Datenträger wieder abgehängt.</value></data>
+  <data name="Log_NichtAngehaengt" xml:space="preserve"><value>Der Container war nicht angehängt.</value></data>
+  <data name="Log_Sperren" xml:space="preserve"><value>Sperren mit BitLocker …</value></data>
+  <data name="Log_SperrenErzwungen" xml:space="preserve"><value>Sperren mit BitLocker (erzwungen, Dateien waren geöffnet) …</value></data>
+  <data name="Log_InBenutzung" xml:space="preserve"><value>Im Container sind noch Dateien geöffnet – nicht geschlossen.</value></data>
+  <data name="Log_Ergebnis" xml:space="preserve"><value>Ergebnis: {0}</value></data>
+  <data name="Log_Ausgang_Laeuft" xml:space="preserve"><value>unvollständig</value></data>
+  <data name="Log_Ausgang_Erfolgreich" xml:space="preserve"><value>erfolgreich</value></data>
+  <data name="Log_Ausgang_Fehler" xml:space="preserve"><value>Fehler</value></data>
+  <data name="Log_Ausgang_Abgebrochen" xml:space="preserve"><value>abgebrochen</value></data>
+  <data name="Log_KeineGeheimnisse" xml:space="preserve"><value>Dieses Protokoll enthält nie den Zugangscode oder den Wiederherstellungsschlüssel.</value></data>
+  <data name="Fehler_Edition" xml:space="preserve"><value>{0} unterstützt diese BitLocker-Funktion nicht. Zum Erstellen von Containern ist Windows Pro, Enterprise oder Education nötig.</value></data>
+  <data name="Fehler_NetzDynamisch" xml:space="preserve"><value>Dieser Netzwerk-Speicherort unterstützt keine dynamischen Container. Bitte „feste Größe“ wählen.
+
+Einzelheiten: {0}</value></data>
+</root>
