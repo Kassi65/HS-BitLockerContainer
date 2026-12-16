@@ -694,7 +694,8 @@ namespace HubeSoft.BitLockerContainer
             if (drive != null)
             {
                 SetStatus(lblStatus, () => F("Status_Geoeffnet", Path.GetFileName(e.Path), drive), announce: true);
-                OpenPath(drive + "\\");
+                try { await ExplorerWindows.ShowNewDriveAsync(drive); }
+                catch (Exception ex) when (ex is System.ComponentModel.Win32Exception || ex is InvalidOperationException) { OpenPath(drive + "\\"); }
             }
             else if (error != null)
             {
@@ -714,6 +715,12 @@ namespace HubeSoft.BitLockerContainer
             Exception error = null;
             try
             {
+                int explorer = ExplorerWindows.CloseFor(e.Status?.Drive);
+                if (explorer > 0)
+                {
+                    log.Step("Log_ExplorerGeschlossen", explorer);
+                    await Task.Delay(700);   // der Explorer gibt das Laufwerk erst kurz nach dem Schließen frei
+                }
                 result = await Task.Run(() => ContainerService.Close(e.Path, false, log));
                 if (result == CloseResult.InBenutzung && askForce &&
                     MessageBox.Show(this, F("Frage_Erzwingen", Path.GetFileName(e.Path)), AppInfo.Name,

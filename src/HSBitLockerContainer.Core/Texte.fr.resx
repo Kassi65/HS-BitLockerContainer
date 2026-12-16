@@ -279,6 +279,7 @@ Conservez ce document en lieu sûr, séparément du conteneur.</value></data>
   <data name="Log_Datentraeger" xml:space="preserve"><value>Attaché comme disque {0}.</value></data>
   <data name="Log_Laufwerk" xml:space="preserve"><value>Lettre de lecteur : {0}</value></data>
   <data name="Log_Schluesselkennung" xml:space="preserve"><value>Clé de récupération créée, identifiant {0} (la clé elle-même n’est pas journalisée).</value></data>
+  <data name="Log_ExplorerGeschlossen" xml:space="preserve"><value>Fenêtres de l’Explorateur affichant le conteneur fermées : {0}.</value></data>
   <data name="Log_Aufgeraeumt" xml:space="preserve"><value>Conteneur incomplet supprimé.</value></data>
   <data name="Log_AufraeumenFehler" xml:space="preserve"><value>Échec du nettoyage : {0}</value></data>
   <data name="Log_Gesperrt" xml:space="preserve"><value>Le lecteur est verrouillé par BitLocker.</value></data>

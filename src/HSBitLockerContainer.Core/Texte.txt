@@ -1,0 +1,1295 @@
+﻿@App_Beschreibung
+Create, open and close encrypted BitLocker containers on any drive
+Verschlüsselte BitLocker-Container auf beliebigen Laufwerken erstellen, öffnen und schließen
+Cree, abra y cierre contenedores cifrados con BitLocker en cualquier unidad
+Créez, ouvrez et fermez des conteneurs chiffrés BitLocker sur n’importe quel lecteur
+@Menu_Datei
+&File
+&Datei
+&Archivo
+&Fichier
+@Menu_Neu
+&New container …
+&Neuer Container …
+&Nuevo contenedor …
+&Nouveau conteneur …
+@Menu_Hinzufuegen
+Add &existing container …
+Vorhandenen Container &hinzufügen …
+Añadir contenedor &existente …
+&Ajouter un conteneur existant …
+@Menu_Beenden
+E&xit
+&Beenden
+&Salir
+&Quitter
+@Menu_Darstellung
+&Appearance
+D&arstellung
+Apa&riencia
+&Apparence
+@Menu_Sprache
+Lan&guage
+S&prache
+&Idioma
+Lan&gue
+@Menu_Extras
+&Tools
+E&xtras
+&Herramientas
+&Outils
+@Menu_Aktualisieren
+&Refresh status
+Zustand &aktualisieren
+&Actualizar estado
+&Actualiser l’état
+@Menu_LetztesProtokoll
+Show &last log
+&Letztes Protokoll anzeigen
+Mostrar el ú&ltimo registro
+Afficher le &dernier journal
+@Menu_Protokolle
+Open log &folder
+&Protokollordner öffnen
+Abrir la carpeta de &registros
+Ouvrir le dossier des &journaux
+@Menu_Hilfe
+&Help
+&Hilfe
+A&yuda
+Ai&de
+@Menu_Beschreibung
+Program &description (GitHub)
+&Programmbeschreibung (GitHub)
+&Descripción del programa (GitHub)
+&Description du programme (GitHub)
+@Menu_Webseite
+HubeSoft on the &web (hubesoft.de)
+HubeSoft im &Web (hubesoft.de)
+HubeSoft en la &web (hubesoft.de)
+HubeSoft sur le &web (hubesoft.de)
+@Menu_Ueber
+A&bout {0} …
+Ü&ber {0} …
+A&cerca de {0} …
+À &propos de {0} …
+@Menuezeile
+Menu bar
+Menüzeile
+Barra de menús
+Barre de menus
+@Ueber_Titel
+About {0}
+Über {0}
+Acerca de {0}
+À propos de {0}
+@Ueber_Text
+{0}  version {1} (64-bit)¶{2}¶¶{3}¶Licence text: see LICENSE.txt.¶¶Website: {4}¶¶Open the website in your browser now?
+{0}  Version {1} (64 Bit)¶{2}¶¶{3}¶Lizenztext: siehe LICENSE.txt.¶¶Webseite: {4}¶¶Webseite jetzt im Browser öffnen?
+{0}  versión {1} (64 bits)¶{2}¶¶{3}¶Texto de la licencia: véase LICENSE.txt.¶¶Sitio web: {4}¶¶¿Abrir ahora el sitio web en el navegador?
+{0}  version {1} (64 bits)¶{2}¶¶{3}¶Texte de la licence : voir LICENSE.txt.¶¶Site web : {4}¶¶Ouvrir le site web dans le navigateur maintenant ?
+@Karte_Container
+Containers
+Container
+Contenedores
+Conteneurs
+@Knopf_Neu
+&New container …
+&Neuer Container …
+&Nuevo contenedor …
+&Nouveau conteneur …
+@Knopf_Hinzufuegen
+Add e&xisting …
+Vorhandenen hin&zufügen …
+Añadir e&xistente …
+Ajouter un conteneur e&xistant …
+@Knopf_Entfernen
+&Remove from list
+Aus Liste &entfernen
+&Quitar de la lista
+&Retirer de la liste
+@Spalte_Container
+Container file
+Containerdatei
+Archivo del contenedor
+Fichier du conteneur
+@Spalte_Groesse
+Size on disk
+Belegter Platz
+Espacio ocupado
+Espace occupé
+@Spalte_Zustand
+Status
+Zustand
+Estado
+État
+@Liste_Name
+Containers
+Container
+Contenedores
+Conteneurs
+@Liste_Info
+Known containers with their status. Enter opens or closes the selected container, Del removes it from the list (the file is kept).
+Bekannte Container mit Zustand. Eingabe öffnet oder schließt den markierten Container, Entf entfernt ihn aus der Liste (die Datei bleibt erhalten).
+Contenedores conocidos con su estado. Intro abre o cierra el contenedor seleccionado; Supr lo quita de la lista (el archivo se conserva).
+Conteneurs connus avec leur état. Entrée ouvre ou ferme le conteneur sélectionné, Suppr le retire de la liste (le fichier est conservé).
+@Ablage_Haupt
+No containers yet
+Noch keine Container
+Aún no hay contenedores
+Aucun conteneur pour l’instant
+@Ablage_Unter
+Create a new container, drag an existing .vhdx file here or click to select one
+Neuen Container erstellen, vorhandene .vhdx-Datei hierher ziehen oder hier klicken, um eine auszuwählen
+Cree un contenedor nuevo, arrastre aquí un archivo .vhdx existente o haga clic para seleccionarlo
+Créez un nouveau conteneur, faites glisser ici un fichier .vhdx existant ou cliquez pour en choisir un
+@Ablage_Name
+Add existing container – or drag a .vhdx file here
+Vorhandenen Container hinzufügen – oder .vhdx-Datei hierher ziehen
+Añadir contenedor existente o arrastrar aquí un archivo .vhdx
+Ajouter un conteneur existant – ou faire glisser un fichier .vhdx ici
+@Feld_Windows
+Windows:
+Windows:
+Windows:
+Windows :
+@Feld_Netzwerk
+Network drives:
+Netzlaufwerke:
+Unidades de red:
+Lecteurs réseau :
+@Hinweis_Netzwerk
+enter as a UNC path (\\server\share\…) and never open a container on two PCs at the same time
+als UNC-Pfad angeben (\\Server\Freigabe\…) und einen Container nie auf zwei PCs gleichzeitig öffnen
+indique una ruta UNC (\\servidor\recurso\…) y no abra nunca un contenedor en dos PC a la vez
+indiquez un chemin UNC (\\serveur\partage\…) et n’ouvrez jamais un conteneur sur deux PC à la fois
+@Windows_Pruefe
+checking …
+wird geprüft …
+comprobando …
+vérification …
+@Windows_Kann
+{0} – containers can be created, opened and closed
+{0} – Container erstellen, öffnen und schließen möglich
+{0}: se pueden crear, abrir y cerrar contenedores
+{0} – création, ouverture et fermeture de conteneurs possibles
+@Windows_Home
+{0} – open and close only; creating requires Windows Pro, Enterprise or Education
+{0} – nur öffnen und schließen; Erstellen braucht Windows Pro, Enterprise oder Education
+{0}: solo abrir y cerrar; para crear se necesita Windows Pro, Enterprise o Education
+{0} – ouverture et fermeture uniquement ; la création nécessite Windows Pro, Enterprise ou Education
+@Windows_KeinBitLocker
+{0} – BitLocker is not available
+{0} – BitLocker ist nicht verfügbar
+{0}: BitLocker no está disponible
+{0} – BitLocker n’est pas disponible
+@Windows_TestModus
+(test mode: containers are created without BitLocker)
+(Testmodus: Container werden ohne BitLocker erstellt)
+(modo de prueba: los contenedores se crean sin BitLocker)
+(mode test : les conteneurs sont créés sans BitLocker)
+@Name_Aktuell
+Current step
+Aktueller Schritt
+Paso actual
+Étape en cours
+@Name_Fortschritt
+Progress
+Fortschritt
+Progreso
+Progression
+@Name_Zahlpfeile
+Increase or decrease value
+Wert erhöhen oder verringern
+Aumentar o reducir el valor
+Augmenter ou diminuer la valeur
+@Knopf_Laufwerk
+Show &drive
+&Laufwerk anzeigen
+&Mostrar unidad
+Afficher le &lecteur
+@Knopf_Oeffnen
+&Open
+Ö&ffnen
+A&brir
+Ou&vrir
+@Knopf_Schliessen
+&Close
+S&chließen
+&Cerrar
+Fer&mer
+@Knopf_Abbrechen
+Canc&el
+Abbre&chen
+Canc&elar
+Annul&er
+@Ein_Eintrag
+1 container
+1 Container
+1 contenedor
+1 conteneur
+@Eintraege
+{0} containers
+{0} Container
+{0} contenedores
+{0} conteneurs
+@Zustand_Pruefe
+checking …
+wird geprüft …
+comprobando …
+vérification …
+@Zustand_Geoeffnet
+open as drive {0}
+geöffnet als Laufwerk {0}
+abierto como unidad {0}
+ouvert comme lecteur {0}
+@Zustand_GeoeffnetOhne
+open (no drive letter)
+geöffnet (ohne Laufwerksbuchstaben)
+abierto (sin letra de unidad)
+ouvert (sans lettre de lecteur)
+@Zustand_Gesperrt
+attached, locked
+angehängt, gesperrt
+conectado, bloqueado
+attaché, verrouillé
+@Zustand_Geschlossen
+closed
+geschlossen
+cerrado
+fermé
+@Zustand_Fehlt
+file not found
+Datei nicht gefunden
+archivo no encontrado
+fichier introuvable
+@Zustand_Unbekannt
+status unknown
+Zustand unbekannt
+estado desconocido
+état inconnu
+@Status_Bereit
+Ready.
+Bereit.
+Listo.
+Prêt.
+@Status_Abbruch
+Cancelling …
+Wird abgebrochen …
+Cancelando …
+Annulation …
+@Status_Entfernt
+Removed from the list. The container file has been kept.
+Aus der Liste entfernt. Die Containerdatei bleibt erhalten.
+Quitado de la lista. El archivo del contenedor se conserva.
+Retiré de la liste. Le fichier du conteneur est conservé.
+@Status_Erstelle
+Creating {0} …
+{0} wird erstellt …
+Creando {0} …
+Création de {0} …
+@Status_Erstellt
+{0} has been created and is open as drive {1}.
+{0} ist erstellt und als Laufwerk {1} geöffnet.
+{0} se ha creado y está abierto como unidad {1}.
+{0} a été créé et est ouvert comme lecteur {1}.
+@Status_ErstellenAbgebrochen
+Creation cancelled; the incomplete file has been removed.
+Erstellen abgebrochen; die angefangene Datei wurde entfernt.
+Creación cancelada; se ha eliminado el archivo incompleto.
+Création annulée ; le fichier incomplet a été supprimé.
+@Status_ErstellenFehler
+The container could not be created.
+Der Container konnte nicht erstellt werden.
+No se ha podido crear el contenedor.
+Le conteneur n’a pas pu être créé.
+@Status_Oeffne
+Opening {0} …
+{0} wird geöffnet …
+Abriendo {0} …
+Ouverture de {0} …
+@Status_Geoeffnet
+{0} is open as drive {1}.
+{0} ist als Laufwerk {1} geöffnet.
+{0} está abierto como unidad {1}.
+{0} est ouvert comme lecteur {1}.
+@Status_OeffnenFehler
+The container could not be opened.
+Der Container konnte nicht geöffnet werden.
+No se ha podido abrir el contenedor.
+Le conteneur n’a pas pu être ouvert.
+@Status_OeffnenAbgebrochen
+Opening cancelled.
+Öffnen abgebrochen.
+Apertura cancelada.
+Ouverture annulée.
+@Status_Schliesse
+Closing {0} …
+{0} wird geschlossen …
+Cerrando {0} …
+Fermeture de {0} …
+@Status_Geschlossen
+{0} has been locked and closed.
+{0} ist gesperrt und geschlossen.
+{0} se ha bloqueado y cerrado.
+{0} a été verrouillé et fermé.
+@Status_SchliessenFehler
+The container could not be closed.
+Der Container konnte nicht geschlossen werden.
+No se ha podido cerrar el contenedor.
+Le conteneur n’a pas pu être fermé.
+@Status_InBenutzung
+Not closed: files in the container are still open. Close them and try again.
+Nicht geschlossen: Im Container sind noch Dateien geöffnet. Bitte schließen und erneut versuchen.
+No se ha cerrado: aún hay archivos abiertos en el contenedor. Ciérrelos e inténtelo de nuevo.
+Non fermé : des fichiers du conteneur sont encore ouverts. Fermez-les et réessayez.
+@Frage_Erzwingen
+Files in {0} are still open.¶¶Close anyway? Unsaved changes in these files will be lost.
+In {0} sind noch Dateien geöffnet.¶¶Trotzdem schließen? Nicht gespeicherte Änderungen in diesen Dateien gehen verloren.
+Aún hay archivos abiertos en {0}.¶¶¿Cerrar de todos modos? Se perderán los cambios no guardados de esos archivos.
+Des fichiers de {0} sont encore ouverts.¶¶Fermer quand même ? Les modifications non enregistrées de ces fichiers seront perdues.
+@Frage_OffeneContainer
+Containers still open: {0}¶¶Yes: close them now¶No: leave them open (they stay open until you close them or restart Windows)¶Cancel: do not exit the program
+Noch geöffnete Container: {0}¶¶Ja: jetzt schließen¶Nein: geöffnet lassen (sie bleiben bis zum Schließen oder bis zum Neustart von Windows geöffnet)¶Abbrechen: Programm nicht beenden
+Contenedores aún abiertos: {0}¶¶Sí: cerrarlos ahora¶No: dejarlos abiertos (permanecen abiertos hasta que los cierre o reinicie Windows)¶Cancelar: no salir del programa
+Conteneurs encore ouverts : {0}¶¶Oui : les fermer maintenant¶Non : les laisser ouverts (ils le restent jusqu’à leur fermeture ou au redémarrage de Windows)¶Annuler : ne pas quitter le programme
+@Meldung_Home
+{0} cannot encrypt drives with BitLocker itself; this requires Windows Pro, Enterprise or Education.¶¶This program can still open and close existing containers here.
+{0} kann Laufwerke nicht selbst mit BitLocker verschlüsseln; das geht nur mit Windows Pro, Enterprise oder Education.¶¶Vorhandene Container lassen sich hier trotzdem öffnen und schließen.
+{0} no puede cifrar unidades con BitLocker; para ello se necesita Windows Pro, Enterprise o Education.¶¶Aun así, aquí puede abrir y cerrar contenedores existentes.
+{0} ne peut pas chiffrer lui-même des lecteurs avec BitLocker ; il faut pour cela Windows Pro, Enterprise ou Education.¶¶Vous pouvez toutefois ouvrir et fermer ici des conteneurs existants.
+@Meldung_KeinBitLocker
+BitLocker is not available on {0}. Please check that the BitLocker service is installed and enabled.
+BitLocker ist unter {0} nicht verfügbar. Bitte prüfen, ob der BitLocker-Dienst installiert und aktiviert ist.
+BitLocker no está disponible en {0}. Compruebe que el servicio BitLocker está instalado y activado.
+BitLocker n’est pas disponible sous {0}. Vérifiez que le service BitLocker est installé et activé.
+@Meldung_KeinProtokoll
+No log has been written yet.
+Es wurde noch kein Protokoll geschrieben.
+Aún no se ha escrito ningún registro.
+Aucun journal n’a encore été écrit.
+@Meldung_Kopiert
+Copied to the clipboard. Paste it into a safe place and then clear the clipboard.
+In die Zwischenablage kopiert. An einem sicheren Ort einfügen und danach die Zwischenablage leeren.
+Copiado en el portapapeles. Péguelo en un lugar seguro y vacíe después el portapapeles.
+Copié dans le presse-papiers. Collez-le en lieu sûr, puis videz le presse-papiers.
+@Meldung_Gespeichert
+Saved: {0}
+Gespeichert: {0}
+Guardado: {0}
+Enregistré : {0}
+@Hinweis_Protokoll
+Details in the log: {0}
+Einzelheiten im Protokoll: {0}
+Detalles en el registro: {0}
+Détails dans le journal : {0}
+@Dialog_Hinzufuegen
+Add existing container
+Vorhandenen Container hinzufügen
+Añadir contenedor existente
+Ajouter un conteneur existant
+@Filter_Vhd
+Virtual hard disks (*.vhdx, *.vhd)
+Virtuelle Festplatten (*.vhdx, *.vhd)
+Discos duros virtuales (*.vhdx, *.vhd)
+Disques durs virtuels (*.vhdx, *.vhd)
+@Filter_Vhdx
+Virtual hard disk (*.vhdx)
+Virtuelle Festplatte (*.vhdx)
+Disco duro virtual (*.vhdx)
+Disque dur virtuel (*.vhdx)
+@Filter_Text
+Text file (*.txt)
+Textdatei (*.txt)
+Archivo de texto (*.txt)
+Fichier texte (*.txt)
+@Dialog_Speicherort
+Location of the new container
+Speicherort des neuen Containers
+Ubicación del nuevo contenedor
+Emplacement du nouveau conteneur
+@Dialog_SchluesselSpeichern
+Save recovery key
+Wiederherstellungsschlüssel speichern
+Guardar clave de recuperación
+Enregistrer la clé de récupération
+@Fehler_KeinAdmin
+HS-BitLockerContainer needs administrator rights to attach virtual hard disks and use BitLocker.¶¶Please start the program with “Run as administrator”.
+HS-BitLockerContainer braucht Administratorrechte, um virtuelle Festplatten anzuhängen und BitLocker zu nutzen.¶¶Bitte das Programm mit „Als Administrator ausführen“ starten.
+HS-BitLockerContainer necesita derechos de administrador para conectar discos duros virtuales y usar BitLocker.¶¶Inicie el programa con «Ejecutar como administrador».
+HS-BitLockerContainer a besoin des droits d’administrateur pour attacher des disques durs virtuels et utiliser BitLocker.¶¶Lancez le programme avec « Exécuter en tant qu’administrateur ».
+@Fehler_Erstellen
+The container could not be created:¶{0}¶¶The incomplete file has been removed.
+Der Container konnte nicht erstellt werden:¶{0}¶¶Die angefangene Datei wurde entfernt.
+No se ha podido crear el contenedor:¶{0}¶¶Se ha eliminado el archivo incompleto.
+Le conteneur n’a pas pu être créé :¶{0}¶¶Le fichier incomplet a été supprimé.
+@Fehler_Oeffnen
+The container could not be opened:¶{0}
+Der Container konnte nicht geöffnet werden:¶{0}
+No se ha podido abrir el contenedor:¶{0}
+Le conteneur n’a pas pu être ouvert :¶{0}
+@Fehler_Schliessen
+The container could not be closed:¶{0}
+Der Container konnte nicht geschlossen werden:¶{0}
+No se ha podido cerrar el contenedor:¶{0}
+Le conteneur n’a pas pu être fermé :¶{0}
+@Fehler_Oeffnen_Pfad
+This cannot be opened:¶{1}¶¶{0}
+Kann nicht geöffnet werden:¶{1}¶¶{0}
+No se puede abrir:¶{1}¶¶{0}
+Impossible d’ouvrir :¶{1}¶¶{0}
+@Fehler_Speichern
+The file could not be saved:¶{0}¶¶Please choose another location.
+Die Datei konnte nicht gespeichert werden:¶{0}¶¶Bitte einen anderen Speicherort wählen.
+No se ha podido guardar el archivo:¶{0}¶¶Elija otra ubicación.
+Le fichier n’a pas pu être enregistré :¶{0}¶¶Choisissez un autre emplacement.
+@Fehler_Drucken
+Printing failed:¶{0}
+Drucken fehlgeschlagen:¶{0}
+Error al imprimir:¶{0}
+L’impression a échoué :¶{0}
+@Fehler_VhdAnlegen
+Windows could not create the virtual hard disk: {0} ({1})
+Windows konnte die virtuelle Festplatte nicht anlegen: {0} ({1})
+Windows no ha podido crear el disco duro virtual: {0} ({1})
+Windows n’a pas pu créer le disque dur virtuel : {0} ({1})
+@Fehler_VhdAnhaengen
+Windows could not attach the virtual hard disk: {0} ({1})
+Windows konnte die virtuelle Festplatte nicht anhängen: {0} ({1})
+Windows no ha podido conectar el disco duro virtual: {0} ({1})
+Windows n’a pas pu attacher le disque dur virtuel : {0} ({1})
+@Fehler_VhdAbhaengen
+Windows could not detach the virtual hard disk: {0} ({1})
+Windows konnte die virtuelle Festplatte nicht abhängen: {0} ({1})
+Windows no ha podido desconectar el disco duro virtual: {0} ({1})
+Windows n’a pas pu détacher le disque dur virtuel : {0} ({1})
+@Fehler_DateiInBenutzung
+The container file is in use – it may be open on another PC or in another program.
+Die Containerdatei wird gerade verwendet – vielleicht ist sie auf einem anderen PC oder in einem anderen Programm geöffnet.
+El archivo del contenedor está en uso; quizá esté abierto en otro PC o en otro programa.
+Le fichier du conteneur est en cours d’utilisation – il est peut-être ouvert sur un autre PC ou dans un autre programme.
+@Fehler_DateiFehlt
+The container file was not found. Please check the path (is the network drive connected?).
+Die Containerdatei wurde nicht gefunden. Bitte den Pfad prüfen (Netzlaufwerk verbunden?).
+No se ha encontrado el archivo del contenedor. Compruebe la ruta (¿está conectada la unidad de red?).
+Le fichier du conteneur est introuvable. Vérifiez le chemin (le lecteur réseau est-il connecté ?).
+@Fehler_DateiVorhanden
+A file with this name already exists.
+Eine Datei mit diesem Namen gibt es bereits.
+Ya existe un archivo con este nombre.
+Un fichier portant ce nom existe déjà.
+@Fehler_KeinPlatz
+There is not enough free space on the drive.
+Auf dem Laufwerk ist nicht genug Platz frei.
+No hay espacio libre suficiente en la unidad.
+L’espace libre sur le lecteur est insuffisant.
+@Fehler_KeineDatentraegernummer
+Windows did not report a disk number for the attached container.
+Windows hat für den angehängten Container keine Datenträgernummer gemeldet.
+Windows no ha indicado ningún número de disco para el contenedor conectado.
+Windows n’a indiqué aucun numéro de disque pour le conteneur attaché.
+@Fehler_KeinVolume
+No data partition was found in the container.
+Im Container wurde keine Datenpartition gefunden.
+No se ha encontrado ninguna partición de datos en el contenedor.
+Aucune partition de données n’a été trouvée dans le conteneur.
+@Fehler_Online
+The disk could not be brought online: {0} (code {1})
+Der Datenträger konnte nicht online geschaltet werden: {0} (Code {1})
+No se ha podido poner el disco en línea: {0} (código {1})
+Le disque n’a pas pu être mis en ligne : {0} (code {1})
+@Fehler_Initialisieren
+The disk could not be initialised: {0} (code {1})
+Der Datenträger konnte nicht initialisiert werden: {0} (Code {1})
+No se ha podido inicializar el disco: {0} (código {1})
+Le disque n’a pas pu être initialisé : {0} (code {1})
+@Fehler_Partition
+The partition could not be created: {0} (code {1})
+Die Partition konnte nicht angelegt werden: {0} (Code {1})
+No se ha podido crear la partición: {0} (código {1})
+La partition n’a pas pu être créée : {0} (code {1})
+@Fehler_Formatieren
+Formatting failed: {0} (code {1})
+Formatieren fehlgeschlagen: {0} (Code {1})
+Error al formatear: {0} (código {1})
+Le formatage a échoué : {0} (code {1})
+@Fehler_Laufwerksbuchstabe
+No drive letter could be assigned (are all letters in use?): {0} (code {1})
+Es konnte kein Laufwerksbuchstabe vergeben werden (alle Buchstaben belegt?): {0} (Code {1})
+No se ha podido asignar una letra de unidad (¿están todas en uso?): {0} (código {1})
+Aucune lettre de lecteur n’a pu être attribuée (toutes les lettres sont-elles utilisées ?) : {0} (code {1})
+@Fehler_BitLockerVolume
+BitLocker does not recognise the container’s drive.
+BitLocker erkennt das Laufwerk des Containers nicht.
+BitLocker no reconoce la unidad del contenedor.
+BitLocker ne reconnaît pas le lecteur du conteneur.
+@Fehler_Wiederherstellungsschluessel
+The recovery key could not be created: {0} ({1})
+Der Wiederherstellungsschlüssel konnte nicht angelegt werden: {0} ({1})
+No se ha podido crear la clave de recuperación: {0} ({1})
+La clé de récupération n’a pas pu être créée : {0} ({1})
+@Fehler_Zugangscode
+The access code could not be set (does a group policy require a different length or complexity?): {0} ({1})
+Der Zugangscode konnte nicht festgelegt werden (verlangt eine Gruppenrichtlinie eine andere Länge oder Komplexität?): {0} ({1})
+No se ha podido establecer el código de acceso (¿exige una directiva de grupo otra longitud o complejidad?): {0} ({1})
+Le code d’accès n’a pas pu être défini (une stratégie de groupe exige-t-elle une autre longueur ou complexité ?) : {0} ({1})
+@Fehler_Verschluesseln
+Encryption failed: {0} ({1})
+Verschlüsseln fehlgeschlagen: {0} ({1})
+Error al cifrar: {0} ({1})
+Le chiffrement a échoué : {0} ({1})
+@Fehler_KeinFortschritt
+BitLocker did not start encrypting.
+BitLocker hat nicht mit dem Verschlüsseln begonnen.
+BitLocker no ha empezado a cifrar.
+BitLocker n’a pas commencé le chiffrement.
+@Fehler_Entsperren
+Unlocking failed: {0} ({1})
+Entsperren fehlgeschlagen: {0} ({1})
+Error al desbloquear: {0} ({1})
+Le déverrouillage a échoué : {0} ({1})
+@Fehler_Sperren
+Locking failed: {0} ({1})
+Sperren fehlgeschlagen: {0} ({1})
+Error al bloquear: {0} ({1})
+Le verrouillage a échoué : {0} ({1})
+@Fehler_Status
+The BitLocker status could not be read: {0} ({1})
+Der BitLocker-Zustand konnte nicht gelesen werden: {0} ({1})
+No se ha podido leer el estado de BitLocker: {0} ({1})
+L’état BitLocker n’a pas pu être lu : {0} ({1})
+@Pruefung_PfadUngueltig
+Please enter a complete path for the container file, e.g. D:\Containers\Vault.vhdx.
+Bitte einen vollständigen Pfad für die Containerdatei angeben, z. B. D:\Container\Tresor.vhdx.
+Indique una ruta completa para el archivo del contenedor, p. ej. D:\Contenedores\Cofre.vhdx.
+Indiquez un chemin complet pour le fichier du conteneur, par ex. D:\Conteneurs\Coffre.vhdx.
+@Pruefung_OrdnerFehlt
+The folder “{0}” does not exist or cannot be reached. For network drives please enter the UNC path (\\server\share\…).
+Der Ordner „{0}“ existiert nicht oder ist nicht erreichbar. Bei Netzlaufwerken bitte den UNC-Pfad angeben (\\Server\Freigabe\…).
+La carpeta «{0}» no existe o no es accesible. Para unidades de red, indique la ruta UNC (\\servidor\recurso\…).
+Le dossier « {0} » n’existe pas ou n’est pas accessible. Pour les lecteurs réseau, indiquez le chemin UNC (\\serveur\partage\…).
+@Pruefung_DateiVorhanden
+“{0}” already exists. Please choose another name – an existing file is never overwritten.
+„{0}“ gibt es bereits. Bitte einen anderen Namen wählen – eine vorhandene Datei wird nie überschrieben.
+«{0}» ya existe. Elija otro nombre: un archivo existente no se sobrescribe nunca.
+« {0} » existe déjà. Choisissez un autre nom – un fichier existant n’est jamais écrasé.
+@Pruefung_Groesse
+The size must be between {0} and {1} GB.
+Die Größe muss zwischen {0} und {1} GB liegen.
+El tamaño debe estar entre {0} y {1} GB.
+La taille doit être comprise entre {0} et {1} GB.
+@Pruefung_PlatzFest
+Only {0} are free at the location – not enough for a container of fixed size.
+Am Speicherort sind nur {0} frei – zu wenig für einen Container fester Größe.
+En la ubicación solo hay {0} libres: no basta para un contenedor de tamaño fijo.
+Seulement {0} libres à cet emplacement – insuffisant pour un conteneur de taille fixe.
+@Pruefung_PlatzDynamisch
+Only {0} are free at the location. The dynamic container can be created, but it cannot grow to its full size.
+Am Speicherort sind nur {0} frei. Der dynamische Container lässt sich anlegen, kann aber nicht bis zur vollen Größe wachsen.
+En la ubicación solo hay {0} libres. El contenedor dinámico se puede crear, pero no podrá crecer hasta su tamaño completo.
+Seulement {0} libres à cet emplacement. Le conteneur dynamique peut être créé, mais il ne pourra pas atteindre sa taille complète.
+@Pruefung_Fat32
+The location is formatted with FAT32, which allows files of at most 4 GB. Please choose a size below 4 GB or another drive.
+Der Speicherort ist mit FAT32 formatiert; dort sind Dateien nur bis 4 GB möglich. Bitte eine Größe unter 4 GB oder ein anderes Laufwerk wählen.
+La ubicación está formateada con FAT32, que solo admite archivos de hasta 4 GB. Elija un tamaño inferior a 4 GB u otra unidad.
+L’emplacement est formaté en FAT32, qui n’accepte que des fichiers de 4 GB au plus. Choisissez une taille inférieure à 4 GB ou un autre lecteur.
+@Pruefung_Laufwerksbuchstabe
+The location is a network drive letter. Programs with administrator rights often cannot see such letters – if problems occur, use the UNC path (\\server\share\…).
+Der Speicherort ist ein Netzlaufwerksbuchstabe. Programme mit Administratorrechten sehen solche Buchstaben oft nicht – bei Problemen den UNC-Pfad (\\Server\Freigabe\…) verwenden.
+La ubicación es una letra de unidad de red. Los programas con derechos de administrador a menudo no ven esas letras: si hay problemas, use la ruta UNC (\\servidor\recurso\…).
+L’emplacement est une lettre de lecteur réseau. Les programmes disposant des droits d’administrateur ne voient souvent pas ces lettres – en cas de problème, utilisez le chemin UNC (\\serveur\partage\…).
+@Pruefung_Netzwerk
+The container will be stored on the network. On some NAS devices (e.g. FRITZ!Box) only containers of fixed size work. Never open the container on two PCs at the same time – this can destroy its contents.
+Der Container wird im Netzwerk gespeichert. Auf manchen NAS (z. B. FRITZ!Box) funktionieren nur Container fester Größe. Den Container nie auf zwei PCs gleichzeitig öffnen – das kann den Inhalt zerstören.
+El contenedor se guardará en la red. En algunos NAS (p. ej. FRITZ!Box) solo funcionan contenedores de tamaño fijo. No abra nunca el contenedor en dos PC a la vez: podría destruir su contenido.
+Le conteneur sera enregistré sur le réseau. Sur certains NAS (par ex. FRITZ!Box), seuls les conteneurs de taille fixe fonctionnent. N’ouvrez jamais le conteneur sur deux PC à la fois – cela peut détruire son contenu.
+@Pruefung_CodeLeer
+Please enter an access code.
+Bitte einen Zugangscode eingeben.
+Introduzca un código de acceso.
+Saisissez un code d’accès.
+@Pruefung_CodeKurz
+The access code must be at least {0} characters long.
+Der Zugangscode muss mindestens {0} Zeichen lang sein.
+El código de acceso debe tener al menos {0} caracteres.
+Le code d’accès doit comporter au moins {0} caractères.
+@Pruefung_CodeLang
+The access code may be at most {1} characters long.
+Der Zugangscode darf höchstens {1} Zeichen lang sein.
+El código de acceso puede tener como máximo {1} caracteres.
+Le code d’accès peut comporter au plus {1} caractères.
+@Pruefung_CodeZeichen
+The access code must not contain control characters.
+Der Zugangscode darf keine Steuerzeichen enthalten.
+El código de acceso no puede contener caracteres de control.
+Le code d’accès ne doit pas contenir de caractères de contrôle.
+@Pruefung_CodeUngleich
+The two entries of the access code do not match.
+Die beiden Eingaben des Zugangscodes stimmen nicht überein.
+Las dos entradas del código de acceso no coinciden.
+Les deux saisies du code d’accès ne correspondent pas.
+@Pruefung_CodeLeerEingabe
+Please enter the access code.
+Bitte den Zugangscode eingeben.
+Introduzca el código de acceso.
+Saisissez le code d’accès.
+@Pruefung_SchluesselFormat
+This is not a valid recovery key. It consists of 48 digits in 8 groups of 6, e.g. 111111-222222-…
+Das ist kein gültiger Wiederherstellungsschlüssel. Er besteht aus 48 Ziffern in 8 Gruppen zu 6, z. B. 111111-222222-…
+No es una clave de recuperación válida. Consta de 48 dígitos en 8 grupos de 6, p. ej. 111111-222222-…
+Ce n’est pas une clé de récupération valide. Elle comporte 48 chiffres en 8 groupes de 6, par ex. 111111-222222-…
+@Pruefung_SchluesselImContainer
+The key file must not be saved inside the container – it would be locked together with it.
+Die Schlüsseldatei darf nicht im Container liegen – sie wäre mit ihm zusammen gesperrt.
+El archivo de la clave no puede guardarse dentro del contenedor: quedaría bloqueado junto con él.
+Le fichier de la clé ne doit pas être enregistré dans le conteneur – il serait verrouillé avec lui.
+@Pruefung_SchluesselGleichesLaufwerk
+The key file would be on the same drive as the container file, so anyone who has this drive would have both. Better: a separately kept USB stick, a password manager or a printout.
+Die Schlüsseldatei läge auf demselben Laufwerk wie die Containerdatei – wer das Laufwerk hat, hätte dann beides. Besser: ein getrennt aufbewahrter USB-Stick, ein Kennwort-Manager oder ein Ausdruck.
+El archivo de la clave estaría en la misma unidad que el archivo del contenedor: quien tenga esa unidad tendría ambos. Mejor: una memoria USB guardada aparte, un gestor de contraseñas o una copia impresa.
+Le fichier de la clé se trouverait sur le même lecteur que le fichier du conteneur : quiconque possède ce lecteur aurait les deux. Mieux : une clé USB conservée ailleurs, un gestionnaire de mots de passe ou une impression.
+@Frage_TrotzdemErstellen
+Create the container anyway?
+Container trotzdem erstellen?
+¿Crear el contenedor de todos modos?
+Créer le conteneur quand même ?
+@Frage_TrotzdemSpeichern
+Save here anyway?
+Trotzdem hier speichern?
+¿Guardar aquí de todos modos?
+Enregistrer ici quand même ?
+@Frage_SchluesselNichtGesichert
+You have not confirmed that the recovery key is kept in a safe place. Without the access code and the recovery key, the data in the container cannot be recovered.¶¶Close anyway?
+Es ist nicht bestätigt, dass der Wiederherstellungsschlüssel sicher aufbewahrt ist. Ohne Zugangscode und Wiederherstellungsschlüssel sind die Daten im Container nicht wiederherstellbar.¶¶Trotzdem schließen?
+No ha confirmado que la clave de recuperación esté guardada en un lugar seguro. Sin el código de acceso y la clave de recuperación, los datos del contenedor no se pueden recuperar.¶¶¿Cerrar de todos modos?
+Vous n’avez pas confirmé que la clé de récupération est conservée en lieu sûr. Sans le code d’accès ni la clé de récupération, les données du conteneur sont irrécupérables.¶¶Fermer quand même ?
+@Neu_Titel
+New container
+Neuer Container
+Nuevo contenedor
+Nouveau conteneur
+@Neu_Speicherort
+&Location:
+&Speicherort:
+&Ubicación:
+Empl&acement :
+@Neu_Speicherort_Name
+Location of the container file
+Speicherort der Containerdatei
+Ubicación del archivo del contenedor
+Emplacement du fichier du conteneur
+@Knopf_Durchsuchen
+B&rowse …
+D&urchsuchen …
+E&xaminar …
+&Parcourir …
+@Neu_Durchsuchen_Name
+Choose location
+Speicherort auswählen
+Elegir ubicación
+Choisir l’emplacement
+@Neu_Groesse
+&Size (GB):
+&Größe (GB):
+&Tamaño (GB):
+&Taille (GB) :
+@Neu_Groesse_Name
+Size in gigabytes
+Größe in Gigabyte
+Tamaño en gigabytes
+Taille en gigaoctets
+@Hinweis_Groesse
+1 GB to 64 TB
+1 GB bis 64 TB
+de 1 GB a 64 TB
+de 1 GB à 64 TB
+@Hinweis_GroesseFrei
+free at the location: {0}
+frei am Speicherort: {0}
+libre en la ubicación: {0}
+libre à cet emplacement : {0}
+@Neu_Art
+Type:
+Art:
+Tipo:
+Type :
+@Art_DynamischLang
+&dynamic (grows with the content)
+dyna&misch (wächst mit dem Inhalt)
+di&námico (crece con el contenido)
+&dynamique (croît avec le contenu)
+@Art_FestLang
+fi&xed size (takes up all the space at once)
+&feste Größe (belegt den Platz sofort)
+tamaño fi&jo (ocupa todo el espacio de inmediato)
+taille fi&xe (occupe tout l’espace immédiatement)
+@Art_Dynamisch
+dynamic
+dynamisch
+dinámico
+dynamique
+@Art_Fest
+fixed size
+feste Größe
+tamaño fijo
+taille fixe
+@Neu_Dateisystem
+File s&ystem:
+Dateis&ystem:
+&Sistema de archivos:
+&Système de fichiers :
+@Neu_Dateisystem_Name
+File system
+Dateisystem
+Sistema de archivos
+Système de fichiers
+@Hinweis_Dateisystem
+NTFS recommended; exFAT only if required
+NTFS empfohlen; exFAT nur bei Bedarf
+se recomienda NTFS; exFAT solo si es necesario
+NTFS recommandé ; exFAT uniquement si nécessaire
+@Neu_Verschluesselung
+E&ncryption:
+&Verschlüsselung:
+Ci&frado:
+&Chiffrement :
+@Neu_Verschluesselung_Name
+Encryption method
+Verschlüsselungsverfahren
+Método de cifrado
+Méthode de chiffrement
+@Hinweis_Verschluesselung
+XTS-AES 256 recommended; AES-CBC only for Windows 7 and 8
+XTS-AES 256 empfohlen; AES-CBC nur für Windows 7 und 8
+se recomienda XTS-AES 256; AES-CBC solo para Windows 7 y 8
+XTS-AES 256 recommandé ; AES-CBC uniquement pour Windows 7 et 8
+@Neu_Zugangscode
+Access code:
+Zugangscode:
+Código de acceso:
+Code d’accès :
+@Code_Erzeugen
+&generate (recommended)
+&erzeugen (empfohlen)
+&generar (recomendado)
+&générer (recommandé)
+@Code_Eigen
+choose my o&wn
+selbst &wählen
+elegir uno &propio
+choisir mon c&ode
+@Neu_EigenerCode
+Own &code:
+Eigener &Code:
+&Código propio:
+Code pe&rsonnel :
+@Neu_EigenerCode_Name
+Own access code
+Eigener Zugangscode
+Código de acceso propio
+Code d’accès personnel
+@Code_Anzeigen
+Show c&haracters
+Zeichen &anzeigen
+&Mostrar caracteres
+Affic&her les caractères
+@Code_AnzeigenKurz
+Show c&haracters
+Zeichen &anzeigen
+&Mostrar caracteres
+Affic&her les caractères
+@Neu_Wiederholen
+Re&peat:
+Wiederh&olen:
+&Repetir:
+Confir&mer :
+@Neu_Wiederholen_Name
+Repeat access code
+Zugangscode wiederholen
+Repetir código de acceso
+Confirmer le code d’accès
+@Hinweis_Code
+at least {0} characters; long passphrases are safest
+mindestens {0} Zeichen; lange Sätze sind am sichersten
+al menos {0} caracteres; las frases largas son las más seguras
+au moins {0} caractères ; les longues phrases sont les plus sûres
+@Hinweis_NetzwerkDialog
+Network location: on some NAS devices (e.g. FRITZ!Box) only “fixed size” works; never open the container on two PCs at the same time.
+Netzwerk-Speicherort: Auf manchen NAS (z. B. FRITZ!Box) funktioniert nur „feste Größe“; den Container nie auf zwei PCs gleichzeitig öffnen.
+Ubicación de red: en algunos NAS (p. ej. FRITZ!Box) solo funciona «tamaño fijo»; no abra nunca el contenedor en dos PC a la vez.
+Emplacement réseau : sur certains NAS (par ex. FRITZ!Box), seule la « taille fixe » fonctionne ; n’ouvrez jamais le conteneur sur deux PC à la fois.
+@Hinweis_Laufwerksbuchstabe
+Better use the UNC path (\\server\share\…) instead of the drive letter.
+Besser den UNC-Pfad (\\Server\Freigabe\…) statt des Laufwerksbuchstabens verwenden.
+Es mejor usar la ruta UNC (\\servidor\recurso\…) en lugar de la letra de unidad.
+Utilisez de préférence le chemin UNC (\\serveur\partage\…) plutôt que la lettre de lecteur.
+@Hinweis_Fest
+Fixed size: creating takes longer because Windows writes the whole file.
+Feste Größe: Das Anlegen dauert länger, weil Windows die ganze Datei schreibt.
+Tamaño fijo: la creación tarda más porque Windows escribe el archivo completo.
+Taille fixe : la création prend plus de temps car Windows écrit le fichier entier.
+@Knopf_AbbrechenDialog
+C&ancel
+Abbrec&hen
+Cance&lar
+A&nnuler
+@Knopf_Erstellen
+Cr&eate
+E&rstellen
+Cr&ear
+Cré&er
+@Vorgabe_Dateiname
+Vault
+Tresor
+Cofre
+Coffre
+@Ergebnis_Titel
+Container created – keep the key safe
+Container erstellt – Schlüssel sicher aufbewahren
+Contenedor creado: guarde la clave en un lugar seguro
+Conteneur créé – conservez la clé en lieu sûr
+@Ergebnis_Text
+The container has been created and is open as drive {0}. Keep the recovery key and the access code in a safe place, separately from the container. Without them nobody – not even HubeSoft – can recover the data.
+Der Container ist erstellt und als Laufwerk {0} geöffnet. Wiederherstellungsschlüssel und Zugangscode sicher und getrennt vom Container aufbewahren. Ohne sie kann niemand – auch HubeSoft nicht – die Daten wiederherstellen.
+El contenedor se ha creado y está abierto como unidad {0}. Guarde la clave de recuperación y el código de acceso en un lugar seguro, separados del contenedor. Sin ellos nadie, ni siquiera HubeSoft, puede recuperar los datos.
+Le conteneur a été créé et est ouvert comme lecteur {0}. Conservez la clé de récupération et le code d’accès en lieu sûr, séparément du conteneur. Sans eux, personne – pas même HubeSoft – ne peut récupérer les données.
+@Ergebnis_TextOhne
+Test mode: the container has been created WITHOUT BitLocker and is open as drive {0}.
+Testmodus: Der Container wurde OHNE BitLocker erstellt und ist als Laufwerk {0} geöffnet.
+Modo de prueba: el contenedor se ha creado SIN BitLocker y está abierto como unidad {0}.
+Mode test : le conteneur a été créé SANS BitLocker et est ouvert comme lecteur {0}.
+@Ergebnis_Container
+Container:
+Container:
+Contenedor:
+Conteneur :
+@Ergebnis_Schluessel
+&Recovery key:
+&Wiederherstellungsschlüssel:
+Clave de &recuperación:
+Clé de &récupération :
+@Ergebnis_Schluessel_Name
+Recovery key (48 digits)
+Wiederherstellungsschlüssel (48 Ziffern)
+Clave de recuperación (48 dígitos)
+Clé de récupération (48 chiffres)
+@Ergebnis_Kennung
+Key ID:
+Schlüsselkennung:
+Identificador de clave:
+Identifiant de clé :
+@Ergebnis_Code
+Access &code:
+&Zugangscode:
+&Código de acceso:
+&Code d’accès :
+@Ergebnis_Code_Name
+Access code
+Zugangscode
+Código de acceso
+Code d’accès
+@Ergebnis_CodeErzeugt
+generated – note it down exactly, including the hyphens
+erzeugt – genau so notieren, mit Bindestrichen
+generado: anótelo tal cual, con los guiones
+généré – notez-le exactement, tirets compris
+@Ergebnis_CodeEigen
+chosen by you – not shown again
+selbst gewählt – wird nicht noch einmal angezeigt
+elegido por usted: no se vuelve a mostrar
+choisi par vous – n’est pas réaffiché
+@Ergebnis_CodeAufnehmen
+&Include the access code in the file, printout and copy
+Zugangscode in Datei, Ausdruck und Kopie &aufnehmen
+&Incluir el código de acceso en el archivo, la impresión y la copia
+&Inclure le code d’accès dans le fichier, l’impression et la copie
+@Ergebnis_CodeAufnehmen_Info
+Safer: keep the access code and the recovery key separately.
+Sicherer: Zugangscode und Wiederherstellungsschlüssel getrennt aufbewahren.
+Más seguro: guarde por separado el código de acceso y la clave de recuperación.
+Plus sûr : conservez séparément le code d’accès et la clé de récupération.
+@Knopf_KopierenSchluessel
+Cop&y
+&Kopieren
+C&opiar
+C&opier
+@Knopf_Speichern
+&Save …
+&Speichern …
+&Guardar …
+&Enregistrer …
+@Knopf_Drucken
+&Print …
+&Drucken …
+Im&primir …
+Im&primer …
+@Ergebnis_Gesichert
+I have &kept the recovery key in a safe place
+&Ich habe den Wiederherstellungsschlüssel sicher aufbewahrt
+&He guardado la clave de recuperación en un lugar seguro
+J’ai &mis la clé de récupération en lieu sûr
+@Knopf_Fertig
+&Done
+&Fertig
+&Listo
+&Terminé
+@Entsperren_Titel
+Unlock container
+Container entsperren
+Desbloquear contenedor
+Déverrouiller le conteneur
+@Entsperren_Text
+{0} is protected with BitLocker. Please enter the access code or the recovery key.
+{0} ist mit BitLocker geschützt. Bitte Zugangscode oder Wiederherstellungsschlüssel eingeben.
+{0} está protegido con BitLocker. Introduzca el código de acceso o la clave de recuperación.
+{0} est protégé par BitLocker. Saisissez le code d’accès ou la clé de récupération.
+@Entsperren_Mit
+Unlock with:
+Entsperren mit:
+Desbloquear con:
+Déverrouiller avec :
+@Entsperren_Code
+Access &code
+&Zugangscode
+&Código de acceso
+&Code d’accès
+@Entsperren_Schluessel
+&Recovery key
+&Wiederherstellungsschlüssel
+Clave de &recuperación
+Clé de &récupération
+@Entsperren_Eingabe
+&Input:
+&Eingabe:
+&Entrada:
+&Saisie :
+@Entsperren_Code_Name
+Access code
+Zugangscode
+Código de acceso
+Code d’accès
+@Entsperren_Schluessel_Name
+Recovery key
+Wiederherstellungsschlüssel
+Clave de recuperación
+Clé de récupération
+@Hinweis_CodeEingabe
+the access code generated or chosen when the container was created
+der beim Erstellen erzeugte oder gewählte Zugangscode
+el código de acceso generado o elegido al crear el contenedor
+le code d’accès généré ou choisi lors de la création
+@Hinweis_Schluesselformat
+48 digits; hyphens and spaces are optional
+48 Ziffern; Bindestriche und Leerzeichen sind beliebig
+48 dígitos; guiones y espacios opcionales
+48 chiffres ; tirets et espaces facultatifs
+@Knopf_Entsperren
+&Unlock
+Ent&sperren
+&Desbloquear
+&Déverrouiller
+@Entsperren_FalscherCode
+The access code is not correct. Please try again (upper and lower case matter).
+Der Zugangscode stimmt nicht. Bitte erneut versuchen (auf Groß- und Kleinschreibung achten).
+El código de acceso no es correcto. Inténtelo de nuevo (se distinguen mayúsculas y minúsculas).
+Le code d’accès est incorrect. Réessayez (attention aux majuscules et minuscules).
+@Entsperren_FalscherSchluessel
+The recovery key does not match this container.
+Der Wiederherstellungsschlüssel passt nicht zu diesem Container.
+La clave de recuperación no corresponde a este contenedor.
+La clé de récupération ne correspond pas à ce conteneur.
+@Schluessel_Titel
+BitLocker recovery key – HS-BitLockerContainer
+BitLocker-Wiederherstellungsschlüssel – HS-BitLockerContainer
+Clave de recuperación de BitLocker – HS-BitLockerContainer
+Clé de récupération BitLocker – HS-BitLockerContainer
+@Schluessel_Container
+Container file
+Containerdatei
+Archivo del contenedor
+Fichier du conteneur
+@Schluessel_Erstellt
+Created
+Erstellt am
+Creado el
+Créé le
+@Schluessel_Kennung
+Key ID
+Schlüsselkennung
+Identificador de clave
+Identifiant de clé
+@Schluessel_Schluessel
+Recovery key
+Wiederherstellungsschlüssel
+Clave de recuperación
+Clé de récupération
+@Schluessel_Code
+Access code
+Zugangscode
+Código de acceso
+Code d’accès
+@Schluessel_Hinweis
+How to open the container:¶  • with HS-BitLockerContainer: select it in the list and choose “Open”, or¶  • without the program: double-click the .vhdx file in Explorer, open the new drive and enter the access code.¶If the access code has been forgotten, choose “More options” → “Enter recovery key” and type the 48-digit key above.¶¶Keep this document in a safe place, separately from the container.
+So wird der Container geöffnet:¶  • mit HS-BitLockerContainer: in der Liste markieren und „Öffnen“ wählen, oder¶  • ohne das Programm: die .vhdx-Datei im Explorer doppelklicken, das neue Laufwerk öffnen und den Zugangscode eingeben.¶Ist der Zugangscode vergessen, „Weitere Optionen“ → „Wiederherstellungsschlüssel eingeben“ wählen und den 48-stelligen Schlüssel oben eintippen.¶¶Dieses Dokument sicher und getrennt vom Container aufbewahren.
+Cómo abrir el contenedor:¶  • con HS-BitLockerContainer: selecciónelo en la lista y elija «Abrir», o¶  • sin el programa: haga doble clic en el archivo .vhdx en el Explorador, abra la nueva unidad e introduzca el código de acceso.¶Si ha olvidado el código de acceso, elija «Más opciones» → «Escribir clave de recuperación» e introduzca la clave de 48 dígitos indicada arriba.¶¶Guarde este documento en un lugar seguro, separado del contenedor.
+Pour ouvrir le conteneur :¶  • avec HS-BitLockerContainer : sélectionnez-le dans la liste et choisissez « Ouvrir », ou¶  • sans le programme : double-cliquez sur le fichier .vhdx dans l’Explorateur, ouvrez le nouveau lecteur et saisissez le code d’accès.¶En cas d’oubli du code d’accès, choisissez « Plus d’options » → « Entrer la clé de récupération » et tapez la clé à 48 chiffres ci-dessus.¶¶Conservez ce document en lieu sûr, séparément du conteneur.
+@Schluessel_Fuss
+Created with {0} {1} – {2}
+Erstellt mit {0} {1} – {2}
+Creado con {0} {1} – {2}
+Créé avec {0} {1} – {2}
+@Schluessel_Dateiname
+{0} – recovery key.txt
+{0} – Wiederherstellungsschlüssel.txt
+{0} – clave de recuperación.txt
+{0} – clé de récupération.txt
+@Schritt_Anlegen
+Creating the virtual hard disk …
+Virtuelle Festplatte wird angelegt …
+Creando el disco duro virtual …
+Création du disque dur virtuel …
+@Schritt_Anhaengen
+Attaching the virtual hard disk …
+Virtuelle Festplatte wird angehängt …
+Conectando el disco duro virtual …
+Attachement du disque dur virtuel …
+@Schritt_Formatieren
+Partitioning and formatting …
+Partitionieren und Formatieren …
+Particionando y formateando …
+Partitionnement et formatage …
+@Schritt_Verschluesseln
+Encrypting with BitLocker …
+Verschlüsseln mit BitLocker …
+Cifrando con BitLocker …
+Chiffrement avec BitLocker …
+@Schritt_Fertig
+Done.
+Fertig.
+Terminado.
+Terminé.
+@Schritt_Abhaengen
+Detaching the virtual hard disk …
+Virtuelle Festplatte wird abgehängt …
+Desconectando el disco duro virtual …
+Détachement du disque dur virtuel …
+@Log_Titel
+{0} {1} – log
+{0} {1} – Protokoll
+{0} {1} – registro
+{0} {1} – journal
+@Log_Vorgang
+Operation
+Vorgang
+Operación
+Opération
+@Log_Op_Erstellen
+create container
+Container erstellen
+crear contenedor
+créer un conteneur
+@Log_Op_Oeffnen
+open container
+Container öffnen
+abrir contenedor
+ouvrir un conteneur
+@Log_Op_Schliessen
+close container
+Container schließen
+cerrar contenedor
+fermer un conteneur
+@Log_Container
+Container
+Container
+Contenedor
+Conteneur
+@Log_Windows
+Windows
+Windows
+Windows
+Windows
+@Log_Gestartet
+Started
+Gestartet
+Inicio
+Début
+@Log_Beendet
+Finished
+Beendet
+Fin
+Fin
+@Log_Dauer
+Duration
+Dauer
+Duración
+Durée
+@Log_Groesse
+Size
+Größe
+Tamaño
+Taille
+@Log_Dateisystem
+File system
+Dateisystem
+Sistema de archivos
+Système de fichiers
+@Log_Verfahren
+Encryption
+Verschlüsselung
+Cifrado
+Chiffrement
+@Log_Codeherkunft
+Access code
+Zugangscode
+Código de acceso
+Code d’accès
+@Log_CodeErzeugt
+generated by the program (not logged)
+vom Programm erzeugt (nicht protokolliert)
+generado por el programa (no registrado)
+généré par le programme (non journalisé)
+@Log_CodeEigen
+chosen by the user (not logged)
+selbst gewählt (nicht protokolliert)
+elegido por el usuario (no registrado)
+choisi par l’utilisateur (non journalisé)
+@Log_Speicherort
+Location
+Speicherort
+Ubicación
+Emplacement
+@Log_Netzwerk
+network
+Netzwerk
+red
+réseau
+@Log_OhneBitLocker
+without BitLocker
+ohne BitLocker
+sin BitLocker
+sans BitLocker
+@Log_Schritte
+Steps:
+Schritte:
+Pasos:
+Étapes :
+@Log_Datentraeger
+Attached as disk {0}.
+Angehängt als Datenträger {0}.
+Conectado como disco {0}.
+Attaché comme disque {0}.
+@Log_Laufwerk
+Drive letter: {0}
+Laufwerksbuchstabe: {0}
+Letra de unidad: {0}
+Lettre de lecteur : {0}
+@Log_Schluesselkennung
+Recovery key created, ID {0} (the key itself is not logged).
+Wiederherstellungsschlüssel angelegt, Kennung {0} (der Schlüssel selbst wird nicht protokolliert).
+Clave de recuperación creada, identificador {0} (la clave no se registra).
+Clé de récupération créée, identifiant {0} (la clé elle-même n’est pas journalisée).
+@Log_ExplorerGeschlossen
+Explorer windows showing the container closed: {0}.
+Explorer-Fenster mit dem Container geschlossen: {0}.
+Ventanas del Explorador que mostraban el contenedor cerradas: {0}.
+Fenêtres de l’Explorateur affichant le conteneur fermées : {0}.
+@Log_Aufgeraeumt
+Incomplete container removed.
+Angefangener Container entfernt.
+Contenedor incompleto eliminado.
+Conteneur incomplet supprimé.
+@Log_AufraeumenFehler
+Clean-up failed: {0}
+Aufräumen fehlgeschlagen: {0}
+Error al limpiar: {0}
+Échec du nettoyage : {0}
+@Log_Gesperrt
+Drive is locked with BitLocker.
+Laufwerk ist mit BitLocker gesperrt.
+La unidad está bloqueada con BitLocker.
+Le lecteur est verrouillé par BitLocker.
+@Log_Entsperrt
+Drive is unlocked.
+Laufwerk ist entsperrt.
+La unidad está desbloqueada.
+Le lecteur est déverrouillé.
+@Log_EntsperrenCode
+Unlocking with access code …
+Entsperren mit Zugangscode …
+Desbloqueando con código de acceso …
+Déverrouillage avec le code d’accès …
+@Log_EntsperrenSchluessel
+Unlocking with recovery key …
+Entsperren mit Wiederherstellungsschlüssel …
+Desbloqueando con clave de recuperación …
+Déverrouillage avec la clé de récupération …
+@Log_FalscherCode
+Wrong access code or recovery key.
+Falscher Zugangscode bzw. Wiederherstellungsschlüssel.
+Código de acceso o clave de recuperación incorrectos.
+Code d’accès ou clé de récupération incorrects.
+@Log_Abgehaengt
+Opening cancelled; disk detached again.
+Öffnen abgebrochen; Datenträger wieder abgehängt.
+Apertura cancelada; disco desconectado de nuevo.
+Ouverture annulée ; disque de nouveau détaché.
+@Log_NichtAngehaengt
+The container was not attached.
+Der Container war nicht angehängt.
+El contenedor no estaba conectado.
+Le conteneur n’était pas attaché.
+@Log_Sperren
+Locking with BitLocker …
+Sperren mit BitLocker …
+Bloqueando con BitLocker …
+Verrouillage avec BitLocker …
+@Log_SperrenErzwungen
+Locking with BitLocker (forced, files were open) …
+Sperren mit BitLocker (erzwungen, Dateien waren geöffnet) …
+Bloqueando con BitLocker (forzado, había archivos abiertos) …
+Verrouillage avec BitLocker (forcé, des fichiers étaient ouverts) …
+@Log_InBenutzung
+Files in the container are still open – not closed.
+Im Container sind noch Dateien geöffnet – nicht geschlossen.
+Aún hay archivos abiertos en el contenedor: no se ha cerrado.
+Des fichiers du conteneur sont encore ouverts – non fermé.
+@Log_Ergebnis
+Result: {0}
+Ergebnis: {0}
+Resultado: {0}
+Résultat : {0}
+@Log_Ausgang_Laeuft
+incomplete
+unvollständig
+incompleto
+incomplet
+@Log_Ausgang_Erfolgreich
+successful
+erfolgreich
+correcto
+réussi
+@Log_Ausgang_Fehler
+error
+Fehler
+error
+erreur
+@Log_Ausgang_Abgebrochen
+cancelled
+abgebrochen
+cancelado
+annulé
+@Log_KeineGeheimnisse
+This log never contains the access code or the recovery key.
+Dieses Protokoll enthält nie den Zugangscode oder den Wiederherstellungsschlüssel.
+Este registro nunca contiene el código de acceso ni la clave de recuperación.
+Ce journal ne contient jamais le code d’accès ni la clé de récupération.
+@Fehler_Edition
+{0} does not support this BitLocker function. Creating containers requires Windows Pro, Enterprise or Education.
+{0} unterstützt diese BitLocker-Funktion nicht. Zum Erstellen von Containern ist Windows Pro, Enterprise oder Education nötig.
+{0} no admite esta función de BitLocker. Para crear contenedores se necesita Windows Pro, Enterprise o Education.
+{0} ne prend pas en charge cette fonction BitLocker. La création de conteneurs nécessite Windows Pro, Enterprise ou Education.
+@Fehler_NetzDynamisch
+This network location does not support dynamic containers. Please choose “fixed size”.¶¶Details: {0}
+Dieser Netzwerk-Speicherort unterstützt keine dynamischen Container. Bitte „feste Größe“ wählen.¶¶Einzelheiten: {0}
+Esta ubicación de red no admite contenedores dinámicos. Elija «tamaño fijo».¶¶Detalles: {0}
+Cet emplacement réseau ne prend pas en charge les conteneurs dynamiques. Choisissez « taille fixe ».¶¶Détails : {0}
