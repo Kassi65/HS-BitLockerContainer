@@ -78,10 +78,10 @@ en.InfoSub=Administrator rights and Windows edition
 de.InfoSub=Administratorrechte und Windows-Edition
 es.InfoSub=Derechos de administrador y edición de Windows
 fr.InfoSub=Droits d’administrateur et édition de Windows
-en.InfoText=• {#AppName} always runs with administrator rights, because attaching containers and BitLocker require them. Windows asks for confirmation at every start.%n%n• Creating encrypted containers requires Windows 10/11 Pro, Enterprise or Education. Windows Home cannot create BitLocker containers.%n%n• This is a pre-release that has not yet been tested on every Windows edition.
-de.InfoText=• {#AppName} läuft immer mit Administratorrechten, weil das Anhängen von Containern und BitLocker sie benötigen. Windows fragt bei jedem Start nach.%n%n• Zum Erstellen verschlüsselter Container ist Windows 10/11 Pro, Enterprise oder Education nötig. Windows Home kann keine BitLocker-Container erstellen.%n%n• Dies ist eine Vorabversion, die noch nicht unter allen Windows-Editionen getestet wurde.
-es.InfoText=• {#AppName} se ejecuta siempre con derechos de administrador, porque conectar contenedores y BitLocker los requieren. Windows pide confirmación en cada inicio.%n%n• Para crear contenedores cifrados se necesita Windows 10/11 Pro, Enterprise o Education. Windows Home no puede crear contenedores BitLocker.%n%n• Esta es una versión preliminar que aún no se ha probado en todas las ediciones de Windows.
-fr.InfoText=• {#AppName} s’exécute toujours avec les droits d’administrateur, car l’attachement des conteneurs et BitLocker les exigent. Windows demande une confirmation à chaque démarrage.%n%n• La création de conteneurs chiffrés nécessite Windows 10/11 Professionnel, Entreprise ou Éducation. Windows Famille ne peut pas créer de conteneurs BitLocker.%n%n• Ceci est une préversion qui n’a pas encore été testée sur toutes les éditions de Windows.
+en.InfoText=• {#AppName} always runs with administrator rights, because attaching containers and BitLocker require them. Windows asks for confirmation at every start.%n%n• Creating encrypted containers requires Windows 10/11 Pro, Enterprise or Education. Windows Home cannot create BitLocker containers.
+de.InfoText=• {#AppName} läuft immer mit Administratorrechten, weil das Anhängen von Containern und BitLocker sie benötigen. Windows fragt bei jedem Start nach.%n%n• Zum Erstellen verschlüsselter Container ist Windows 10/11 Pro, Enterprise oder Education nötig. Windows Home kann keine BitLocker-Container erstellen.
+es.InfoText=• {#AppName} se ejecuta siempre con derechos de administrador, porque conectar contenedores y BitLocker los requieren. Windows pide confirmación en cada inicio.%n%n• Para crear contenedores cifrados se necesita Windows 10/11 Pro, Enterprise o Education. Windows Home no puede crear contenedores BitLocker.
+fr.InfoText=• {#AppName} s’exécute toujours avec les droits d’administrateur, car l’attachement des conteneurs et BitLocker les exigent. Windows demande une confirmation à chaque démarrage.%n%n• La création de conteneurs chiffrés nécessite Windows 10/11 Professionnel, Entreprise ou Éducation. Windows Famille ne peut pas créer de conteneurs BitLocker.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -97,7 +97,7 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Comment: "{cm:App
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
-// Hinweisseite nach der Begrüßung: Adminrechte, Windows-Edition, Vorabversion
+// Hinweisseite nach der Begrüßung: Adminrechte und Windows-Edition
 procedure InitializeWizard;
 var
   Seite: TOutputMsgWizardPage;

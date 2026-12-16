@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 0.9.0
+﻿HS-BitLockerContainer 1.0.0
 ===========================
 HubeSoft – MIT-Lizenz – https://hubesoft.de
 
@@ -9,10 +9,6 @@ Ein Container ist eine einzelne Datei (.vhdx) auf einer SSD, einem
 USB-Stick oder einem Netzlaufwerk. Verschlüsselt wird nur der Inhalt
 dieser Datei, nicht das ganze Laufwerk. Geöffnet erscheint der Container
 als eigenes Laufwerk im Explorer.
-
-VORABVERSION: Version 0.9.0 wurde nur unter Windows 11 Home getestet.
-Das Verschlüsseln und Entsperren mit BitLocker ist dort nicht möglich
-und daher noch ungetestet. Bitte wichtige Daten zusätzlich sichern.
 
 Voraussetzungen
 ---------------
@@ -102,4 +98,8 @@ Webseite: https://hubesoft.de
 
 Versionen
 ---------
+1.0.0  Erste reguläre Version, unter Windows 11 Pro getestet. Nach dem
+       Entsperren zeigt der Explorer jetzt das Container-Laufwerk;
+       Explorer-Fenster auf dem Container verhindern das Schließen
+       nicht mehr.
 0.9.0  Erste Vorabversion in Deutsch, Englisch, Spanisch und Französisch.

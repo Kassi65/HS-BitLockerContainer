@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 0.9.0
+﻿HS-BitLockerContainer 1.0.0
 ===========================
 HubeSoft – Licence MIT – https://hubesoft.de
 
@@ -9,11 +9,6 @@ Un conteneur est un fichier unique (.vhdx) sur un SSD, une clé USB ou un
 lecteur réseau. Seul le contenu de ce fichier est chiffré, pas le lecteur
 entier. Une fois ouvert, le conteneur apparaît comme un lecteur à part
 entière dans l’Explorateur.
-
-PRÉVERSION : la version 0.9.0 n’a été testée que sous Windows 11 Famille.
-Le chiffrement et le déverrouillage avec BitLocker n’y sont pas possibles
-et restent donc non testés. Veuillez sauvegarder en plus vos données
-importantes.
 
 Configuration requise
 ---------------------
@@ -105,4 +100,8 @@ Site web : https://hubesoft.de
 
 Versions
 --------
+1.0.0  Première version stable, testée sous Windows 11 Professionnel.
+       Après le déverrouillage, l’Explorateur affiche désormais le
+       lecteur du conteneur ; les fenêtres de l’Explorateur ouvertes
+       sur le conteneur n’empêchent plus sa fermeture.
 0.9.0  Première préversion en allemand, anglais, espagnol et français.

@@ -11,8 +11,6 @@ Créer, ouvrir et fermer des conteneurs chiffrés BitLocker sur n’importe quel
 
 Un conteneur est un fichier `.vhdx` unique sur un SSD, une clé USB ou un lecteur réseau. BitLocker ne chiffre que le contenu de ce fichier, pas le lecteur entier. Une fois ouvert, le conteneur apparaît comme un lecteur à part entière dans l’Explorateur.
 
-> **Préversion 0.9.0 :** Testée jusqu’ici uniquement sous Windows 11 Famille, où le chiffrement BitLocker n’est pas disponible. La création, l’attachement, le formatage et la fermeture des conteneurs sont testés ; **le chiffrement et le déverrouillage avec BitLocker ne le sont pas encore.** La version 1.0.0 suivra après des tests sous Windows Professionnel. Veuillez sauvegarder en plus vos données importantes.
-
 ## Fonctionnalités
 
 - Crée un conteneur en quelques étapes : emplacement, taille, dynamique ou fixe, NTFS ou exFAT, chiffrement XTS-AES 256/128 ou AES-CBC 256/128

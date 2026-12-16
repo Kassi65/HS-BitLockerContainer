@@ -11,8 +11,6 @@ Verschlüsselte BitLocker-Container auf beliebigen Laufwerken erstellen, öffnen
 
 Ein Container ist eine einzelne `.vhdx`-Datei auf einer SSD, einem USB-Stick oder einem Netzlaufwerk. Mit BitLocker verschlüsselt wird nur der Inhalt dieser Datei, nicht das ganze Laufwerk. Geöffnet erscheint der Container als eigenes Laufwerk im Explorer.
 
-> **Vorabversion 0.9.0:** Bisher nur unter Windows 11 Home getestet, wo BitLocker-Verschlüsselung nicht verfügbar ist. Erstellen, Anhängen, Formatieren und Schließen von Containern sind getestet; **Verschlüsseln und Entsperren mit BitLocker sind noch ungetestet.** Version 1.0.0 folgt nach dem Test unter Windows Pro. Wichtige Daten bitte zusätzlich sichern.
-
 ## Funktionen
 
 - Container in wenigen Schritten erstellen: Speicherort, Größe, dynamisch oder feste Größe, NTFS oder exFAT, Verschlüsselung XTS-AES 256/128 oder AES-CBC 256/128

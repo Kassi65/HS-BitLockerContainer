@@ -11,8 +11,6 @@ Create, open and close encrypted BitLocker containers on any drive – free and 
 
 A container is a single `.vhdx` file on an SSD, a USB stick or a network drive. Only the contents of this file are encrypted with BitLocker, not the whole drive. When open, the container appears as a drive of its own in Explorer.
 
-> **Pre-release 0.9.0:** So far tested only on Windows 11 Home, where BitLocker encryption is not available. Creating, attaching, formatting and closing containers is tested; **encrypting and unlocking with BitLocker is still untested.** Version 1.0.0 follows after testing on Windows Pro. Please keep an additional backup of important data.
-
 ## Features
 
 - Creates a container in a few steps: location, size, dynamic or fixed size, NTFS or exFAT, encryption XTS-AES 256/128 or AES-CBC 256/128

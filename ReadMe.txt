@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 0.9.0
+﻿HS-BitLockerContainer 1.0.0
 ===========================
 HubeSoft – MIT License – https://hubesoft.de
 
@@ -7,11 +7,6 @@ Create, open and close encrypted BitLocker containers on any drive.
 A container is a single file (.vhdx) on an SSD, a USB stick or a network
 drive. Only the contents of this file are encrypted, not the whole drive.
 When open, the container appears as a drive of its own in Explorer.
-
-PRE-RELEASE: Version 0.9.0 has only been tested on Windows 11 Home.
-Encrypting and unlocking with BitLocker is not possible there and is
-therefore still untested. Please keep an additional backup of important
-data.
 
 Requirements
 ------------
@@ -99,4 +94,7 @@ Website: https://hubesoft.de
 
 Versions
 --------
+1.0.0  First regular version, tested on Windows 11 Pro. After unlocking,
+       Explorer now shows the container drive; Explorer windows on
+       the container no longer prevent closing it.
 0.9.0  First pre-release in German, English, Spanish and French.
