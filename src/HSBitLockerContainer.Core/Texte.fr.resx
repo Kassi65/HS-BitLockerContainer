@@ -224,7 +224,7 @@ Fermer quand même ?</value></data>
   <data name="Ergebnis_Gesichert" xml:space="preserve"><value>J’ai &amp;mis la clé de récupération en lieu sûr</value></data>
   <data name="Knopf_Fertig" xml:space="preserve"><value>&amp;Terminé</value></data>
   <data name="Entsperren_Titel" xml:space="preserve"><value>Déverrouiller le conteneur</value></data>
-  <data name="Entsperren_Text" xml:space="preserve"><value>{0} est protégé par BitLocker. Saisissez le code d’accès ou la clé de récupération.</value></data>
+  <data name="Entsperren_Text" xml:space="preserve"><value>{0} est protégé par BitLocker. Déverrouillez-le avec le code PIN de la carte à puce, le code d’accès ou la clé de récupération.</value></data>
   <data name="Entsperren_Mit" xml:space="preserve"><value>Déverrouiller avec :</value></data>
   <data name="Entsperren_Code" xml:space="preserve"><value>&amp;Code d’accès</value></data>
   <data name="Entsperren_Schluessel" xml:space="preserve"><value>Clé de &amp;récupération</value></data>
@@ -371,4 +371,14 @@ Ensuite, le conteneur ne s’ouvrira plus qu’avec la carte à puce et son code
   <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} ne s’ouvre plus qu’avec la carte à puce ou la clé de récupération.</value></data>
   <data name="Status_SmartcardFehler" xml:space="preserve"><value>La carte à puce n’a pas pu être ajoutée.</value></data>
   <data name="Ergebnis_KeinCode" xml:space="preserve"><value>pas de code d’accès : ouverture avec carte à puce et code PIN</value></data>
+  <data name="Smartcard_LaeuftAb" xml:space="preserve"><value>(expire bientôt)</value></data>
+  <data name="Smartcard_AlteEntfernen" xml:space="preserve"><value>&amp;Retirer les anciens certificats de carte à puce (renouvellement)</value></data>
+  <data name="Hinweis_AlteEntfernen" xml:space="preserve"><value>Le nouveau certificat est d’abord ajouté, puis tous les autres sont retirés. Ne retirez les anciens certificats que lorsque le nouveau est sur la carte.</value></data>
+  <data name="Log_AlteZertifikateEntfernt" xml:space="preserve"><value>Anciens certificats de carte à puce retirés : {0}</value></data>
+  <data name="Fehler_ZertifikatEntfernen" xml:space="preserve"><value>Les anciens certificats ne peuvent être retirés que si le nouveau certificat de carte à puce et la clé de récupération protègent le conteneur.</value></data>
+  <data name="Fehler_ZertifikatEntfernenWindows" xml:space="preserve"><value>Un ancien certificat de carte à puce n’a pas pu être retiré : {0} ({1})</value></data>
+  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce expire le {2} – ajoutez-en un nouveau via Outils › Ajouter une carte à puce.</value></data>
+  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce a expiré le {2} – ajoutez-en un nouveau via Outils › Ajouter une carte à puce.</value></data>
+  <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} s’ouvre désormais avec le nouveau certificat de carte à puce ; les anciens certificats ont été retirés.</value></data>
+  <data name="Ergebnis_TextKarte" xml:space="preserve"><value>Le conteneur a été créé et est ouvert comme lecteur {0}. Il s’ouvre avec la carte à puce et son code PIN. Conservez la clé de récupération en lieu sûr, séparément du conteneur : sans la carte, c’est le seul accès – sinon personne, pas même HubeSoft, ne peut récupérer les données.</value></data>
 </root>

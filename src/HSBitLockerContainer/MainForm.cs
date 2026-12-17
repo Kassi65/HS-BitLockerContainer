@@ -684,6 +684,7 @@ namespace HubeSoft.BitLockerContainer
             SetStatus(lblStatus, () => F("Status_Oeffne", Path.GetFileName(e.Path)), announce: true);
             OpenState state = null;
             string drive = null;
+            SmartCardCertificate expiring = null;
             Exception error = null;
             try
             {
@@ -721,7 +722,15 @@ namespace HubeSoft.BitLockerContainer
                         }
                     }
                 }
-                if (state != null) drive = await Task.Run(() => ContainerService.Finish(state, log, wanted));
+                if (state != null)
+                {
+                    drive = await Task.Run(() => ContainerService.Finish(state, log, wanted));
+                    if (state.Protectors.HasFlag(ProtectorTypes.Certificate))
+                    {
+                        OpenState st = state;
+                        expiring = await Task.Run(() => ContainerService.ExpiringCertificate(st));
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -735,7 +744,14 @@ namespace HubeSoft.BitLockerContainer
             await RefreshAsync(item);
             if (drive != null)
             {
-                SetStatus(lblStatus, () => F("Status_Geoeffnet", Path.GetFileName(e.Path), drive), announce: true);
+                if (expiring == null)
+                    SetStatus(lblStatus, () => F("Status_Geoeffnet", Path.GetFileName(e.Path), drive), announce: true);
+                else
+                {
+                    SmartCardCertificate c = expiring;
+                    SetStatus(lblStatus, () => F(c.Expired ? "Status_ZertifikatAbgelaufen" : "Status_ZertifikatLaeuftAb",
+                        Path.GetFileName(e.Path), drive, c.NotAfter.ToString("d", Sprache.Kultur)), announce: true);
+                }
                 try { await ExplorerWindows.ShowNewDriveAsync(drive); }
                 catch (Exception ex) when (ex is System.ComponentModel.Win32Exception || ex is InvalidOperationException) { OpenPath(drive + "\\"); }
             }
@@ -753,24 +769,25 @@ namespace HubeSoft.BitLockerContainer
             Entry e = Selected;
             if (busy || e == null || e.Status?.State != ContainerState.Geoeffnet) return;
             string thumbprint;
-            bool remove;
+            bool remove, removeOld;
             using (var dlg = new SmartCardDialog(ThemeMode, e.Path))
             {
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
                 thumbprint = dlg.Thumbprint;
                 remove = dlg.RemovePassword;
+                removeOld = dlg.RemoveOldCertificates;
             }
             var log = new OperationLog(Operation.Schuetzen, e.Path);
             SetBusy(true);
             SetStatus(lblStatus, () => F("Status_Smartcard", Path.GetFileName(e.Path)), announce: true);
             Exception error = null;
-            try { await Task.Run(() => ContainerService.AddSmartCard(e.Path, thumbprint, remove, log)); }
+            try { await Task.Run(() => ContainerService.AddSmartCard(e.Path, thumbprint, remove, removeOld, log)); }
             catch (Exception ex) { error = ex; }
             finally { SetBusy(false); }
             string logFile = ContainerLog.Write(log);
             string name = Path.GetFileName(e.Path);
             if (error == null)
-                SetStatus(lblStatus, () => F(remove ? "Status_SmartcardNurKarte" : "Status_SmartcardHinzugefuegt", name), announce: true);
+                SetStatus(lblStatus, () => F(remove ? "Status_SmartcardNurKarte" : removeOld ? "Status_SmartcardErneuert" : "Status_SmartcardHinzugefuegt", name), announce: true);
             else
             {
                 SetStatus(lblStatus, () => T("Status_SmartcardFehler"), announce: true);

@@ -327,6 +327,31 @@ namespace HubeSoft.BitLockerContainer
             }
         }
 
+        /// <summary>
+        /// Entfernt alle Smartcard-Zertifikate außer <paramref name="keepThumbprint"/> (z. B. nach dem Erneuern).
+        /// Verweigert, wenn das zu behaltende Zertifikat oder der Wiederherstellungsschlüssel fehlt. Liefert die Anzahl.
+        /// </summary>
+        public static int RemoveCertificateProtectors(string volumePath, string keepThumbprint)
+        {
+            keepThumbprint = SmartCards.NormalizeThumbprint(keepThumbprint);
+            using (ManagementObject v = FindVolume(volumePath))
+            {
+                var list = Protectors(v);
+                var certs = list.Where(x => x.Type == TypeCertificate).Select(x => (x.Id, Thumbprint: CertificateThumbprint(v, x.Id))).ToList();
+                if (!certs.Any(c => c.Thumbprint == keepThumbprint) || !list.Any(x => x.Type == TypeRecoveryKey))
+                    throw new ContainerException("Fehler_ZertifikatEntfernen");
+                int removed = 0;
+                foreach (var c in certs.Where(c => c.Thumbprint != keepThumbprint))
+                {
+                    ManagementBaseObject p = v.GetMethodParameters("DeleteKeyProtector");
+                    p["VolumeKeyProtectorID"] = c.Id;
+                    Check(v.InvokeMethod("DeleteKeyProtector", p, null), "Fehler_ZertifikatEntfernenWindows");
+                    removed++;
+                }
+                return removed;
+            }
+        }
+
         /// <summary>Erlaubt BitLocker selbstsignierte Zertifikate (Richtlinie für den ganzen PC)?</summary>
         public static bool SelfSignedCertificatesAllowed
         {
@@ -359,12 +384,14 @@ namespace HubeSoft.BitLockerContainer
         }
 
         private static string[] CertificateThumbprints(ManagementObject v) =>
-            Protectors(v).Where(x => x.Type == TypeCertificate).Select(x =>
-            {
-                ManagementBaseObject p = v.GetMethodParameters("GetKeyProtectorCertificate");
-                p["VolumeKeyProtectorID"] = x.Id;
-                return SmartCards.NormalizeThumbprint((string)Check(v.InvokeMethod("GetKeyProtectorCertificate", p, null), "Fehler_Status")["CertThumbprint"]);
-            }).ToArray();
+            Protectors(v).Where(x => x.Type == TypeCertificate).Select(x => CertificateThumbprint(v, x.Id)).ToArray();
+
+        private static string CertificateThumbprint(ManagementObject v, string protectorId)
+        {
+            ManagementBaseObject p = v.GetMethodParameters("GetKeyProtectorCertificate");
+            p["VolumeKeyProtectorID"] = protectorId;
+            return SmartCards.NormalizeThumbprint((string)Check(v.InvokeMethod("GetKeyProtectorCertificate", p, null), "Fehler_Status")["CertThumbprint"]);
+        }
 
         /// <summary>
         /// Sperrt das Volume. Ohne <paramref name="force"/> scheitert das, solange Dateien darauf geöffnet sind –

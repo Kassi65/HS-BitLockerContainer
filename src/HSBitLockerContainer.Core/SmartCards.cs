@@ -15,6 +15,9 @@ namespace HubeSoft.BitLockerContainer
         public DateTime NotAfter { get; set; }
         public string Provider { get; set; }
         public bool Expired => NotAfter < DateTime.Now;
+
+        /// <summary>Läuft in weniger als <see cref="SmartCards.WarnDays"/> Tagen ab (und ist noch gültig).</summary>
+        public bool ExpiresSoon => !Expired && NotAfter < DateTime.Now.AddDays(SmartCards.WarnDays);
     }
 
     /// <summary>
@@ -23,6 +26,9 @@ namespace HubeSoft.BitLockerContainer
     /// </summary>
     public static class SmartCards
     {
+        /// <summary>So viele Tage vor dem Ablauf weist das Programm auf ein neues Zertifikat hin.</summary>
+        public const int WarnDays = 30;
+
         private const string OidRsa = "1.2.840.113549.1.1.1";
         private const string OidEcc = "1.2.840.10045.2.1";
 

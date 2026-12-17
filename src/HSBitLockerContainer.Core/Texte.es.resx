@@ -224,7 +224,7 @@ Elija otra ubicación.</value></data>
   <data name="Ergebnis_Gesichert" xml:space="preserve"><value>&amp;He guardado la clave de recuperación en un lugar seguro</value></data>
   <data name="Knopf_Fertig" xml:space="preserve"><value>&amp;Listo</value></data>
   <data name="Entsperren_Titel" xml:space="preserve"><value>Desbloquear contenedor</value></data>
-  <data name="Entsperren_Text" xml:space="preserve"><value>{0} está protegido con BitLocker. Introduzca el código de acceso o la clave de recuperación.</value></data>
+  <data name="Entsperren_Text" xml:space="preserve"><value>{0} está protegido con BitLocker. Desbloquéelo con el PIN de la tarjeta inteligente, el código de acceso o la clave de recuperación.</value></data>
   <data name="Entsperren_Mit" xml:space="preserve"><value>Desbloquear con:</value></data>
   <data name="Entsperren_Code" xml:space="preserve"><value>&amp;Código de acceso</value></data>
   <data name="Entsperren_Schluessel" xml:space="preserve"><value>Clave de &amp;recuperación</value></data>
@@ -371,4 +371,14 @@ Después, el contenedor solo se abrirá con la tarjeta inteligente y el PIN o co
   <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} ahora solo se abre con la tarjeta inteligente o la clave de recuperación.</value></data>
   <data name="Status_SmartcardFehler" xml:space="preserve"><value>No se ha podido añadir la tarjeta inteligente.</value></data>
   <data name="Ergebnis_KeinCode" xml:space="preserve"><value>sin código de acceso: se abre con tarjeta inteligente y PIN</value></data>
+  <data name="Smartcard_LaeuftAb" xml:space="preserve"><value>(caduca pronto)</value></data>
+  <data name="Smartcard_AlteEntfernen" xml:space="preserve"><value>Eliminar certificados &amp;antiguos de tarjeta inteligente (renovar)</value></data>
+  <data name="Hinweis_AlteEntfernen" xml:space="preserve"><value>Primero se añade el nuevo certificado y después se eliminan todos los demás. Elimine los certificados antiguos solo cuando el nuevo esté en la tarjeta.</value></data>
+  <data name="Log_AlteZertifikateEntfernt" xml:space="preserve"><value>Certificados antiguos de tarjeta inteligente eliminados: {0}</value></data>
+  <data name="Fehler_ZertifikatEntfernen" xml:space="preserve"><value>Los certificados antiguos solo se pueden eliminar si el nuevo certificado de tarjeta inteligente y la clave de recuperación protegen el contenedor.</value></data>
+  <data name="Fehler_ZertifikatEntfernenWindows" xml:space="preserve"><value>No se ha podido eliminar un certificado antiguo de tarjeta inteligente: {0} ({1})</value></data>
+  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caduca el {2}: añada uno nuevo en Herramientas › Añadir tarjeta inteligente.</value></data>
+  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caducó el {2}: añada uno nuevo en Herramientas › Añadir tarjeta inteligente.</value></data>
+  <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} ahora se abre con el nuevo certificado de tarjeta inteligente; los certificados antiguos se han eliminado.</value></data>
+  <data name="Ergebnis_TextKarte" xml:space="preserve"><value>El contenedor se ha creado y está abierto como unidad {0}. Se abre con la tarjeta inteligente y el PIN. Guarde la clave de recuperación en un lugar seguro, separada del contenedor: sin la tarjeta es el único acceso; de lo contrario nadie, ni siquiera HubeSoft, puede recuperar los datos.</value></data>
 </root>

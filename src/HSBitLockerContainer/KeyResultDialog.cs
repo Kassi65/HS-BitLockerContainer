@@ -61,7 +61,7 @@ namespace HubeSoft.BitLockerContainer
         {
             base.ApplyTexts();
             Text = T("Ergebnis_Titel");
-            lblIntro.Text = result.Encrypted ? F("Ergebnis_Text", result.Drive ?? "–") : F("Ergebnis_TextOhne", result.Drive ?? "–");
+            lblIntro.Text = result.Encrypted ? F(string.IsNullOrEmpty(result.Passphrase) ? "Ergebnis_TextKarte" : "Ergebnis_Text", result.Drive ?? "–") : F("Ergebnis_TextOhne", result.Drive ?? "–");
             lblContainer.Text = T("Ergebnis_Container");
             lblContainerValue.Text = result.Path;
             lblKey.Text = T("Ergebnis_Schluessel");

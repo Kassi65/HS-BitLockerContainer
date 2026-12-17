@@ -224,7 +224,7 @@ Trotzdem schließen?</value></data>
   <data name="Ergebnis_Gesichert" xml:space="preserve"><value>&amp;Ich habe den Wiederherstellungsschlüssel sicher aufbewahrt</value></data>
   <data name="Knopf_Fertig" xml:space="preserve"><value>&amp;Fertig</value></data>
   <data name="Entsperren_Titel" xml:space="preserve"><value>Container entsperren</value></data>
-  <data name="Entsperren_Text" xml:space="preserve"><value>{0} ist mit BitLocker geschützt. Bitte Zugangscode oder Wiederherstellungsschlüssel eingeben.</value></data>
+  <data name="Entsperren_Text" xml:space="preserve"><value>{0} ist mit BitLocker geschützt. Bitte mit Smartcard-PIN, Zugangscode oder Wiederherstellungsschlüssel entsperren.</value></data>
   <data name="Entsperren_Mit" xml:space="preserve"><value>Entsperren mit:</value></data>
   <data name="Entsperren_Code" xml:space="preserve"><value>&amp;Zugangscode</value></data>
   <data name="Entsperren_Schluessel" xml:space="preserve"><value>&amp;Wiederherstellungsschlüssel</value></data>
@@ -371,4 +371,14 @@ Danach öffnet sich der Container nur noch mit Smartcard und PIN oder mit dem Wi
   <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} öffnet sich jetzt nur noch mit Smartcard oder Wiederherstellungsschlüssel.</value></data>
   <data name="Status_SmartcardFehler" xml:space="preserve"><value>Die Smartcard konnte nicht hinzugefügt werden.</value></data>
   <data name="Ergebnis_KeinCode" xml:space="preserve"><value>kein Zugangscode – geöffnet wird mit Smartcard und PIN</value></data>
+  <data name="Smartcard_LaeuftAb" xml:space="preserve"><value>(läuft bald ab)</value></data>
+  <data name="Smartcard_AlteEntfernen" xml:space="preserve"><value>&amp;Alte Smartcard-Zertifikate entfernen (erneuern)</value></data>
+  <data name="Hinweis_AlteEntfernen" xml:space="preserve"><value>Erst wird das neue Zertifikat eingetragen, danach werden alle anderen entfernt. Alte Zertifikate erst entfernen, wenn das neue auf der Karte ist.</value></data>
+  <data name="Log_AlteZertifikateEntfernt" xml:space="preserve"><value>Alte Smartcard-Zertifikate entfernt: {0}</value></data>
+  <data name="Fehler_ZertifikatEntfernen" xml:space="preserve"><value>Alte Zertifikate lassen sich nur entfernen, wenn das neue Smartcard-Zertifikat und der Wiederherstellungsschlüssel den Container schützen.</value></data>
+  <data name="Fehler_ZertifikatEntfernenWindows" xml:space="preserve"><value>Ein altes Smartcard-Zertifikat konnte nicht entfernt werden: {0} ({1})</value></data>
+  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat läuft am {2} ab – bitte über Extras › Smartcard hinzufügen ein neues eintragen.</value></data>
+  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat ist am {2} abgelaufen – bitte über Extras › Smartcard hinzufügen ein neues eintragen.</value></data>
+  <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} öffnet sich jetzt mit dem neuen Smartcard-Zertifikat; alte Zertifikate wurden entfernt.</value></data>
+  <data name="Ergebnis_TextKarte" xml:space="preserve"><value>Der Container ist erstellt und als Laufwerk {0} geöffnet. Er öffnet sich mit Smartcard und PIN. Den Wiederherstellungsschlüssel sicher und getrennt vom Container aufbewahren: Ohne Karte ist er der einzige Zugang – sonst kann niemand, auch HubeSoft nicht, die Daten wiederherstellen.</value></data>
 </root>

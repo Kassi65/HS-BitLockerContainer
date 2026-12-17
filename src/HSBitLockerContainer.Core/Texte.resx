@@ -224,7 +224,7 @@ Close anyway?</value></data>
   <data name="Ergebnis_Gesichert" xml:space="preserve"><value>I have &amp;kept the recovery key in a safe place</value></data>
   <data name="Knopf_Fertig" xml:space="preserve"><value>&amp;Done</value></data>
   <data name="Entsperren_Titel" xml:space="preserve"><value>Unlock container</value></data>
-  <data name="Entsperren_Text" xml:space="preserve"><value>{0} is protected with BitLocker. Please enter the access code or the recovery key.</value></data>
+  <data name="Entsperren_Text" xml:space="preserve"><value>{0} is protected with BitLocker. Please unlock it with the smart card PIN, the access code or the recovery key.</value></data>
   <data name="Entsperren_Mit" xml:space="preserve"><value>Unlock with:</value></data>
   <data name="Entsperren_Code" xml:space="preserve"><value>Access &amp;code</value></data>
   <data name="Entsperren_Schluessel" xml:space="preserve"><value>&amp;Recovery key</value></data>
@@ -371,4 +371,14 @@ Afterwards the container opens only with the smart card and PIN or with the reco
   <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} now opens only with the smart card or the recovery key.</value></data>
   <data name="Status_SmartcardFehler" xml:space="preserve"><value>The smart card could not be added.</value></data>
   <data name="Ergebnis_KeinCode" xml:space="preserve"><value>no access code – opens with smart card and PIN</value></data>
+  <data name="Smartcard_LaeuftAb" xml:space="preserve"><value>(expires soon)</value></data>
+  <data name="Smartcard_AlteEntfernen" xml:space="preserve"><value>Remove &amp;old smart card certificates (renewal)</value></data>
+  <data name="Hinweis_AlteEntfernen" xml:space="preserve"><value>The new certificate is added first, then all others are removed. Only remove old certificates once the new one is on the card.</value></data>
+  <data name="Log_AlteZertifikateEntfernt" xml:space="preserve"><value>Old smart card certificates removed: {0}</value></data>
+  <data name="Fehler_ZertifikatEntfernen" xml:space="preserve"><value>Old certificates can only be removed if the new smart card certificate and the recovery key protect the container.</value></data>
+  <data name="Fehler_ZertifikatEntfernenWindows" xml:space="preserve"><value>An old smart card certificate could not be removed: {0} ({1})</value></data>
+  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} is open as drive {1}. The smart card certificate expires on {2} – please add a new one via Tools › Add smart card.</value></data>
+  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} is open as drive {1}. The smart card certificate expired on {2} – please add a new one via Tools › Add smart card.</value></data>
+  <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} now opens with the new smart card certificate; old certificates have been removed.</value></data>
+  <data name="Ergebnis_TextKarte" xml:space="preserve"><value>The container has been created and is open as drive {0}. It opens with the smart card and PIN. Keep the recovery key in a safe place, separately from the container: without the card it is the only way in – nobody, not even HubeSoft, can recover the data otherwise.</value></data>
 </root>

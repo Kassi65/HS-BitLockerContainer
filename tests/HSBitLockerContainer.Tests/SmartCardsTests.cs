@@ -54,6 +54,19 @@ namespace HubeSoft.BitLockerContainer.Tests
             }
         }
 
+        [Theory]
+        [InlineData(-1, true, false)]
+        [InlineData(10, false, true)]
+        [InlineData(SmartCards.WarnDays - 1, false, true)]
+        [InlineData(SmartCards.WarnDays + 1, false, false)]
+        [InlineData(365, false, false)]
+        public void Ablauf_wird_erkannt(int days, bool expired, bool soon)
+        {
+            var c = new SmartCardCertificate { NotAfter = DateTime.Now.AddDays(days) };
+            Assert.Equal(expired, c.Expired);
+            Assert.Equal(soon, c.ExpiresSoon);
+        }
+
         [Fact]
         public void Schutzelemente_werden_zugeordnet()
         {

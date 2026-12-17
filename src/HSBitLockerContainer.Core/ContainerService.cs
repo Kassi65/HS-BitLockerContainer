@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Threading;
 
 namespace HubeSoft.BitLockerContainer
@@ -211,7 +212,11 @@ namespace HubeSoft.BitLockerContainer
         /// den Zugangscode. Setzt dafür nötigenfalls die Richtlinie für selbstsignierte Zertifikate.
         /// Liefert die Schutzelemente danach.
         /// </summary>
-        public static ProtectorTypes AddSmartCard(string path, string thumbprint, bool removePassword, OperationLog log)
+        public static ProtectorTypes AddSmartCard(string path, string thumbprint, bool removePassword, OperationLog log) =>
+            AddSmartCard(path, thumbprint, removePassword, false, log);
+
+        /// <summary>Wie oben; <paramref name="removeOldCertificates"/> entfernt danach alle anderen Smartcard-Zertifikate (Erneuern).</summary>
+        public static ProtectorTypes AddSmartCard(string path, string thumbprint, bool removePassword, bool removeOldCertificates, OperationLog log)
         {
             try
             {
@@ -223,6 +228,11 @@ namespace HubeSoft.BitLockerContainer
                 if (BitLocker.AllowSelfSignedCertificates()) log.Step("Log_RichtlinieGesetzt");
                 BitLocker.AddCertificateProtector(volume.VolumePath, thumbprint);
                 log.Step("Log_ZertifikatHinzugefuegt", thumbprint);
+                if (removeOldCertificates)
+                {
+                    int removed = BitLocker.RemoveCertificateProtectors(volume.VolumePath, thumbprint);
+                    log.Step("Log_AlteZertifikateEntfernt", removed);
+                }
                 if (removePassword)
                 {
                     BitLocker.RemovePasswordProtectors(volume.VolumePath);
@@ -237,6 +247,24 @@ namespace HubeSoft.BitLockerContainer
                 log.Finish(Outcome.Fehler, ex.Message);
                 throw;
             }
+        }
+
+        /// <summary>
+        /// Smartcard-Zertifikat des Containers, das abgelaufen ist oder bald abläuft – unter denen, die im Speicher
+        /// des Benutzers liegen (gesteckte Karte). null = alles in Ordnung oder unbekannt.
+        /// </summary>
+        public static SmartCardCertificate ExpiringCertificate(OpenState state)
+        {
+            try
+            {
+                var own = BitLocker.GetCertificateThumbprints(state.Volume.VolumePath);
+                var present = SmartCards.List().Where(c => own.Contains(c.Thumbprint)).ToList();
+                // ist ein Zertifikat noch länger gültig, reicht das (z. B. schon erneuert)
+                if (present.Count == 0 || present.Any(c => !c.Expired && !c.ExpiresSoon)) return null;
+                return present.OrderBy(c => c.NotAfter).First();
+            }
+            catch (Exception ex) when (ex is ContainerException || ex is System.Management.ManagementException
+                                     || ex is System.Security.Cryptography.CryptographicException) { return null; }
         }
 
         /// <summary>

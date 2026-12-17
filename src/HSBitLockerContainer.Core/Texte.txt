@@ -939,10 +939,10 @@ Container entsperren
 Desbloquear contenedor
 Déverrouiller le conteneur
 @Entsperren_Text
-{0} is protected with BitLocker. Please enter the access code or the recovery key.
-{0} ist mit BitLocker geschützt. Bitte Zugangscode oder Wiederherstellungsschlüssel eingeben.
-{0} está protegido con BitLocker. Introduzca el código de acceso o la clave de recuperación.
-{0} est protégé par BitLocker. Saisissez le code d’accès ou la clé de récupération.
+{0} is protected with BitLocker. Please unlock it with the smart card PIN, the access code or the recovery key.
+{0} ist mit BitLocker geschützt. Bitte mit Smartcard-PIN, Zugangscode oder Wiederherstellungsschlüssel entsperren.
+{0} está protegido con BitLocker. Desbloquéelo con el PIN de la tarjeta inteligente, el código de acceso o la clave de recuperación.
+{0} est protégé par BitLocker. Déverrouillez-le avec le code PIN de la carte à puce, le code d’accès ou la clé de récupération.
 @Entsperren_Mit
 Unlock with:
 Entsperren mit:
@@ -1609,3 +1609,53 @@ no access code – opens with smart card and PIN
 kein Zugangscode – geöffnet wird mit Smartcard und PIN
 sin código de acceso: se abre con tarjeta inteligente y PIN
 pas de code d’accès : ouverture avec carte à puce et code PIN
+@Smartcard_LaeuftAb
+(expires soon)
+(läuft bald ab)
+(caduca pronto)
+(expire bientôt)
+@Smartcard_AlteEntfernen
+Remove &old smart card certificates (renewal)
+&Alte Smartcard-Zertifikate entfernen (erneuern)
+Eliminar certificados &antiguos de tarjeta inteligente (renovar)
+&Retirer les anciens certificats de carte à puce (renouvellement)
+@Hinweis_AlteEntfernen
+The new certificate is added first, then all others are removed. Only remove old certificates once the new one is on the card.
+Erst wird das neue Zertifikat eingetragen, danach werden alle anderen entfernt. Alte Zertifikate erst entfernen, wenn das neue auf der Karte ist.
+Primero se añade el nuevo certificado y después se eliminan todos los demás. Elimine los certificados antiguos solo cuando el nuevo esté en la tarjeta.
+Le nouveau certificat est d’abord ajouté, puis tous les autres sont retirés. Ne retirez les anciens certificats que lorsque le nouveau est sur la carte.
+@Log_AlteZertifikateEntfernt
+Old smart card certificates removed: {0}
+Alte Smartcard-Zertifikate entfernt: {0}
+Certificados antiguos de tarjeta inteligente eliminados: {0}
+Anciens certificats de carte à puce retirés : {0}
+@Fehler_ZertifikatEntfernen
+Old certificates can only be removed if the new smart card certificate and the recovery key protect the container.
+Alte Zertifikate lassen sich nur entfernen, wenn das neue Smartcard-Zertifikat und der Wiederherstellungsschlüssel den Container schützen.
+Los certificados antiguos solo se pueden eliminar si el nuevo certificado de tarjeta inteligente y la clave de recuperación protegen el contenedor.
+Les anciens certificats ne peuvent être retirés que si le nouveau certificat de carte à puce et la clé de récupération protègent le conteneur.
+@Fehler_ZertifikatEntfernenWindows
+An old smart card certificate could not be removed: {0} ({1})
+Ein altes Smartcard-Zertifikat konnte nicht entfernt werden: {0} ({1})
+No se ha podido eliminar un certificado antiguo de tarjeta inteligente: {0} ({1})
+Un ancien certificat de carte à puce n’a pas pu être retiré : {0} ({1})
+@Status_ZertifikatLaeuftAb
+{0} is open as drive {1}. The smart card certificate expires on {2} – please add a new one via Tools › Add smart card.
+{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat läuft am {2} ab – bitte über Extras › Smartcard hinzufügen ein neues eintragen.
+{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caduca el {2}: añada uno nuevo en Herramientas › Añadir tarjeta inteligente.
+{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce expire le {2} – ajoutez-en un nouveau via Outils › Ajouter une carte à puce.
+@Status_ZertifikatAbgelaufen
+{0} is open as drive {1}. The smart card certificate expired on {2} – please add a new one via Tools › Add smart card.
+{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat ist am {2} abgelaufen – bitte über Extras › Smartcard hinzufügen ein neues eintragen.
+{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caducó el {2}: añada uno nuevo en Herramientas › Añadir tarjeta inteligente.
+{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce a expiré le {2} – ajoutez-en un nouveau via Outils › Ajouter une carte à puce.
+@Status_SmartcardErneuert
+{0} now opens with the new smart card certificate; old certificates have been removed.
+{0} öffnet sich jetzt mit dem neuen Smartcard-Zertifikat; alte Zertifikate wurden entfernt.
+{0} ahora se abre con el nuevo certificado de tarjeta inteligente; los certificados antiguos se han eliminado.
+{0} s’ouvre désormais avec le nouveau certificat de carte à puce ; les anciens certificats ont été retirés.
+@Ergebnis_TextKarte
+The container has been created and is open as drive {0}. It opens with the smart card and PIN. Keep the recovery key in a safe place, separately from the container: without the card it is the only way in – nobody, not even HubeSoft, can recover the data otherwise.
+Der Container ist erstellt und als Laufwerk {0} geöffnet. Er öffnet sich mit Smartcard und PIN. Den Wiederherstellungsschlüssel sicher und getrennt vom Container aufbewahren: Ohne Karte ist er der einzige Zugang – sonst kann niemand, auch HubeSoft nicht, die Daten wiederherstellen.
+El contenedor se ha creado y está abierto como unidad {0}. Se abre con la tarjeta inteligente y el PIN. Guarde la clave de recuperación en un lugar seguro, separada del contenedor: sin la tarjeta es el único acceso; de lo contrario nadie, ni siquiera HubeSoft, puede recuperar los datos.
+Le conteneur a été créé et est ouvert comme lecteur {0}. Il s’ouvre avec la carte à puce et son code PIN. Conservez la clé de récupération en lieu sûr, séparément du conteneur : sans la carte, c’est le seul accès – sinon personne, pas même HubeSoft, ne peut récupérer les données.

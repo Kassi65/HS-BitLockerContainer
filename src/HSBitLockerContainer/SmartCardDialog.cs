@@ -18,7 +18,8 @@ namespace HubeSoft.BitLockerContainer
             public override string ToString()
             {
                 string text = F("Smartcard_Eintrag", Certificate.Name, Certificate.Issuer, Certificate.NotAfter.ToString("d", Sprache.Kultur));
-                return Certificate.Expired ? text + " " + T("Smartcard_Abgelaufen") : text;
+                return Certificate.Expired ? text + " " + T("Smartcard_Abgelaufen")
+                     : Certificate.ExpiresSoon ? text + " " + T("Smartcard_LaeuftAb") : text;
             }
         }
 
@@ -49,13 +50,15 @@ namespace HubeSoft.BitLockerContainer
     internal sealed class SmartCardDialog : ThemedForm
     {
         // Tastenkürzel (je Sprache eindeutig):
-        //   de: Z E H F · en: C R A D · es: C E L D · fr: C S N A
+        //   de: Z A E H F · en: C O R A D · es: C A E L D · fr: C R S N A
 
         private readonly string containerPath;
         private readonly Label lblIntro = new Label { AutoSize = true, UseMnemonic = false };
         private readonly Label lblCard = new Label();
         private readonly ComboBox cmbCard = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
         private readonly HintLabel lblCardHint = new HintLabel { AutoSize = true, UseMnemonic = false };
+        private readonly CheckBox chkRemoveOld = new CheckBox { AutoSize = true };
+        private readonly HintLabel lblRemoveOldHint = new HintLabel { AutoSize = true, UseMnemonic = false };
         private readonly CheckBox chkRemove = new CheckBox { AutoSize = true };
         private readonly HintLabel lblRemoveHint = new HintLabel { AutoSize = true, UseMnemonic = false };
         private readonly Button btnCancel = new Button { DialogResult = DialogResult.Cancel };
@@ -76,6 +79,9 @@ namespace HubeSoft.BitLockerContainer
         /// <summary>Zugangscode danach entfernen.</summary>
         public bool RemovePassword => chkRemove.Checked;
 
+        /// <summary>Andere (alte) Smartcard-Zertifikate danach entfernen – Erneuern eines Zertifikats.</summary>
+        public bool RemoveOldCertificates => chkRemoveOld.Checked;
+
         protected override void ApplyTexts()
         {
             base.ApplyTexts();
@@ -86,6 +92,9 @@ namespace HubeSoft.BitLockerContainer
             int count = SmartCardChoices.Fill(cmbCard, SmartCardChoices.Selected(cmbCard));
             lblCardHint.Text = T(count == 0 ? "Hinweis_KeineSmartcard" : "Hinweis_Smartcard");
             cmbCard.AccessibleDescription = lblCardHint.Text;
+            chkRemoveOld.Text = T("Smartcard_AlteEntfernen");
+            lblRemoveOldHint.Text = T("Hinweis_AlteEntfernen");
+            chkRemoveOld.AccessibleDescription = lblRemoveOldHint.Text;
             chkRemove.Text = T("Smartcard_CodeEntfernen");
             lblRemoveHint.Text = T("Hinweis_CodeEntfernen");
             chkRemove.AccessibleDescription = lblRemoveHint.Text;
@@ -107,11 +116,14 @@ namespace HubeSoft.BitLockerContainer
             lblIntro.MaximumSize = new Size(S(680), 0);
             lblCardHint.MaximumSize = new Size(S(560), 0);
             lblRemoveHint.MaximumSize = new Size(S(560), 0);
+            lblRemoveOldHint.MaximumSize = new Size(S(560), 0);
             cmbCard.Width = S(520);
 
             CardTable card = NewSettingsCard(
                 SettingsRow(1, lblCard, cmbCard),
                 SettingsRow(1, new Label(), lblCardHint),
+                SettingsRow(1, new Label(), chkRemoveOld),
+                SettingsRow(1, new Label(), lblRemoveOldHint),
                 SettingsRow(1, new Label(), chkRemove),
                 SettingsRow(1, new Label(), lblRemoveHint));
             card.Margin = new Padding(0, S(12), 0, S(14));
