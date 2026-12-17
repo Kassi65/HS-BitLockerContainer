@@ -25,6 +25,99 @@ Ein Container ist eine einzelne `.vhdx`-Datei auf einer SSD, einem USB-Stick ode
 - Barrierearm: Mindestkontrast nach WCAG 2.1 AA, Schrift folgt der Windows-Textgröße, vollständig per Tastatur bedienbar, Statusmeldungen für Screenreader
 - 64-Bit-Programm, keine Laufzeit-Installation nötig
 
+## Vergleich mit TrueCrypt und VeraCrypt
+
+HS-BitLockerContainer ist durchaus mit TrueCrypt und VeraCrypt vergleichbar. (TrueCrypt wird seit 2014 nicht mehr weiterentwickelt, VeraCrypt ist sein Nachfolger.)
+
+Die Grundidee ist nahezu identisch: Du erstellst eine verschlüsselte Containerdatei, öffnest sie mit einem Passwort und verwendest sie anschließend wie ein normales Laufwerk.
+
+Der wesentliche Unterschied liegt in der technischen Umsetzung:
+
+- TrueCrypt/VeraCrypt verwenden eine eigene Verschlüsselungstechnologie.
+- HS-BitLockerContainer verwendet Microsoft BitLocker und virtuelle Windows-Festplatten im VHDX-Format.
+
+### Funktionsvergleich
+
+| Eigenschaft | HS-BitLockerContainer | VeraCrypt |
+|---|---|---|
+| Verschlüsselte Containerdateien | ✅ VHDX | ✅ Eigene Container |
+| Einbindung als Laufwerk | ✅ Ja | ✅ Ja |
+| Passwortschutz | ✅ Ja | ✅ Ja |
+| AES-256-Verschlüsselung | ✅ Ja | ✅ Ja |
+| Automatische Verschlüsselung beim Schreiben | ✅ Durch BitLocker | ✅ Ja |
+| Dynamisch wachsende Container | ✅ Ja | ✅ Nur auf NTFS |
+| USB-Sticks | ✅ Ja | ✅ Ja |
+| Netzwerklaufwerke | ✅ Ja ¹ | ✅ Ja ² |
+| Windows 10/11 | ✅ Ja | ✅ Ab Version 1809 bzw. 11 |
+| Linux/macOS | ❌ Nein (Programm nur für Windows) | ✅ Ja |
+| Windows Home | ❌ Erstellen nicht möglich ³ | ✅ Ja |
+| Versteckte Container | ❌ Nein | ✅ Ja |
+| Eigene Verschlüsselungstreiber | ❌ Nein | ✅ Ja |
+| Wiederherstellungsschlüssel | ✅ Ja | ❌ Nein, Sicherung des Volume-Headers |
+| Open Source | Programm ja (MIT), BitLocker nein | ✅ Ja |
+| Administratorrechte | Bei jedem Start | Zur Installation; Öffnen danach auch ohne |
+
+¹ Manche Netzspeicher (z. B. FRITZ!Box-NAS) unterstützen nur Container mit fester Größe. Ein Container darf nicht auf zwei PCs gleichzeitig geöffnet werden.
+
+² Eine gemeinsam genutzte Containerdatei darf von mehreren Systemen nur schreibgeschützt eingebunden werden.
+
+³ Das Öffnen ist unter Windows Home vorgesehen, aber nicht getestet.
+
+Stand Dezember 2026, VeraCrypt 1.26.31. Quellen: [VeraCrypt-Dokumentation](https://veracrypt.io/en/Documentation.html), [BitLocker-Dokumentation von Microsoft](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/), Quelltext von HS-BitLockerContainer.
+
+### Interessanter technischer Ansatz
+
+HS-BitLockerContainer implementiert keinen eigenen Verschlüsselungsalgorithmus. Stattdessen kombiniert das Programm:
+
+- virtuelle Festplatten (VHDX)
+- das Windows-Dateisystem NTFS oder exFAT
+- Microsoft BitLocker
+- eine grafische Benutzeroberfläche zur Verwaltung
+
+Die eigentliche Verschlüsselung übernimmt Windows.
+
+Die Anwendung muss die Kryptografie dadurch nicht selbst implementieren. Dafür hängt sie von BitLocker ab, dessen Quelltext nicht offenliegt.
+
+Allerdings bedeutet das nicht automatisch, dass die Anwendung sicher ist. Fehler bei der Initialisierung, Passwortverwaltung oder beim Schließen eines Containers können ebenfalls sicherheitsrelevant sein.
+
+### Sicherheit im Vergleich
+
+Beide Lösungen können grundsätzlich eine starke Verschlüsselung bieten.
+
+**Vorteile von HS-BitLockerContainer:**
+
+- Nutzt die in Windows enthaltene BitLocker-Verschlüsselung (XTS-AES oder AES-CBC, 128 oder 256 Bit).
+- Kein zusätzlicher Verschlüsselungstreiber.
+- 48-stelliger Wiederherstellungsschlüssel, falls der Zugangscode verloren geht.
+- Erzeugt auf Wunsch einen zufälligen Zugangscode (20 Zeichen).
+
+**Nachteile von HS-BitLockerContainer:**
+
+- Erstellen nur mit Windows Pro, Enterprise oder Education; nicht für Linux und macOS.
+- Die Verschlüsselung selbst (BitLocker) ist nicht quelloffen.
+- Keine versteckten Container und keine Schlüsseldateien; die Datei ist als virtuelle Festplatte erkennbar.
+- Anfangs wird nur der belegte Speicher verschlüsselt: Auch bei fester Größe lässt sich von außen erkennen, welche Bereiche noch nie beschrieben wurden.
+- Selbst gewählte Zugangscodes werden nur auf die Länge (mindestens 8 Zeichen) geprüft.
+- Junges Projekt ohne unabhängige Sicherheitsprüfung; Programm und Setup sind nicht digital signiert.
+
+**Vorteile von VeraCrypt:**
+
+- Quelloffene Verschlüsselung.
+- Mehrere Verschlüsselungsalgorithmen und einstellbare Schlüsselableitung (PBKDF2 oder Argon2id).
+- Schlüsseldateien und versteckte Volumes.
+- Läuft unter Windows (auch Home), Linux, macOS, FreeBSD und OpenBSD.
+- Unabhängig geprüft (Quarkslab, 2016).
+
+**Nachteile von VeraCrypt:**
+
+- Benötigt einen eigenen Treiber, dessen Installation Administratorrechte verlangt.
+- Kein Wiederherstellungsschlüssel wie bei BitLocker.
+- Dynamische Container sind laut Dokumentation deutlich langsamer und weniger sicher.
+- Mehr Einstellmöglichkeiten und damit mehr Einarbeitung.
+- Die genannte Sicherheitsprüfung ist zehn Jahre alt und betraf eine ältere Version.
+
+Welche Lösung besser passt, hängt vom Einsatz ab: HS-BitLockerContainer für einfache Container unter Windows Pro, VeraCrypt, wenn Plattformunabhängigkeit, quelloffene Verschlüsselung oder versteckte Volumes wichtig sind.
+
 ## Voraussetzungen
 
 - Windows 10 oder 11 (64 Bit). Das benötigte .NET Framework 4.8 ist Teil von Windows.

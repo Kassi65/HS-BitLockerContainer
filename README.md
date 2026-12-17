@@ -25,6 +25,99 @@ A container is a single `.vhdx` file on an SSD, a USB stick or a network drive. 
 - Accessible: WCAG 2.1 AA minimum contrast, font follows the Windows text size, fully keyboard operable, status messages for screen readers
 - 64-bit program, no runtime installation required
 
+## Comparison with TrueCrypt and VeraCrypt
+
+HS-BitLockerContainer is quite comparable to TrueCrypt and VeraCrypt. (TrueCrypt has not been developed since 2014; VeraCrypt is its successor.)
+
+The basic idea is almost identical: you create an encrypted container file, open it with a password and then use it like an ordinary drive.
+
+The main difference lies in the technical implementation:
+
+- TrueCrypt/VeraCrypt use their own encryption technology.
+- HS-BitLockerContainer uses Microsoft BitLocker and Windows virtual hard disks in VHDX format.
+
+### Feature comparison
+
+| Property | HS-BitLockerContainer | VeraCrypt |
+|---|---|---|
+| Encrypted container files | ✅ VHDX | ✅ Own container format |
+| Mounted as a drive | ✅ Yes | ✅ Yes |
+| Password protection | ✅ Yes | ✅ Yes |
+| AES-256 encryption | ✅ Yes | ✅ Yes |
+| Automatic encryption when writing | ✅ By BitLocker | ✅ Yes |
+| Dynamically growing containers | ✅ Yes | ✅ NTFS only |
+| USB sticks | ✅ Yes | ✅ Yes |
+| Network drives | ✅ Yes ¹ | ✅ Yes ² |
+| Windows 10/11 | ✅ Yes | ✅ Version 1809 or later, and 11 |
+| Linux/macOS | ❌ No (program is Windows only) | ✅ Yes |
+| Windows Home | ❌ Cannot create ³ | ✅ Yes |
+| Hidden containers | ❌ No | ✅ Yes |
+| Own encryption driver | ❌ No | ✅ Yes |
+| Recovery key | ✅ Yes | ❌ No, volume header backup |
+| Open source | Program yes (MIT), BitLocker no | ✅ Yes |
+| Administrator rights | At every start | For installation; opening works without afterwards |
+
+¹ Some network storage (e.g. FRITZ!Box NAS) supports fixed-size containers only. A container must not be opened on two PCs at the same time.
+
+² A shared container file may only be mounted read-only by several systems.
+
+³ Opening is intended to work on Windows Home but has not been tested.
+
+As of December 2026, VeraCrypt 1.26.31. Sources: [VeraCrypt documentation](https://veracrypt.io/en/Documentation.html), [Microsoft BitLocker documentation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/), source code of HS-BitLockerContainer.
+
+### An interesting technical approach
+
+HS-BitLockerContainer does not implement an encryption algorithm of its own. Instead, the program combines:
+
+- virtual hard disks (VHDX)
+- the Windows file system NTFS or exFAT
+- Microsoft BitLocker
+- a graphical user interface to manage it all
+
+Windows does the actual encryption.
+
+So the application does not have to implement the cryptography itself. In return it depends on BitLocker, whose source code is not public.
+
+However, this does not automatically mean that the application is secure. Mistakes during initialisation, password handling or closing a container can be relevant to security too.
+
+### Security compared
+
+In principle, both solutions can provide strong encryption.
+
+**Advantages of HS-BitLockerContainer:**
+
+- Uses the BitLocker encryption included in Windows (XTS-AES or AES-CBC, 128 or 256 bit).
+- No additional encryption driver.
+- 48-digit recovery key in case the access code is lost.
+- Can generate a random access code (20 characters).
+
+**Disadvantages of HS-BitLockerContainer:**
+
+- Creating requires Windows Pro, Enterprise or Education; no Linux or macOS.
+- The encryption itself (BitLocker) is not open source.
+- No hidden containers and no key files; the file is recognisable as a virtual hard disk.
+- Initially only used space is encrypted: even with a fixed size, it can be seen from outside which areas have never been written.
+- Access codes you choose yourself are only checked for length (at least 8 characters).
+- Young project without an independent security audit; program and setup are not digitally signed.
+
+**Advantages of VeraCrypt:**
+
+- Open-source encryption.
+- Several encryption algorithms and configurable key derivation (PBKDF2 or Argon2id).
+- Key files and hidden volumes.
+- Runs on Windows (including Home), Linux, macOS, FreeBSD and OpenBSD.
+- Independently audited (Quarkslab, 2016).
+
+**Disadvantages of VeraCrypt:**
+
+- Needs its own driver, whose installation requires administrator rights.
+- No recovery key like BitLocker’s.
+- According to the documentation, dynamic containers are considerably slower and less secure.
+- More settings and therefore more to learn.
+- The audit mentioned is ten years old and covered an older version.
+
+Which solution fits better depends on the use: HS-BitLockerContainer for simple containers on Windows Pro, VeraCrypt if cross-platform use, open-source encryption or hidden volumes matter.
+
 ## Requirements
 
 - Windows 10 or 11 (64-bit). The required .NET Framework 4.8 is part of Windows.
