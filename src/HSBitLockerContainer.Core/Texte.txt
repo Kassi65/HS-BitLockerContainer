@@ -1390,10 +1390,10 @@ Zugangscode
 código de acceso
 code d’accès
 @Schutz_SmartcardCode
-smart card and access code
-Smartcard und Zugangscode
-tarjeta inteligente y código de acceso
-carte à puce et code d’accès
+smart card or access code
+Smartcard oder Zugangscode
+tarjeta inteligente o código de acceso
+carte à puce ou code d’accès
 @Schutz_Smartcard
 smart card only
 nur Smartcard
@@ -1659,3 +1659,8 @@ The container has been created and is open as drive {0}. It opens with the smart
 Der Container ist erstellt und als Laufwerk {0} geöffnet. Er öffnet sich mit Smartcard und PIN. Den Wiederherstellungsschlüssel sicher und getrennt vom Container aufbewahren: Ohne Karte ist er der einzige Zugang – sonst kann niemand, auch HubeSoft nicht, die Daten wiederherstellen.
 El contenedor se ha creado y está abierto como unidad {0}. Se abre con la tarjeta inteligente y el PIN. Guarde la clave de recuperación en un lugar seguro, separada del contenedor: sin la tarjeta es el único acceso; de lo contrario nadie, ni siquiera HubeSoft, puede recuperar los datos.
 Le conteneur a été créé et est ouvert comme lecteur {0}. Il s’ouvre avec la carte à puce et son code PIN. Conservez la clé de récupération en lieu sûr, séparément du conteneur : sans la carte, c’est le seul accès – sinon personne, pas même HubeSoft, ne peut récupérer les données.
+@Log_SchutzUnbekannt
+Protection could not be read ({0}); all ways of unlocking are offered.
+Schutzarten nicht lesbar ({0}); alle Wege zum Entsperren werden angeboten.
+No se ha podido leer la protección ({0}); se ofrecen todas las formas de desbloqueo.
+Protection illisible ({0}) ; toutes les méthodes de déverrouillage sont proposées.

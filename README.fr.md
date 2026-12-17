@@ -17,7 +17,7 @@ Un conteneur est un fichier `.vhdx` unique sur un SSD, une clé USB ou un lecteu
 - Code d’accès généré (recommandé) ou choisi par vous
 - Affiche le code d’accès et la clé de récupération BitLocker à 48 chiffres – copier, enregistrer en fichier texte ou imprimer ; avertit si la clé doit être enregistrée dans le conteneur ou sur le même lecteur
 - Ouvre les conteneurs avec le code d’accès ou la clé de récupération, les ferme (verrouille et détache) en un clic
-- Carte à puce ou YubiKey avec code PIN en option (protection à deux facteurs via BitLocker) : « carte à puce et code d’accès » ou « carte à puce uniquement » ; avertissement avant l’expiration du certificat, renouvellement en une étape
+- Carte à puce ou YubiKey avec code PIN en option (protection à deux facteurs via BitLocker) : « carte à puce ou code d’accès » ou « carte à puce uniquement » ; avertissement avant l’expiration du certificat, renouvellement en une étape
 - Lettre de lecteur par conteneur, choisie par vous ou automatique ; le programme la mémorise, l’affiche dans la liste et propose la suivante libre si elle est occupée
 - Conteneurs sur lecteurs locaux, clés USB et lecteurs réseau (avec un avertissement sur les limites du réseau)
 - Journal de chaque opération – sans secrets, uniquement avec l’ID de la clé
@@ -151,7 +151,7 @@ Attention : cela occupe l’emplacement 9A et écrase ce qui s’y trouve. Débr
 
 Utilisation :
 
-- Nouveau conteneur › Protection : « carte à puce et code d’accès » ou « carte à puce uniquement ».
+- Nouveau conteneur › Protection : « carte à puce ou code d’accès » ou « carte à puce uniquement ».
 - Conteneur ouvert : Outils › Ajouter une carte à puce …, en supprimant si souhaité le code d’accès.
 
 Bon à savoir :

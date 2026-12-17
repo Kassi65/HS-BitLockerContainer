@@ -78,7 +78,7 @@ Attention : cela occupe l’emplacement 9A et écrase ce qui s’y trouve.
 Débranchez ensuite brièvement la YubiKey et rebranchez-la.
 
 Utilisation :
-- Nouveau conteneur > Protection : " carte à puce et code d’accès " ou "
+- Nouveau conteneur > Protection : " carte à puce ou code d’accès " ou "
   carte à puce uniquement ".
 - Conteneur ouvert : Outils > Ajouter une carte à puce …, en supprimant
   si souhaité le code d’accès.
@@ -149,7 +149,7 @@ Site web : https://hubesoft.de
 Versions
 --------
 1.2.0  Protection par carte à puce (p. ex. YubiKey avec code PIN) :
-       à la création, « carte à puce et code d’accès » ou « carte à
+       à la création, « carte à puce ou code d’accès » ou « carte à
        puce uniquement » ; pour les conteneurs ouverts via Outils >
        Ajouter une carte à puce (au besoin sans code d’accès) ;
        avertissement avant l’expiration du certificat, renouvellement

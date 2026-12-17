@@ -373,7 +373,10 @@ namespace HubeSoft.BitLockerContainer
 
         private static (string Id, uint Type)[] Protectors(ManagementObject v)
         {
-            ManagementBaseObject r = Check(v.InvokeMethod("GetKeyProtectors", null, null), "Fehler_Status");
+            // Mit null statt Parameterobjekt scheitert GetKeyProtectors mit 0x800706BE (RPC-Aufruf fehlgeschlagen);
+            // ein leeres Parameterobjekt (KeyProtectorType nicht gesetzt) liefert alle Schutzelemente.
+            ManagementBaseObject all = v.GetMethodParameters("GetKeyProtectors");
+            ManagementBaseObject r = Check(v.InvokeMethod("GetKeyProtectors", all, null), "Fehler_Status");
             var ids = r["VolumeKeyProtectorID"] as string[] ?? new string[0];
             return ids.Select(id =>
             {

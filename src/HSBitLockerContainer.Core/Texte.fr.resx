@@ -325,7 +325,7 @@ Pour changer durablement la lettre mémorisée, utilisez « Lettre de lecteur �
   <data name="Log_Op_Schuetzen" xml:space="preserve"><value>modifier la protection</value></data>
   <data name="Log_Schutz" xml:space="preserve"><value>Protection</value></data>
   <data name="Schutz_Code" xml:space="preserve"><value>code d’accès</value></data>
-  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>carte à puce et code d’accès</value></data>
+  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>carte à puce ou code d’accès</value></data>
   <data name="Schutz_Smartcard" xml:space="preserve"><value>carte à puce uniquement</value></data>
   <data name="Log_Zertifikat" xml:space="preserve"><value>Certificat de la carte à puce</value></data>
   <data name="Log_ZertifikatHinzugefuegt" xml:space="preserve"><value>Certificat de la carte à puce ajouté (empreinte {0}).</value></data>
@@ -381,4 +381,5 @@ Ensuite, le conteneur ne s’ouvrira plus qu’avec la carte à puce et son code
   <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce a expiré le {2} – ajoutez-en un nouveau via Outils › Ajouter une carte à puce.</value></data>
   <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} s’ouvre désormais avec le nouveau certificat de carte à puce ; les anciens certificats ont été retirés.</value></data>
   <data name="Ergebnis_TextKarte" xml:space="preserve"><value>Le conteneur a été créé et est ouvert comme lecteur {0}. Il s’ouvre avec la carte à puce et son code PIN. Conservez la clé de récupération en lieu sûr, séparément du conteneur : sans la carte, c’est le seul accès – sinon personne, pas même HubeSoft, ne peut récupérer les données.</value></data>
+  <data name="Log_SchutzUnbekannt" xml:space="preserve"><value>Protection illisible ({0}) ; toutes les méthodes de déverrouillage sont proposées.</value></data>
 </root>

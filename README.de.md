@@ -17,7 +17,7 @@ Ein Container ist eine einzelne `.vhdx`-Datei auf einer SSD, einem USB-Stick ode
 - Zugangscode wird erzeugt (empfohlen) oder selbst gewählt
 - Zeigt Zugangscode und 48-stelligen BitLocker-Wiederherstellungsschlüssel – kopieren, als Textdatei speichern oder drucken; warnt, wenn der Schlüssel im Container oder auf demselben Laufwerk gespeichert werden soll
 - Öffnet Container mit Zugangscode oder Wiederherstellungsschlüssel, schließt (sperrt und hängt ab) mit einem Klick
-- Optional Smartcard oder YubiKey mit PIN (Zwei-Faktor-Schutz über BitLocker): „Smartcard und Zugangscode“ oder „nur Smartcard“; Hinweis vor dem Ablauf des Zertifikats, Erneuern in einem Schritt
+- Optional Smartcard oder YubiKey mit PIN (Zwei-Faktor-Schutz über BitLocker): „Smartcard oder Zugangscode“ oder „nur Smartcard“; Hinweis vor dem Ablauf des Zertifikats, Erneuern in einem Schritt
 - Laufwerksbuchstabe je Container wählbar oder automatisch; das Programm merkt ihn sich, zeigt ihn in der Liste und schlägt den nächsten freien vor, wenn er belegt ist
 - Container auf lokalen Laufwerken, USB-Sticks und Netzlaufwerken (mit Hinweis auf Einschränkungen im Netz)
 - Protokoll jedes Vorgangs – ohne Geheimnisse, nur mit der Schlüssel-ID
@@ -151,7 +151,7 @@ Achtung: Das belegt Slot 9A und überschreibt, was dort liegt. Danach den YubiKe
 
 Verwenden:
 
-- Neuer Container › Schutz: „Smartcard und Zugangscode“ oder „nur Smartcard“.
+- Neuer Container › Schutz: „Smartcard oder Zugangscode“ oder „nur Smartcard“.
 - Geöffneter Container: Extras › Smartcard hinzufügen …, auf Wunsch den Zugangscode entfernen.
 
 Gut zu wissen:

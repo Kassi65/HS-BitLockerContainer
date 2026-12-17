@@ -76,7 +76,7 @@ Atención: se ocupa la ranura 9A y se sobrescribe lo que contenga.
 Después, desconecte brevemente el YubiKey y vuelva a conectarlo.
 
 Uso:
-- Nuevo contenedor > Protección: "tarjeta inteligente y código de
+- Nuevo contenedor > Protección: "tarjeta inteligente o código de
   acceso" o "solo tarjeta inteligente".
 - Contenedor abierto: Herramientas > Añadir tarjeta inteligente …, si se
   desea eliminando el código de acceso.
@@ -147,7 +147,7 @@ Sitio web: https://hubesoft.de
 Versiones
 ---------
 1.2.0  Protección con tarjeta inteligente (p. ej., YubiKey con PIN):
-       al crear, "tarjeta inteligente y código de acceso" o "solo
+       al crear, "tarjeta inteligente o código de acceso" o "solo
        tarjeta inteligente"; para contenedores abiertos en Herramientas >
        Añadir tarjeta inteligente (si se desea sin código de acceso);
        aviso antes de que caduque el certificado, renovación en un paso.

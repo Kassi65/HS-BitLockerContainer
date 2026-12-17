@@ -59,6 +59,15 @@ namespace HubeSoft.BitLockerContainer
     /// </summary>
     public static class ContainerLog
     {
+        /// <summary>Fehlertext für Meldung und Protokoll; Ausnahmen ohne Text (z. B. von WMI) mit Typ und Fehlercode.</summary>
+        public static string Describe(Exception ex)
+        {
+            if (ex == null) return "";
+            if (!string.IsNullOrWhiteSpace(ex.Message)) return ex.Message;
+            string code = ex is System.Management.ManagementException me ? me.ErrorCode.ToString() : "0x" + ex.HResult.ToString("X8");
+            return $"{ex.GetType().Name} ({code})" + (ex.InnerException != null ? ": " + Describe(ex.InnerException) : "");
+        }
+
         public const int Keep = 200;
 
         /// <summary>Schreibt das Protokoll und liefert den Pfad (null, wenn das Schreiben scheitert).</summary>

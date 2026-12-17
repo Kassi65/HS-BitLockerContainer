@@ -77,7 +77,7 @@ Achtung: Das belegt Slot 9A und überschreibt, was dort liegt. Danach den
 YubiKey kurz abziehen und wieder einstecken.
 
 Verwenden:
-- Neuer Container > Schutz: "Smartcard und Zugangscode" oder "nur
+- Neuer Container > Schutz: "Smartcard oder Zugangscode" oder "nur
   Smartcard".
 - Geöffneter Container: Extras > Smartcard hinzufügen …, auf Wunsch den
   Zugangscode entfernen.
@@ -146,7 +146,7 @@ Webseite: https://hubesoft.de
 Versionen
 ---------
 1.2.0  Smartcard-Schutz (z. B. YubiKey mit PIN): beim Erstellen
-       "Smartcard und Zugangscode" oder "nur Smartcard", für geöffnete
+       "Smartcard oder Zugangscode" oder "nur Smartcard", für geöffnete
        Container über Extras > Smartcard hinzufügen (auf Wunsch ohne
        Zugangscode); Hinweis vor dem Ablauf des Zertifikats, Erneuern in
        einem Schritt.

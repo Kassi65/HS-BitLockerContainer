@@ -186,7 +186,12 @@ namespace HubeSoft.BitLockerContainer
             if (state.Protected)
             {
                 try { state.Protectors = BitLocker.GetProtectorTypes(state.Volume.VolumePath); }
-                catch (ContainerException) { state.Protectors = ProtectorTypes.Password | ProtectorTypes.RecoveryKey; }
+                catch (Exception ex) when (!(ex is OutOfMemoryException))
+                {
+                    // nicht lesbar: alle Wege anbieten, Grund ins Protokoll
+                    state.Protectors = ProtectorTypes.Password | ProtectorTypes.RecoveryKey | ProtectorTypes.Certificate;
+                    log.Step("Log_SchutzUnbekannt", ContainerLog.Describe(ex));
+                }
             }
             log.Step(state.Locked ? "Log_Gesperrt" : state.Protected ? "Log_Entsperrt" : "Log_OhneBitLocker");
             return state;

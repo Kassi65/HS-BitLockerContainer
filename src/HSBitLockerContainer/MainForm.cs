@@ -735,7 +735,7 @@ namespace HubeSoft.BitLockerContainer
             catch (Exception ex)
             {
                 error = ex;
-                log.Finish(Outcome.Fehler, ex.Message);
+                log.Finish(Outcome.Fehler, ContainerLog.Describe(ex) + "\r\n" + ex);
             }
             finally { SetBusy(false); }
             string logFile = ContainerLog.Write(log);
@@ -758,7 +758,7 @@ namespace HubeSoft.BitLockerContainer
             else if (error != null)
             {
                 SetStatus(lblStatus, () => T("Status_OeffnenFehler"), announce: true);
-                ShowError(F("Fehler_Oeffnen", error.Message), logFile);
+                ShowError(F("Fehler_Oeffnen", ContainerLog.Describe(error)), logFile);
             }
             else SetStatus(lblStatus, () => T("Status_OeffnenAbgebrochen"), announce: true);
         }
@@ -791,7 +791,7 @@ namespace HubeSoft.BitLockerContainer
             else
             {
                 SetStatus(lblStatus, () => T("Status_SmartcardFehler"), announce: true);
-                ShowError(error.Message, logFile);
+                ShowError(ContainerLog.Describe(error), logFile);
             }
         }
 

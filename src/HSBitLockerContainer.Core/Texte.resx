@@ -325,7 +325,7 @@ To change the remembered letter permanently, use “Drive letter …” while th
   <data name="Log_Op_Schuetzen" xml:space="preserve"><value>change protection</value></data>
   <data name="Log_Schutz" xml:space="preserve"><value>Protection</value></data>
   <data name="Schutz_Code" xml:space="preserve"><value>access code</value></data>
-  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>smart card and access code</value></data>
+  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>smart card or access code</value></data>
   <data name="Schutz_Smartcard" xml:space="preserve"><value>smart card only</value></data>
   <data name="Log_Zertifikat" xml:space="preserve"><value>Smart card certificate</value></data>
   <data name="Log_ZertifikatHinzugefuegt" xml:space="preserve"><value>Smart card certificate added (thumbprint {0}).</value></data>
@@ -381,4 +381,5 @@ Afterwards the container opens only with the smart card and PIN or with the reco
   <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} is open as drive {1}. The smart card certificate expired on {2} – please add a new one via Tools › Add smart card.</value></data>
   <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} now opens with the new smart card certificate; old certificates have been removed.</value></data>
   <data name="Ergebnis_TextKarte" xml:space="preserve"><value>The container has been created and is open as drive {0}. It opens with the smart card and PIN. Keep the recovery key in a safe place, separately from the container: without the card it is the only way in – nobody, not even HubeSoft, can recover the data otherwise.</value></data>
+  <data name="Log_SchutzUnbekannt" xml:space="preserve"><value>Protection could not be read ({0}); all ways of unlocking are offered.</value></data>
 </root>

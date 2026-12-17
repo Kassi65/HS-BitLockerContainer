@@ -103,7 +103,8 @@ namespace HubeSoft.BitLockerContainer
             if (IsMappedDrive(path)) list.Add(new Finding(false, "Pruefung_Laufwerksbuchstabe"));
             if (IsNetworkPath(path)) list.Add(new Finding(false, "Pruefung_Netzwerk"));
 
-            if (!o.PassphraseGenerated)
+            // bei „nur Smartcard“ gibt es keinen Zugangscode
+            if (o.UsesCode && !o.PassphraseGenerated)
             {
                 string pw = Passwords.Validate(o.Passphrase, o.Passphrase);
                 if (pw != null) list.Add(new Finding(true, pw, Passwords.MinLength, Passwords.MaxLength));

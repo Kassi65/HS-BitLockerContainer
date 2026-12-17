@@ -17,7 +17,7 @@ Un contenedor es un único archivo `.vhdx` en un SSD, una memoria USB o una unid
 - Código de acceso generado (recomendado) o elegido por usted
 - Muestra el código de acceso y la clave de recuperación BitLocker de 48 dígitos – copiar, guardar como archivo de texto o imprimir; avisa si la clave se guarda dentro del contenedor o en la misma unidad
 - Abre contenedores con el código de acceso o la clave de recuperación, los cierra (bloquea y desconecta) con un clic
-- Tarjeta inteligente o YubiKey con PIN opcional (protección de dos factores mediante BitLocker): «tarjeta inteligente y código de acceso» o «solo tarjeta inteligente»; aviso antes de que caduque el certificado, renovación en un paso
+- Tarjeta inteligente o YubiKey con PIN opcional (protección de dos factores mediante BitLocker): «tarjeta inteligente o código de acceso» o «solo tarjeta inteligente»; aviso antes de que caduque el certificado, renovación en un paso
 - Letra de unidad por contenedor, elegida por usted o automática; el programa la recuerda, la muestra en la lista y propone la siguiente libre si está en uso
 - Contenedores en unidades locales, memorias USB y unidades de red (con aviso sobre las limitaciones de red)
 - Registro de cada operación – sin secretos, solo con el ID de la clave
@@ -151,7 +151,7 @@ Atención: se ocupa la ranura 9A y se sobrescribe lo que contenga. Después, des
 
 Uso:
 
-- Nuevo contenedor › Protección: «tarjeta inteligente y código de acceso» o «solo tarjeta inteligente».
+- Nuevo contenedor › Protección: «tarjeta inteligente o código de acceso» o «solo tarjeta inteligente».
 - Contenedor abierto: Herramientas › Añadir tarjeta inteligente …, si se desea eliminando el código de acceso.
 
 Conviene saber:

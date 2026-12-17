@@ -325,7 +325,7 @@ Den gemerkten Buchstaben dauerhaft ändern: bei geschlossenem Container über �
   <data name="Log_Op_Schuetzen" xml:space="preserve"><value>Schutz ändern</value></data>
   <data name="Log_Schutz" xml:space="preserve"><value>Schutz</value></data>
   <data name="Schutz_Code" xml:space="preserve"><value>Zugangscode</value></data>
-  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>Smartcard und Zugangscode</value></data>
+  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>Smartcard oder Zugangscode</value></data>
   <data name="Schutz_Smartcard" xml:space="preserve"><value>nur Smartcard</value></data>
   <data name="Log_Zertifikat" xml:space="preserve"><value>Smartcard-Zertifikat</value></data>
   <data name="Log_ZertifikatHinzugefuegt" xml:space="preserve"><value>Smartcard-Zertifikat hinzugefügt (Fingerabdruck {0}).</value></data>
@@ -381,4 +381,5 @@ Danach öffnet sich der Container nur noch mit Smartcard und PIN oder mit dem Wi
   <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat ist am {2} abgelaufen – bitte über Extras › Smartcard hinzufügen ein neues eintragen.</value></data>
   <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} öffnet sich jetzt mit dem neuen Smartcard-Zertifikat; alte Zertifikate wurden entfernt.</value></data>
   <data name="Ergebnis_TextKarte" xml:space="preserve"><value>Der Container ist erstellt und als Laufwerk {0} geöffnet. Er öffnet sich mit Smartcard und PIN. Den Wiederherstellungsschlüssel sicher und getrennt vom Container aufbewahren: Ohne Karte ist er der einzige Zugang – sonst kann niemand, auch HubeSoft nicht, die Daten wiederherstellen.</value></data>
+  <data name="Log_SchutzUnbekannt" xml:space="preserve"><value>Schutzarten nicht lesbar ({0}); alle Wege zum Entsperren werden angeboten.</value></data>
 </root>

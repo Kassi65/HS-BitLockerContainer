@@ -72,7 +72,7 @@ Caution: this uses slot 9A and overwrites whatever is stored there.
 Afterwards, unplug the YubiKey briefly and plug it in again.
 
 Use:
-- New container > Protection: "smart card and access code" or "smart
+- New container > Protection: "smart card or access code" or "smart
   card only".
 - Open container: Tools > Add smart card …, optionally removing the
   access code.
@@ -139,7 +139,7 @@ Website: https://hubesoft.de
 Versions
 --------
 1.2.0  Smart card protection (e.g. YubiKey with PIN): when creating,
-       "smart card and access code" or "smart card only"; for open
+       "smart card or access code" or "smart card only"; for open
        containers via Tools > Add smart card (optionally without access
        code); notice before the certificate expires, renewal in one
        step.

@@ -325,7 +325,7 @@ Para cambiar la letra recordada de forma permanente, use «Letra de unidad …»
   <data name="Log_Op_Schuetzen" xml:space="preserve"><value>cambiar la protección</value></data>
   <data name="Log_Schutz" xml:space="preserve"><value>Protección</value></data>
   <data name="Schutz_Code" xml:space="preserve"><value>código de acceso</value></data>
-  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>tarjeta inteligente y código de acceso</value></data>
+  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>tarjeta inteligente o código de acceso</value></data>
   <data name="Schutz_Smartcard" xml:space="preserve"><value>solo tarjeta inteligente</value></data>
   <data name="Log_Zertifikat" xml:space="preserve"><value>Certificado de la tarjeta inteligente</value></data>
   <data name="Log_ZertifikatHinzugefuegt" xml:space="preserve"><value>Certificado de la tarjeta inteligente añadido (huella digital {0}).</value></data>
@@ -381,4 +381,5 @@ Después, el contenedor solo se abrirá con la tarjeta inteligente y el PIN o co
   <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caducó el {2}: añada uno nuevo en Herramientas › Añadir tarjeta inteligente.</value></data>
   <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} ahora se abre con el nuevo certificado de tarjeta inteligente; los certificados antiguos se han eliminado.</value></data>
   <data name="Ergebnis_TextKarte" xml:space="preserve"><value>El contenedor se ha creado y está abierto como unidad {0}. Se abre con la tarjeta inteligente y el PIN. Guarde la clave de recuperación en un lugar seguro, separada del contenedor: sin la tarjeta es el único acceso; de lo contrario nadie, ni siquiera HubeSoft, puede recuperar los datos.</value></data>
+  <data name="Log_SchutzUnbekannt" xml:space="preserve"><value>No se ha podido leer la protección ({0}); se ofrecen todas las formas de desbloqueo.</value></data>
 </root>

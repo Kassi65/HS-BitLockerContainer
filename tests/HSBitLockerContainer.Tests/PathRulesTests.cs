@@ -40,6 +40,18 @@ namespace HubeSoft.BitLockerContainer.Tests
         }
 
         [Fact]
+        public void Nur_Smartcard_braucht_keinen_Zugangscode()
+        {
+            ContainerOptions o = Options();
+            o.PassphraseGenerated = false;
+            o.Passphrase = null;
+            o.Protection = ProtectionMode.SmartCardOnly;
+            Assert.Empty(Keys(o, free: 100L << 30));
+            o.Protection = ProtectionMode.SmartCardAndCode;
+            Assert.Contains("E:Pruefung_CodeLeer", Keys(o, free: 100L << 30));
+        }
+
+        [Fact]
         public void Vorhandene_Datei_wird_nie_ueberschrieben()
         {
             File.WriteAllText(Path.Combine(folder, "Tresor.vhdx"), "x");
