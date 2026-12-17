@@ -79,8 +79,8 @@ YubiKey kurz abziehen und wieder einstecken.
 Verwenden:
 - Neuer Container > Schutz: "Smartcard oder Zugangscode" oder "nur
   Smartcard".
-- Geöffneter Container: Extras > Smartcard hinzufügen …, auf Wunsch den
-  Zugangscode entfernen.
+- Geöffneter Container: Extras > Schutz ändern … setzt, ersetzt oder
+  entfernt Zugangscode und Smartcard.
 
 Gut zu wissen:
 - Ein Container ist nur so sicher wie sein schwächster Zugang. Solange
@@ -98,8 +98,8 @@ Gut zu wissen:
   sie sich mit der PUK (ykman piv access unblock-pin).
 - Zertifikat erneuern: 30 Tage vor dem Ablauf weist das Programm darauf
   hin. Neues Zertifikat in einem freien Slot (z. B. 9D) erzeugen,
-  Container öffnen, Extras > Smartcard hinzufügen mit "alte
-  Smartcard-Zertifikate entfernen". Erst danach das alte Zertifikat auf
+  Container öffnen, Extras > Schutz ändern, Smartcard "ersetzen".
+  Erst danach das alte Zertifikat auf
   der Karte überschreiben. Ob ein abgelaufenes Zertifikat noch
   entsperrt, ist nicht geprüft.
 
@@ -147,8 +147,8 @@ Versionen
 ---------
 1.2.0  Smartcard-Schutz (z. B. YubiKey mit PIN): beim Erstellen
        "Smartcard oder Zugangscode" oder "nur Smartcard", für geöffnete
-       Container über Extras > Smartcard hinzufügen (auf Wunsch ohne
-       Zugangscode); Hinweis vor dem Ablauf des Zertifikats, Erneuern in
+       Container über Extras > Schutz ändern (Zugangscode und Smartcard
+       ändern oder entfernen); Hinweis vor dem Ablauf des Zertifikats, Erneuern in
        einem Schritt.
 1.1.0  Laufwerksbuchstabe je Container wählbar, gemerkt und in der Liste
        angezeigt; ist er belegt, schlägt das Programm den nächsten

@@ -21,7 +21,7 @@ namespace HubeSoft.BitLockerContainer
     {
         // Tastenkürzel (je Sprache eindeutig, stehen in Texte*.resx):
         //   de: D A P X H (Menü) · N Z E (Liste) · B L F/C (Aktionsleiste); Extras: A S L P
-        //   en: F A G T H · N X R · L D O/C/E; Tools: R S L F
+        //   en: F A G T H · N X R · L D O/C/E; Tools: R P L F
         //   es: A R I H Y · N X Q · L M B/C/E; Herramientas: A T L R
         //   fr: F A G O D · N X R · T L V/M/E; Outils: A C D J
         // Alle sichtbaren Texte setzt ApplyTexts() – nur so wirkt ein Sprachwechsel sofort.
@@ -48,7 +48,7 @@ namespace HubeSoft.BitLockerContainer
         private readonly ToolStripMenuItem mnuExit = new ToolStripMenuItem();
         private readonly ToolStripMenuItem mnuTools = new ToolStripMenuItem();
         private readonly ToolStripMenuItem mnuRefresh = new ToolStripMenuItem { ShortcutKeys = Keys.F5 };
-        private readonly ToolStripMenuItem mnuSmartCard = new ToolStripMenuItem();
+        private readonly ToolStripMenuItem mnuProtection = new ToolStripMenuItem();
         private readonly ToolStripMenuItem mnuLastLog = new ToolStripMenuItem();
         private readonly ToolStripMenuItem mnuLogs = new ToolStripMenuItem();
         private readonly ToolStripMenuItem mnuHelp = new ToolStripMenuItem();
@@ -125,7 +125,7 @@ namespace HubeSoft.BitLockerContainer
             mnuLanguage.Text = T("Menu_Sprache");
             mnuTools.Text = T("Menu_Extras");
             mnuRefresh.Text = T("Menu_Aktualisieren");
-            mnuSmartCard.Text = T("Menu_Smartcard");
+            mnuProtection.Text = T("Menu_Schutz");
             mnuLastLog.Text = T("Menu_LetztesProtokoll");
             mnuLogs.Text = T("Menu_Protokolle");
             mnuHelp.Text = T("Menu_Hilfe");
@@ -179,7 +179,7 @@ namespace HubeSoft.BitLockerContainer
             if (appIcon != null) Icon = appIcon;
 
             mnuFile.DropDownItems.AddRange(new ToolStripItem[] { mnuNew, mnuAdd, new ToolStripSeparator(), mnuExit });
-            mnuTools.DropDownItems.AddRange(new ToolStripItem[] { mnuRefresh, mnuSmartCard, new ToolStripSeparator(), mnuLastLog, mnuLogs });
+            mnuTools.DropDownItems.AddRange(new ToolStripItem[] { mnuRefresh, mnuProtection, new ToolStripSeparator(), mnuLastLog, mnuLogs });
             mnuHelp.DropDownItems.AddRange(new ToolStripItem[] { mnuReadme, mnuWebsite, new ToolStripSeparator(), mnuAbout });
             mnuTheme = CreateThemeMenu();
             mnuLanguage = CreateLanguageMenu();
@@ -385,7 +385,7 @@ namespace HubeSoft.BitLockerContainer
             mnuExit.Click += (s, e) => Close();
             mnuRefresh.Click += async (s, e) => await RefreshAllAsync();
             mnuLastLog.Click += (s, e) => OpenLastLog();
-            mnuSmartCard.Click += async (s, e) => await AddSmartCardAsync();
+            mnuProtection.Click += async (s, e) => await ChangeProtectionAsync();
             mnuLogs.Click += (s, e) => OpenPath(AppInfo.LogFolder, createFolder: true);
             mnuReadme.Click += (s, e) => OpenPath(AppInfo.ReadmeUrl);
             mnuWebsite.Click += (s, e) => OpenPath(AppInfo.Website);
@@ -545,7 +545,7 @@ namespace HubeSoft.BitLockerContainer
             btnNew.Enabled = mnuNew.Enabled = !busy;
             btnAdd.Enabled = mnuAdd.Enabled = !busy;
             mnuRefresh.Enabled = !busy;
-            mnuSmartCard.Enabled = !busy && e != null && !e.Checking && e.Status?.State == ContainerState.Geoeffnet && !Program.Demo;
+            mnuProtection.Enabled = !busy && e != null && !e.Checking && e.Status?.State == ContainerState.Geoeffnet && !Program.Demo;
             mnuLanguage.Enabled = !busy;
             btnDrive.Enabled = !busy && e?.Status?.State == ContainerState.Geoeffnet && e.Status.Drive != null;
             // Buchstabe nur bei geschlossenem Container ändern (ein geöffneter behält seinen bis zum Schließen)
@@ -763,34 +763,52 @@ namespace HubeSoft.BitLockerContainer
             else SetStatus(lblStatus, () => T("Status_OeffnenAbgebrochen"), announce: true);
         }
 
-        /// <summary>Smartcard-Schutz zu einem geöffneten Container hinzufügen, auf Wunsch den Zugangscode entfernen.</summary>
-        private async Task AddSmartCardAsync()
+        /// <summary>Schutz eines geöffneten Containers ändern: Zugangscode und Smartcard setzen, ersetzen oder entfernen.</summary>
+        private async Task ChangeProtectionAsync()
         {
             Entry e = Selected;
             if (busy || e == null || e.Status?.State != ContainerState.Geoeffnet) return;
-            string thumbprint;
-            bool remove, removeOld;
-            using (var dlg = new SmartCardDialog(ThemeMode, e.Path))
+            string name = Path.GetFileName(e.Path);
+            ProtectionInfo info;
+            SetBusy(true);
+            try { info = await Task.Run(() => ContainerService.GetProtection(e.Path)); }
+            catch (Exception ex)
+            {
+                SetStatus(lblStatus, () => T("Status_SchutzFehler"), announce: true);
+                ShowError(ContainerLog.Describe(ex), null);
+                return;
+            }
+            finally { SetBusy(false); }
+
+            ProtectionChange change;
+            using (var dlg = new ProtectionDialog(ThemeMode, e.Path, info))
             {
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
-                thumbprint = dlg.Thumbprint;
-                remove = dlg.RemovePassword;
-                removeOld = dlg.RemoveOldCertificates;
+                change = dlg.Change;
             }
             var log = new OperationLog(Operation.Schuetzen, e.Path);
             SetBusy(true);
-            SetStatus(lblStatus, () => F("Status_Smartcard", Path.GetFileName(e.Path)), announce: true);
+            SetStatus(lblStatus, () => F("Status_Schutz", name), announce: true);
             Exception error = null;
-            try { await Task.Run(() => ContainerService.AddSmartCard(e.Path, thumbprint, remove, removeOld, log)); }
+            CreateResult result = null;
+            ProtectorTypes after = ProtectorTypes.None;
+            try
+            {
+                result = await Task.Run(() => ContainerService.ChangeProtection(e.Path, change, log));
+                after = await Task.Run(() => ContainerService.GetProtection(e.Path).Types);
+            }
             catch (Exception ex) { error = ex; }
-            finally { SetBusy(false); }
+            finally { SetBusy(false); change.Passphrase = null; }
             string logFile = ContainerLog.Write(log);
-            string name = Path.GetFileName(e.Path);
             if (error == null)
-                SetStatus(lblStatus, () => F(remove ? "Status_SmartcardNurKarte" : removeOld ? "Status_SmartcardErneuert" : "Status_SmartcardHinzugefuegt", name), announce: true);
+            {
+                SetStatus(lblStatus, () => F("Status_SchutzGeaendert", name, ContainerService.Describe(after)), announce: true);
+                if (result != null)
+                    using (var dlg = new KeyResultDialog(ThemeMode, result)) dlg.ShowDialog(this);
+            }
             else
             {
-                SetStatus(lblStatus, () => T("Status_SmartcardFehler"), announce: true);
+                SetStatus(lblStatus, () => T("Status_SchutzFehler"), announce: true);
                 ShowError(ContainerLog.Describe(error), logFile);
             }
         }

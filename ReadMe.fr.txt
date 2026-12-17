@@ -80,8 +80,8 @@ Débranchez ensuite brièvement la YubiKey et rebranchez-la.
 Utilisation :
 - Nouveau conteneur > Protection : " carte à puce ou code d’accès " ou "
   carte à puce uniquement ".
-- Conteneur ouvert : Outils > Ajouter une carte à puce …, en supprimant
-  si souhaité le code d’accès.
+- Conteneur ouvert : Outils > Modifier la protection … définit,
+  remplace ou supprime le code d’accès et la carte à puce.
 
 Bon à savoir :
 - Un conteneur n’est pas plus sûr que son accès le plus faible. Tant
@@ -100,8 +100,8 @@ Bon à savoir :
   débloque avec le PUK (ykman piv access unblock-pin).
 - Renouveler le certificat : le programme prévient 30 jours avant
   l’expiration. Créez un nouveau certificat dans un emplacement libre
-  (p. ex. 9D), ouvrez le conteneur, puis Outils > Ajouter une carte à
-  puce avec " retirer les anciens certificats ". Ce n’est qu’ensuite
+  (p. ex. 9D), ouvrez le conteneur, puis Outils > Modifier la
+  protection, carte à puce " remplacer ". Ce n’est qu’ensuite
   qu’il faut écraser l’ancien certificat sur la carte. Il n’a pas été
   vérifié si un certificat expiré déverrouille encore.
 
@@ -151,7 +151,7 @@ Versions
 1.2.0  Protection par carte à puce (p. ex. YubiKey avec code PIN) :
        à la création, « carte à puce ou code d’accès » ou « carte à
        puce uniquement » ; pour les conteneurs ouverts via Outils >
-       Ajouter une carte à puce (au besoin sans code d’accès) ;
+       Modifier la protection (changer ou retirer code et carte) ;
        avertissement avant l’expiration du certificat, renouvellement
        en une étape.
 1.1.0  Lettre de lecteur au choix pour chaque conteneur, mémorisée et

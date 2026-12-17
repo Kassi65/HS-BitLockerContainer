@@ -338,7 +338,9 @@ namespace HubeSoft.BitLockerContainer
             {
                 var list = Protectors(v);
                 var certs = list.Where(x => x.Type == TypeCertificate).Select(x => (x.Id, Thumbprint: CertificateThumbprint(v, x.Id))).ToList();
-                if (!certs.Any(c => c.Thumbprint == keepThumbprint) || !list.Any(x => x.Type == TypeRecoveryKey))
+                // ohne zu behaltendes Zertifikat (alle entfernen) muss ein Zugangscode bleiben
+                bool remains = keepThumbprint.Length == 0 ? list.Any(x => x.Type == TypePassword) : certs.Any(c => c.Thumbprint == keepThumbprint);
+                if (!remains || !list.Any(x => x.Type == TypeRecoveryKey))
                     throw new ContainerException("Fehler_ZertifikatEntfernen");
                 int removed = 0;
                 foreach (var c in certs.Where(c => c.Thumbprint != keepThumbprint))
@@ -349,6 +351,42 @@ namespace HubeSoft.BitLockerContainer
                     removed++;
                 }
                 return removed;
+            }
+        }
+
+        /// <summary>
+        /// Setzt den Zugangscode: trägt den neuen ein und entfernt danach alle bisherigen (in dieser Reihenfolge,
+        /// damit der Container nie ohne Code dasteht, falls etwas schiefgeht).
+        /// </summary>
+        public static void SetPassword(string volumePath, string passphrase)
+        {
+            using (ManagementObject v = FindVolume(volumePath))
+            {
+                var old = Protectors(v).Where(x => x.Type == TypePassword).Select(x => x.Id).ToList();
+                ManagementBaseObject pw = v.GetMethodParameters("ProtectKeyWithPassphrase");
+                pw["FriendlyName"] = AppInfo.Name;
+                pw["PassPhrase"] = passphrase;
+                Check(v.InvokeMethod("ProtectKeyWithPassphrase", pw, null), "Fehler_Zugangscode");
+                foreach (string id in old)
+                {
+                    ManagementBaseObject p = v.GetMethodParameters("DeleteKeyProtector");
+                    p["VolumeKeyProtectorID"] = id;
+                    Check(v.InvokeMethod("DeleteKeyProtector", p, null), "Fehler_KennwortEntfernenWindows");
+                }
+            }
+        }
+
+        /// <summary>Wiederherstellungsschlüssel und dessen Kennung (Volume muss entsperrt sein).</summary>
+        public static (string RecoveryKey, string RecoveryKeyId) GetRecoveryKey(string volumePath)
+        {
+            using (ManagementObject v = FindVolume(volumePath))
+            {
+                string id = Protectors(v).Where(x => x.Type == TypeRecoveryKey).Select(x => x.Id).FirstOrDefault()
+                            ?? throw new ContainerException("Fehler_KeinWiederherstellungsschluessel");
+                ManagementBaseObject p = v.GetMethodParameters("GetKeyProtectorNumericalPassword");
+                p["VolumeKeyProtectorID"] = id;
+                string key = (string)Check(v.InvokeMethod("GetKeyProtectorNumericalPassword", p, null), "Fehler_Wiederherstellungsschluessel")["NumericalPassword"];
+                return (key, id.Trim('{', '}'));
             }
         }
 

@@ -152,7 +152,7 @@ Achtung: Das belegt Slot 9A und überschreibt, was dort liegt. Danach den YubiKe
 Verwenden:
 
 - Neuer Container › Schutz: „Smartcard oder Zugangscode“ oder „nur Smartcard“.
-- Geöffneter Container: Extras › Smartcard hinzufügen …, auf Wunsch den Zugangscode entfernen.
+- Geöffneter Container: Extras › Schutz ändern … setzt, ersetzt oder entfernt Zugangscode und Smartcard.
 
 Gut zu wissen:
 
@@ -160,7 +160,7 @@ Gut zu wissen:
 - Der Wiederherstellungsschlüssel öffnet immer; ohne Karte ist er der einzige Zugang.
 - Windows erlaubt für BitLocker standardmäßig keine selbstsignierten Zertifikate. Das Programm setzt deshalb auf dem PC die Richtlinie `SelfSignedCertificates` unter `HKLM\SOFTWARE\Policies\Microsoft\FVE`. Ob andere PCs sie zum Entsperren ebenfalls brauchen, ist noch nicht geprüft.
 - Nach mehreren falschen PINs sperrt sich die Karte; entsperren lässt sie sich mit der PUK (`ykman piv access unblock-pin`).
-- Zertifikat erneuern: 30 Tage vor dem Ablauf weist das Programm darauf hin. Neues Zertifikat in einem freien Slot (z. B. 9D) erzeugen, Container öffnen, Extras › Smartcard hinzufügen mit „alte Smartcard-Zertifikate entfernen“. Erst danach das alte Zertifikat auf der Karte überschreiben. Ob ein abgelaufenes Zertifikat noch entsperrt, ist nicht geprüft.
+- Zertifikat erneuern: 30 Tage vor dem Ablauf weist das Programm darauf hin. Neues Zertifikat in einem freien Slot (z. B. 9D) erzeugen, Container öffnen, Extras › Schutz ändern, Smartcard „ersetzen“. Erst danach das alte Zertifikat auf der Karte überschreiben. Ob ein abgelaufenes Zertifikat noch entsperrt, ist nicht geprüft.
 
 ## Netzlaufwerke
 

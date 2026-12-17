@@ -343,7 +343,6 @@ Pour changer durablement la lettre mémorisée, utilisez « Lettre de lecteur �
   <data name="Neu_Schutz" xml:space="preserve"><value>Protect&amp;ion :</value></data>
   <data name="Neu_Schutz_Name" xml:space="preserve"><value>Protection</value></data>
   <data name="Neu_Smartcard" xml:space="preserve"><value>Carte à p&amp;uce :</value></data>
-  <data name="Smartcard_Zertifikat" xml:space="preserve"><value>&amp;Certificat de la carte à puce :</value></data>
   <data name="Smartcard_Zertifikat_Name" xml:space="preserve"><value>Certificat de la carte à puce</value></data>
   <data name="Smartcard_Eintrag" xml:space="preserve"><value>{0} ({1}, jusqu’au {2})</value></data>
   <data name="Smartcard_Abgelaufen" xml:space="preserve"><value>(expiré)</value></data>
@@ -352,34 +351,53 @@ Pour changer durablement la lettre mémorisée, utilisez « Lettre de lecteur �
   <data name="Hinweis_SchutzBeides" xml:space="preserve"><value>Le conteneur s’ouvre avec la carte à puce et le code PIN ou avec le code d’accès. Il n’est donc pas plus sûr que le code d’accès.</value></data>
   <data name="Hinweis_SchutzNurKarte" xml:space="preserve"><value>Seule la carte à puce avec son code PIN ou la clé de récupération ouvrent le conteneur. Conservez bien la clé : sans la carte, c’est le seul accès.</value></data>
   <data name="Hinweis_Richtlinie" xml:space="preserve"><value>Pour les certificats auto-signés, le programme définit sur ce PC la stratégie Windows « autoriser les certificats auto-signés pour BitLocker ».</value></data>
-  <data name="Smartcard_Titel" xml:space="preserve"><value>Ajouter une carte à puce</value></data>
-  <data name="Smartcard_Text" xml:space="preserve"><value>{0} pourra aussi être ouvert avec la carte à puce choisie et son code PIN.</value></data>
-  <data name="Smartcard_CodeEntfernen" xml:space="preserve"><value>&amp;Supprimer le code d’accès (carte à puce uniquement)</value></data>
-  <data name="Hinweis_CodeEntfernen" xml:space="preserve"><value>Ensuite, seule la carte à puce avec son code PIN ou la clé de récupération ouvrent le conteneur. Tant que le code d’accès existe, le conteneur n’est pas plus sûr que lui.</value></data>
-  <data name="Knopf_SmartcardHinzufuegen" xml:space="preserve"><value>&amp;Ajouter</value></data>
-  <data name="Frage_CodeEntfernen" xml:space="preserve"><value>Supprimer le code d’accès ?
-
-Ensuite, le conteneur ne s’ouvrira plus qu’avec la carte à puce et son code PIN ou avec la clé de récupération. Avez-vous la clé de récupération à portée de main ?</value></data>
   <data name="Entsperren_Smartcard" xml:space="preserve"><value>Carte à &amp;puce</value></data>
   <data name="Entsperren_Pin_Name" xml:space="preserve"><value>Code PIN de la carte à puce</value></data>
   <data name="Hinweis_PinEingabe" xml:space="preserve"><value>code PIN de la carte insérée ; après plusieurs essais erronés, la carte se bloque</value></data>
   <data name="Pruefung_PinLeer" xml:space="preserve"><value>Veuillez saisir le code PIN de la carte à puce.</value></data>
   <data name="Entsperren_FalschePin" xml:space="preserve"><value>Le code PIN est incorrect. Attention : après plusieurs essais erronés, la carte à puce se bloque.</value></data>
-  <data name="Menu_Smartcard" xml:space="preserve"><value>Ajouter une &amp;carte à puce …</value></data>
-  <data name="Status_Smartcard" xml:space="preserve"><value>Ajout de la carte à puce à {0} …</value></data>
-  <data name="Status_SmartcardHinzugefuegt" xml:space="preserve"><value>{0} s’ouvre désormais aussi avec la carte à puce.</value></data>
-  <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} ne s’ouvre plus qu’avec la carte à puce ou la clé de récupération.</value></data>
-  <data name="Status_SmartcardFehler" xml:space="preserve"><value>La carte à puce n’a pas pu être ajoutée.</value></data>
+  <data name="Menu_Schutz" xml:space="preserve"><value>Modifier la prote&amp;ction …</value></data>
   <data name="Ergebnis_KeinCode" xml:space="preserve"><value>pas de code d’accès : ouverture avec carte à puce et code PIN</value></data>
   <data name="Smartcard_LaeuftAb" xml:space="preserve"><value>(expire bientôt)</value></data>
-  <data name="Smartcard_AlteEntfernen" xml:space="preserve"><value>&amp;Retirer les anciens certificats de carte à puce (renouvellement)</value></data>
-  <data name="Hinweis_AlteEntfernen" xml:space="preserve"><value>Le nouveau certificat est d’abord ajouté, puis tous les autres sont retirés. Ne retirez les anciens certificats que lorsque le nouveau est sur la carte.</value></data>
   <data name="Log_AlteZertifikateEntfernt" xml:space="preserve"><value>Anciens certificats de carte à puce retirés : {0}</value></data>
   <data name="Fehler_ZertifikatEntfernen" xml:space="preserve"><value>Les anciens certificats ne peuvent être retirés que si le nouveau certificat de carte à puce et la clé de récupération protègent le conteneur.</value></data>
   <data name="Fehler_ZertifikatEntfernenWindows" xml:space="preserve"><value>Un ancien certificat de carte à puce n’a pas pu être retiré : {0} ({1})</value></data>
-  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce expire le {2} – ajoutez-en un nouveau via Outils › Ajouter une carte à puce.</value></data>
-  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce a expiré le {2} – ajoutez-en un nouveau via Outils › Ajouter une carte à puce.</value></data>
-  <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} s’ouvre désormais avec le nouveau certificat de carte à puce ; les anciens certificats ont été retirés.</value></data>
+  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce expire le {2} – ajoutez-en un nouveau via Outils › Modifier la protection.</value></data>
+  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce a expiré le {2} – ajoutez-en un nouveau via Outils › Modifier la protection.</value></data>
   <data name="Ergebnis_TextKarte" xml:space="preserve"><value>Le conteneur a été créé et est ouvert comme lecteur {0}. Il s’ouvre avec la carte à puce et son code PIN. Conservez la clé de récupération en lieu sûr, séparément du conteneur : sans la carte, c’est le seul accès – sinon personne, pas même HubeSoft, ne peut récupérer les données.</value></data>
   <data name="Log_SchutzUnbekannt" xml:space="preserve"><value>Protection illisible ({0}) ; toutes les méthodes de déverrouillage sont proposées.</value></data>
+  <data name="Schutz_Titel" xml:space="preserve"><value>Modifier la protection</value></data>
+  <data name="Schutz_Text" xml:space="preserve"><value>{0} est actuellement protégé par : {1}. Les modifications s’appliquent immédiatement ; la clé de récupération reste la même.</value></data>
+  <data name="Schutz_Zugangscode" xml:space="preserve"><value>C&amp;ode d’accès :</value></data>
+  <data name="Schutz_Zugangscode_Name" xml:space="preserve"><value>Modifier le code d’accès</value></data>
+  <data name="Schutz_Behalten" xml:space="preserve"><value>conserver</value></data>
+  <data name="Schutz_Entfernen" xml:space="preserve"><value>supprimer</value></data>
+  <data name="Schutz_CodeNeuErzeugen" xml:space="preserve"><value>en générer un nouveau</value></data>
+  <data name="Schutz_CodeErzeugen" xml:space="preserve"><value>générer (recommandé)</value></data>
+  <data name="Schutz_CodeSelbst" xml:space="preserve"><value>choisir moi-même</value></data>
+  <data name="Schutz_KeinCode" xml:space="preserve"><value>aucun</value></data>
+  <data name="Schutz_NeuerCode" xml:space="preserve"><value>Nou&amp;veau code :</value></data>
+  <data name="Schutz_Wiederholen" xml:space="preserve"><value>&amp;Répéter :</value></data>
+  <data name="Schutz_Karte" xml:space="preserve"><value>Car&amp;te à puce :</value></data>
+  <data name="Schutz_Karte_Name" xml:space="preserve"><value>Modifier la carte à puce</value></data>
+  <data name="Schutz_KarteWeitere" xml:space="preserve"><value>en ajouter une autre</value></data>
+  <data name="Schutz_KarteErsetzen" xml:space="preserve"><value>remplacer (retirer les anciens certificats)</value></data>
+  <data name="Schutz_KeineKarte" xml:space="preserve"><value>aucune</value></data>
+  <data name="Schutz_KarteHinzufuegen" xml:space="preserve"><value>ajouter</value></data>
+  <data name="Schutz_Zertifikat" xml:space="preserve"><value>Certi&amp;ficat :</value></data>
+  <data name="Schutzart_Smartcard" xml:space="preserve"><value>carte à puce</value></data>
+  <data name="Schutzart_Code" xml:space="preserve"><value>code d’accès</value></data>
+  <data name="Schutzart_Schluessel" xml:space="preserve"><value>clé de récupération</value></data>
+  <data name="Fehler_SchutzLeer" xml:space="preserve"><value>Il doit rester au moins le code d’accès ou une carte à puce.</value></data>
+  <data name="Fehler_KeinWiederherstellungsschluessel" xml:space="preserve"><value>Le conteneur n’a pas de clé de récupération. Par sécurité, sa protection n’est pas modifiée.</value></data>
+  <data name="Frage_SchutzEntfernen" xml:space="preserve"><value>Supprimer la protection ?
+
+Le code d’accès ou les certificats de carte à puce supprimés n’ouvriront plus le conteneur. Avez-vous la clé de récupération à portée de main ?</value></data>
+  <data name="Log_CodeGesetzt" xml:space="preserve"><value>Code d’accès défini ({0}) ; anciens codes supprimés.</value></data>
+  <data name="Log_SchutzJetzt" xml:space="preserve"><value>Protection désormais : {0}.</value></data>
+  <data name="Status_Schutz" xml:space="preserve"><value>Modification de la protection de {0} …</value></data>
+  <data name="Status_SchutzGeaendert" xml:space="preserve"><value>Protection de {0} modifiée : {1}.</value></data>
+  <data name="Status_SchutzFehler" xml:space="preserve"><value>La protection n’a pas pu être modifiée.</value></data>
+  <data name="Ergebnis_TitelGeaendert" xml:space="preserve"><value>Code d’accès modifié – conservez-le en lieu sûr</value></data>
+  <data name="Ergebnis_TextGeaendert" xml:space="preserve"><value>Le code d’accès du conteneur (lecteur {0}) a été modifié ; l’ancien code ne l’ouvre plus. La clé de récupération reste la même. Conservez les deux en lieu sûr, séparément du conteneur.</value></data>
 </root>

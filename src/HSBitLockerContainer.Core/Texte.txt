@@ -1479,11 +1479,6 @@ S&mart card:
 Smartcard-Zertifi&kat:
 Tarjeta &inteligente:
 Carte à p&uce :
-@Smartcard_Zertifikat
-Smart card &certificate:
-Smartcard-&Zertifikat:
-&Certificado de la tarjeta inteligente:
-&Certificat de la carte à puce :
 @Smartcard_Zertifikat_Name
 Smart card certificate
 Smartcard-Zertifikat
@@ -1524,36 +1519,6 @@ For self-signed certificates, the program sets the Windows policy “allow self-
 Für selbstsignierte Zertifikate setzt das Programm auf diesem PC die Windows-Richtlinie „selbstsignierte Zertifikate für BitLocker erlauben“.
 Para certificados autofirmados, el programa establece en este equipo la directiva de Windows «permitir certificados autofirmados para BitLocker».
 Pour les certificats auto-signés, le programme définit sur ce PC la stratégie Windows « autoriser les certificats auto-signés pour BitLocker ».
-@Smartcard_Titel
-Add smart card
-Smartcard hinzufügen
-Añadir tarjeta inteligente
-Ajouter une carte à puce
-@Smartcard_Text
-{0} will also open with the chosen smart card and its PIN.
-{0} lässt sich danach auch mit der gewählten Smartcard und ihrer PIN öffnen.
-{0} se podrá abrir también con la tarjeta inteligente elegida y su PIN.
-{0} pourra aussi être ouvert avec la carte à puce choisie et son code PIN.
-@Smartcard_CodeEntfernen
-&Remove access code (smart card only)
-Zugangscode &entfernen (nur noch Smartcard)
-&Eliminar el código de acceso (solo tarjeta inteligente)
-&Supprimer le code d’accès (carte à puce uniquement)
-@Hinweis_CodeEntfernen
-Afterwards only the smart card with PIN or the recovery key opens the container. As long as the access code exists, the container is only as secure as the code.
-Danach öffnen nur noch Smartcard mit PIN oder der Wiederherstellungsschlüssel den Container. Solange der Zugangscode besteht, ist der Container nur so sicher wie dieser.
-Después, solo la tarjeta inteligente con PIN o la clave de recuperación abren el contenedor. Mientras exista el código de acceso, el contenedor solo es tan seguro como él.
-Ensuite, seule la carte à puce avec son code PIN ou la clé de récupération ouvrent le conteneur. Tant que le code d’accès existe, le conteneur n’est pas plus sûr que lui.
-@Knopf_SmartcardHinzufuegen
-A&dd
-Hinzu&fügen
-Aña&dir
-&Ajouter
-@Frage_CodeEntfernen
-Remove the access code?¶¶Afterwards the container opens only with the smart card and PIN or with the recovery key. Do you have the recovery key at hand?
-Zugangscode entfernen?¶¶Danach öffnet sich der Container nur noch mit Smartcard und PIN oder mit dem Wiederherstellungsschlüssel. Liegt der Wiederherstellungsschlüssel bereit?
-¿Eliminar el código de acceso?¶¶Después, el contenedor solo se abrirá con la tarjeta inteligente y el PIN o con la clave de recuperación. ¿Tiene a mano la clave de recuperación?
-Supprimer le code d’accès ?¶¶Ensuite, le conteneur ne s’ouvrira plus qu’avec la carte à puce et son code PIN ou avec la clé de récupération. Avez-vous la clé de récupération à portée de main ?
 @Entsperren_Smartcard
 &Smart card
 Smart&card
@@ -1579,31 +1544,11 @@ The PIN is not correct. Caution: after several wrong attempts the smart card loc
 Die PIN stimmt nicht. Achtung: Nach mehreren Fehlversuchen sperrt sich die Smartcard.
 El PIN no es correcto. Atención: tras varios intentos fallidos la tarjeta inteligente se bloquea.
 Le code PIN est incorrect. Attention : après plusieurs essais erronés, la carte à puce se bloque.
-@Menu_Smartcard
-Add &smart card …
-&Smartcard hinzufügen …
-Añadir &tarjeta inteligente …
-Ajouter une &carte à puce …
-@Status_Smartcard
-Adding smart card to {0} …
-Smartcard wird zu {0} hinzugefügt …
-Añadiendo tarjeta inteligente a {0} …
-Ajout de la carte à puce à {0} …
-@Status_SmartcardHinzugefuegt
-{0} now also opens with the smart card.
-{0} öffnet sich jetzt auch mit der Smartcard.
-{0} ahora también se abre con la tarjeta inteligente.
-{0} s’ouvre désormais aussi avec la carte à puce.
-@Status_SmartcardNurKarte
-{0} now opens only with the smart card or the recovery key.
-{0} öffnet sich jetzt nur noch mit Smartcard oder Wiederherstellungsschlüssel.
-{0} ahora solo se abre con la tarjeta inteligente o la clave de recuperación.
-{0} ne s’ouvre plus qu’avec la carte à puce ou la clé de récupération.
-@Status_SmartcardFehler
-The smart card could not be added.
-Die Smartcard konnte nicht hinzugefügt werden.
-No se ha podido añadir la tarjeta inteligente.
-La carte à puce n’a pas pu être ajoutée.
+@Menu_Schutz
+Change &protection …
+&Schutz ändern …
+Cambiar pro&tección …
+Modifier la prote&ction …
 @Ergebnis_KeinCode
 no access code – opens with smart card and PIN
 kein Zugangscode – geöffnet wird mit Smartcard und PIN
@@ -1614,16 +1559,6 @@ pas de code d’accès : ouverture avec carte à puce et code PIN
 (läuft bald ab)
 (caduca pronto)
 (expire bientôt)
-@Smartcard_AlteEntfernen
-Remove &old smart card certificates (renewal)
-&Alte Smartcard-Zertifikate entfernen (erneuern)
-Eliminar certificados &antiguos de tarjeta inteligente (renovar)
-&Retirer les anciens certificats de carte à puce (renouvellement)
-@Hinweis_AlteEntfernen
-The new certificate is added first, then all others are removed. Only remove old certificates once the new one is on the card.
-Erst wird das neue Zertifikat eingetragen, danach werden alle anderen entfernt. Alte Zertifikate erst entfernen, wenn das neue auf der Karte ist.
-Primero se añade el nuevo certificado y después se eliminan todos los demás. Elimine los certificados antiguos solo cuando el nuevo esté en la tarjeta.
-Le nouveau certificat est d’abord ajouté, puis tous les autres sont retirés. Ne retirez les anciens certificats que lorsque le nouveau est sur la carte.
 @Log_AlteZertifikateEntfernt
 Old smart card certificates removed: {0}
 Alte Smartcard-Zertifikate entfernt: {0}
@@ -1640,20 +1575,15 @@ Ein altes Smartcard-Zertifikat konnte nicht entfernt werden: {0} ({1})
 No se ha podido eliminar un certificado antiguo de tarjeta inteligente: {0} ({1})
 Un ancien certificat de carte à puce n’a pas pu être retiré : {0} ({1})
 @Status_ZertifikatLaeuftAb
-{0} is open as drive {1}. The smart card certificate expires on {2} – please add a new one via Tools › Add smart card.
-{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat läuft am {2} ab – bitte über Extras › Smartcard hinzufügen ein neues eintragen.
-{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caduca el {2}: añada uno nuevo en Herramientas › Añadir tarjeta inteligente.
-{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce expire le {2} – ajoutez-en un nouveau via Outils › Ajouter une carte à puce.
+{0} is open as drive {1}. The smart card certificate expires on {2} – please add a new one via Tools › Change protection.
+{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat läuft am {2} ab – bitte über Extras › Schutz ändern ein neues eintragen.
+{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caduca el {2}: añada uno nuevo en Herramientas › Cambiar protección.
+{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce expire le {2} – ajoutez-en un nouveau via Outils › Modifier la protection.
 @Status_ZertifikatAbgelaufen
-{0} is open as drive {1}. The smart card certificate expired on {2} – please add a new one via Tools › Add smart card.
-{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat ist am {2} abgelaufen – bitte über Extras › Smartcard hinzufügen ein neues eintragen.
-{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caducó el {2}: añada uno nuevo en Herramientas › Añadir tarjeta inteligente.
-{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce a expiré le {2} – ajoutez-en un nouveau via Outils › Ajouter une carte à puce.
-@Status_SmartcardErneuert
-{0} now opens with the new smart card certificate; old certificates have been removed.
-{0} öffnet sich jetzt mit dem neuen Smartcard-Zertifikat; alte Zertifikate wurden entfernt.
-{0} ahora se abre con el nuevo certificado de tarjeta inteligente; los certificados antiguos se han eliminado.
-{0} s’ouvre désormais avec le nouveau certificat de carte à puce ; les anciens certificats ont été retirés.
+{0} is open as drive {1}. The smart card certificate expired on {2} – please add a new one via Tools › Change protection.
+{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat ist am {2} abgelaufen – bitte über Extras › Schutz ändern ein neues eintragen.
+{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caducó el {2}: añada uno nuevo en Herramientas › Cambiar protección.
+{0} est ouvert comme lecteur {1}. Le certificat de la carte à puce a expiré le {2} – ajoutez-en un nouveau via Outils › Modifier la protection.
 @Ergebnis_TextKarte
 The container has been created and is open as drive {0}. It opens with the smart card and PIN. Keep the recovery key in a safe place, separately from the container: without the card it is the only way in – nobody, not even HubeSoft, can recover the data otherwise.
 Der Container ist erstellt und als Laufwerk {0} geöffnet. Er öffnet sich mit Smartcard und PIN. Den Wiederherstellungsschlüssel sicher und getrennt vom Container aufbewahren: Ohne Karte ist er der einzige Zugang – sonst kann niemand, auch HubeSoft nicht, die Daten wiederherstellen.
@@ -1664,3 +1594,163 @@ Protection could not be read ({0}); all ways of unlocking are offered.
 Schutzarten nicht lesbar ({0}); alle Wege zum Entsperren werden angeboten.
 No se ha podido leer la protección ({0}); se ofrecen todas las formas de desbloqueo.
 Protection illisible ({0}) ; toutes les méthodes de déverrouillage sont proposées.
+@Schutz_Titel
+Change protection
+Schutz ändern
+Cambiar protección
+Modifier la protection
+@Schutz_Text
+{0} is currently protected by: {1}. Changes take effect immediately; the recovery key stays the same.
+{0} ist derzeit geschützt mit: {1}. Änderungen gelten sofort; der Wiederherstellungsschlüssel bleibt gleich.
+{0} está protegido actualmente con: {1}. Los cambios se aplican de inmediato; la clave de recuperación no cambia.
+{0} est actuellement protégé par : {1}. Les modifications s’appliquent immédiatement ; la clé de récupération reste la même.
+@Schutz_Zugangscode
+Access c&ode:
+&Zugangscode:
+Código de acces&o:
+C&ode d’accès :
+@Schutz_Zugangscode_Name
+Change access code
+Zugangscode ändern
+Cambiar código de acceso
+Modifier le code d’accès
+@Schutz_Behalten
+keep
+beibehalten
+mantener
+conserver
+@Schutz_Entfernen
+remove
+entfernen
+eliminar
+supprimer
+@Schutz_CodeNeuErzeugen
+generate a new one
+neu erzeugen
+generar uno nuevo
+en générer un nouveau
+@Schutz_CodeErzeugen
+generate (recommended)
+erzeugen (empfohlen)
+generar (recomendado)
+générer (recommandé)
+@Schutz_CodeSelbst
+choose my own
+selbst wählen
+elegir uno propio
+choisir moi-même
+@Schutz_KeinCode
+none
+keiner
+ninguno
+aucun
+@Schutz_NeuerCode
+&New code:
+Neuer &Code:
+Código &nuevo:
+Nou&veau code :
+@Schutz_Wiederholen
+&Repeat:
+&Wiederholen:
+&Repetir:
+&Répéter :
+@Schutz_Karte
+&Smart card:
+&Smartcard:
+&Tarjeta inteligente:
+Car&te à puce :
+@Schutz_Karte_Name
+Change smart card
+Smartcard ändern
+Cambiar tarjeta inteligente
+Modifier la carte à puce
+@Schutz_KarteWeitere
+add another one
+weitere hinzufügen
+añadir otra
+en ajouter une autre
+@Schutz_KarteErsetzen
+replace (remove old certificates)
+ersetzen (alte Zertifikate entfernen)
+sustituir (eliminar los certificados antiguos)
+remplacer (retirer les anciens certificats)
+@Schutz_KeineKarte
+none
+keine
+ninguna
+aucune
+@Schutz_KarteHinzufuegen
+add
+hinzufügen
+añadir
+ajouter
+@Schutz_Zertifikat
+Cer&tificate:
+Zertifi&kat:
+Certi&ficado:
+Certi&ficat :
+@Schutzart_Smartcard
+smart card
+Smartcard
+tarjeta inteligente
+carte à puce
+@Schutzart_Code
+access code
+Zugangscode
+código de acceso
+code d’accès
+@Schutzart_Schluessel
+recovery key
+Wiederherstellungsschlüssel
+clave de recuperación
+clé de récupération
+@Fehler_SchutzLeer
+At least the access code or a smart card must remain.
+Mindestens Zugangscode oder Smartcard muss bleiben.
+Debe quedar al menos el código de acceso o una tarjeta inteligente.
+Il doit rester au moins le code d’accès ou une carte à puce.
+@Fehler_KeinWiederherstellungsschluessel
+The container has no recovery key. To be safe, its protection is not changed.
+Der Container hat keinen Wiederherstellungsschlüssel. Sicherheitshalber wird sein Schutz nicht geändert.
+El contenedor no tiene clave de recuperación. Por seguridad, no se cambia su protección.
+Le conteneur n’a pas de clé de récupération. Par sécurité, sa protection n’est pas modifiée.
+@Frage_SchutzEntfernen
+Remove protection?¶¶The removed access code or smart card certificates will no longer open the container. Do you have the recovery key at hand?
+Schutz entfernen?¶¶Der entfernte Zugangscode bzw. die entfernten Smartcard-Zertifikate öffnen den Container danach nicht mehr. Liegt der Wiederherstellungsschlüssel bereit?
+¿Eliminar la protección?¶¶El código de acceso o los certificados de tarjeta inteligente eliminados ya no abrirán el contenedor. ¿Tiene a mano la clave de recuperación?
+Supprimer la protection ?¶¶Le code d’accès ou les certificats de carte à puce supprimés n’ouvriront plus le conteneur. Avez-vous la clé de récupération à portée de main ?
+@Log_CodeGesetzt
+Access code set ({0}); old access codes removed.
+Zugangscode gesetzt ({0}); alte Zugangscodes entfernt.
+Código de acceso establecido ({0}); códigos antiguos eliminados.
+Code d’accès défini ({0}) ; anciens codes supprimés.
+@Log_SchutzJetzt
+Protection now: {0}.
+Schutz jetzt: {0}.
+Protección actual: {0}.
+Protection désormais : {0}.
+@Status_Schutz
+Changing protection of {0} …
+Schutz von {0} wird geändert …
+Cambiando la protección de {0} …
+Modification de la protection de {0} …
+@Status_SchutzGeaendert
+Protection of {0} changed: {1}.
+Schutz von {0} geändert: {1}.
+Protección de {0} cambiada: {1}.
+Protection de {0} modifiée : {1}.
+@Status_SchutzFehler
+The protection could not be changed.
+Der Schutz konnte nicht geändert werden.
+No se ha podido cambiar la protección.
+La protection n’a pas pu être modifiée.
+@Ergebnis_TitelGeaendert
+Access code changed – keep it safe
+Zugangscode geändert – sicher aufbewahren
+Código de acceso cambiado: guárdelo en un lugar seguro
+Code d’accès modifié – conservez-le en lieu sûr
+@Ergebnis_TextGeaendert
+The access code of the container (drive {0}) has been changed; the old code no longer opens it. The recovery key is unchanged. Keep both in a safe place, separately from the container.
+Der Zugangscode des Containers (Laufwerk {0}) ist geändert; der alte Code öffnet ihn nicht mehr. Der Wiederherstellungsschlüssel bleibt gleich. Beide sicher und getrennt vom Container aufbewahren.
+Se ha cambiado el código de acceso del contenedor (unidad {0}); el código anterior ya no lo abre. La clave de recuperación no cambia. Guarde ambos en un lugar seguro, separados del contenedor.
+Le code d’accès du conteneur (lecteur {0}) a été modifié ; l’ancien code ne l’ouvre plus. La clé de récupération reste la même. Conservez les deux en lieu sûr, séparément du conteneur.

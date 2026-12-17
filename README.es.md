@@ -152,7 +152,7 @@ Atención: se ocupa la ranura 9A y se sobrescribe lo que contenga. Después, des
 Uso:
 
 - Nuevo contenedor › Protección: «tarjeta inteligente o código de acceso» o «solo tarjeta inteligente».
-- Contenedor abierto: Herramientas › Añadir tarjeta inteligente …, si se desea eliminando el código de acceso.
+- Contenedor abierto: Herramientas › Cambiar protección … establece, sustituye o elimina el código de acceso y la tarjeta inteligente.
 
 Conviene saber:
 
@@ -160,7 +160,7 @@ Conviene saber:
 - La clave de recuperación siempre abre el contenedor; sin la tarjeta es el único acceso.
 - De forma predeterminada, Windows no permite certificados autofirmados para BitLocker. Por eso el programa establece en el equipo la directiva `SelfSignedCertificates` en `HKLM\SOFTWARE\Policies\Microsoft\FVE`. Aún no se ha comprobado si otros equipos también la necesitan para desbloquear.
 - Tras varios PIN incorrectos la tarjeta se bloquea; se puede desbloquear con el PUK (`ykman piv access unblock-pin`).
-- Renovar el certificado: el programa avisa 30 días antes de que caduque. Cree un certificado nuevo en una ranura libre (p. ej., 9D), abra el contenedor y use Herramientas › Añadir tarjeta inteligente con «eliminar certificados antiguos». Solo después sobrescriba el certificado antiguo en la tarjeta. No se ha comprobado si un certificado caducado sigue desbloqueando.
+- Renovar el certificado: el programa avisa 30 días antes de que caduque. Cree un certificado nuevo en una ranura libre (p. ej., 9D), abra el contenedor y use Herramientas › Cambiar protección, tarjeta inteligente «sustituir». Solo después sobrescriba el certificado antiguo en la tarjeta. No se ha comprobado si un certificado caducado sigue desbloqueando.
 
 ## Unidades de red
 

@@ -112,5 +112,20 @@ namespace HubeSoft.BitLockerContainer.Tests
             Assert.DoesNotContain(pin, text);
             Assert.DoesNotContain("Log_", text);   // alle Texte vorhanden
         }
+
+        [Theory]
+        [InlineData("de", "Smartcard, Zugangscode, Wiederherstellungsschlüssel")]
+        [InlineData("en", "smart card, access code, recovery key")]
+        public void Schutzarten_werden_beschrieben(string language, string expected)
+        {
+            Sprache.Setzen(language);
+            Assert.Equal(expected, ContainerService.Describe(ProtectorTypes.Password | ProtectorTypes.RecoveryKey | ProtectorTypes.Certificate));
+            Assert.Equal("", ContainerService.Describe(ProtectorTypes.None));
+            foreach (string l in new[] { "es", "fr" })
+            {
+                Sprache.Setzen(l);
+                Assert.DoesNotContain("Schutzart_", ContainerService.Describe(ProtectorTypes.Password | ProtectorTypes.RecoveryKey | ProtectorTypes.Certificate));
+            }
+        }
     }
 }

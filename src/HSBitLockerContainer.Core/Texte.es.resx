@@ -343,7 +343,6 @@ Para cambiar la letra recordada de forma permanente, use «Letra de unidad …»
   <data name="Neu_Schutz" xml:space="preserve"><value>Pr&amp;otección:</value></data>
   <data name="Neu_Schutz_Name" xml:space="preserve"><value>Protección</value></data>
   <data name="Neu_Smartcard" xml:space="preserve"><value>Tarjeta &amp;inteligente:</value></data>
-  <data name="Smartcard_Zertifikat" xml:space="preserve"><value>&amp;Certificado de la tarjeta inteligente:</value></data>
   <data name="Smartcard_Zertifikat_Name" xml:space="preserve"><value>Certificado de la tarjeta inteligente</value></data>
   <data name="Smartcard_Eintrag" xml:space="preserve"><value>{0} ({1}, hasta {2})</value></data>
   <data name="Smartcard_Abgelaufen" xml:space="preserve"><value>(caducado)</value></data>
@@ -352,34 +351,53 @@ Para cambiar la letra recordada de forma permanente, use «Letra de unidad …»
   <data name="Hinweis_SchutzBeides" xml:space="preserve"><value>El contenedor se abre con la tarjeta inteligente y el PIN o con el código de acceso. Por tanto, solo es tan seguro como el código de acceso.</value></data>
   <data name="Hinweis_SchutzNurKarte" xml:space="preserve"><value>Solo la tarjeta inteligente con PIN o la clave de recuperación abren el contenedor. Guarde bien la clave: sin la tarjeta es el único acceso.</value></data>
   <data name="Hinweis_Richtlinie" xml:space="preserve"><value>Para certificados autofirmados, el programa establece en este equipo la directiva de Windows «permitir certificados autofirmados para BitLocker».</value></data>
-  <data name="Smartcard_Titel" xml:space="preserve"><value>Añadir tarjeta inteligente</value></data>
-  <data name="Smartcard_Text" xml:space="preserve"><value>{0} se podrá abrir también con la tarjeta inteligente elegida y su PIN.</value></data>
-  <data name="Smartcard_CodeEntfernen" xml:space="preserve"><value>&amp;Eliminar el código de acceso (solo tarjeta inteligente)</value></data>
-  <data name="Hinweis_CodeEntfernen" xml:space="preserve"><value>Después, solo la tarjeta inteligente con PIN o la clave de recuperación abren el contenedor. Mientras exista el código de acceso, el contenedor solo es tan seguro como él.</value></data>
-  <data name="Knopf_SmartcardHinzufuegen" xml:space="preserve"><value>Aña&amp;dir</value></data>
-  <data name="Frage_CodeEntfernen" xml:space="preserve"><value>¿Eliminar el código de acceso?
-
-Después, el contenedor solo se abrirá con la tarjeta inteligente y el PIN o con la clave de recuperación. ¿Tiene a mano la clave de recuperación?</value></data>
   <data name="Entsperren_Smartcard" xml:space="preserve"><value>&amp;Tarjeta inteligente</value></data>
   <data name="Entsperren_Pin_Name" xml:space="preserve"><value>PIN de la tarjeta inteligente</value></data>
   <data name="Hinweis_PinEingabe" xml:space="preserve"><value>PIN de la tarjeta insertada; tras varios intentos fallidos la tarjeta se bloquea</value></data>
   <data name="Pruefung_PinLeer" xml:space="preserve"><value>Introduzca el PIN de la tarjeta inteligente.</value></data>
   <data name="Entsperren_FalschePin" xml:space="preserve"><value>El PIN no es correcto. Atención: tras varios intentos fallidos la tarjeta inteligente se bloquea.</value></data>
-  <data name="Menu_Smartcard" xml:space="preserve"><value>Añadir &amp;tarjeta inteligente …</value></data>
-  <data name="Status_Smartcard" xml:space="preserve"><value>Añadiendo tarjeta inteligente a {0} …</value></data>
-  <data name="Status_SmartcardHinzugefuegt" xml:space="preserve"><value>{0} ahora también se abre con la tarjeta inteligente.</value></data>
-  <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} ahora solo se abre con la tarjeta inteligente o la clave de recuperación.</value></data>
-  <data name="Status_SmartcardFehler" xml:space="preserve"><value>No se ha podido añadir la tarjeta inteligente.</value></data>
+  <data name="Menu_Schutz" xml:space="preserve"><value>Cambiar pro&amp;tección …</value></data>
   <data name="Ergebnis_KeinCode" xml:space="preserve"><value>sin código de acceso: se abre con tarjeta inteligente y PIN</value></data>
   <data name="Smartcard_LaeuftAb" xml:space="preserve"><value>(caduca pronto)</value></data>
-  <data name="Smartcard_AlteEntfernen" xml:space="preserve"><value>Eliminar certificados &amp;antiguos de tarjeta inteligente (renovar)</value></data>
-  <data name="Hinweis_AlteEntfernen" xml:space="preserve"><value>Primero se añade el nuevo certificado y después se eliminan todos los demás. Elimine los certificados antiguos solo cuando el nuevo esté en la tarjeta.</value></data>
   <data name="Log_AlteZertifikateEntfernt" xml:space="preserve"><value>Certificados antiguos de tarjeta inteligente eliminados: {0}</value></data>
   <data name="Fehler_ZertifikatEntfernen" xml:space="preserve"><value>Los certificados antiguos solo se pueden eliminar si el nuevo certificado de tarjeta inteligente y la clave de recuperación protegen el contenedor.</value></data>
   <data name="Fehler_ZertifikatEntfernenWindows" xml:space="preserve"><value>No se ha podido eliminar un certificado antiguo de tarjeta inteligente: {0} ({1})</value></data>
-  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caduca el {2}: añada uno nuevo en Herramientas › Añadir tarjeta inteligente.</value></data>
-  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caducó el {2}: añada uno nuevo en Herramientas › Añadir tarjeta inteligente.</value></data>
-  <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} ahora se abre con el nuevo certificado de tarjeta inteligente; los certificados antiguos se han eliminado.</value></data>
+  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caduca el {2}: añada uno nuevo en Herramientas › Cambiar protección.</value></data>
+  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} está abierto como unidad {1}. El certificado de la tarjeta inteligente caducó el {2}: añada uno nuevo en Herramientas › Cambiar protección.</value></data>
   <data name="Ergebnis_TextKarte" xml:space="preserve"><value>El contenedor se ha creado y está abierto como unidad {0}. Se abre con la tarjeta inteligente y el PIN. Guarde la clave de recuperación en un lugar seguro, separada del contenedor: sin la tarjeta es el único acceso; de lo contrario nadie, ni siquiera HubeSoft, puede recuperar los datos.</value></data>
   <data name="Log_SchutzUnbekannt" xml:space="preserve"><value>No se ha podido leer la protección ({0}); se ofrecen todas las formas de desbloqueo.</value></data>
+  <data name="Schutz_Titel" xml:space="preserve"><value>Cambiar protección</value></data>
+  <data name="Schutz_Text" xml:space="preserve"><value>{0} está protegido actualmente con: {1}. Los cambios se aplican de inmediato; la clave de recuperación no cambia.</value></data>
+  <data name="Schutz_Zugangscode" xml:space="preserve"><value>Código de acces&amp;o:</value></data>
+  <data name="Schutz_Zugangscode_Name" xml:space="preserve"><value>Cambiar código de acceso</value></data>
+  <data name="Schutz_Behalten" xml:space="preserve"><value>mantener</value></data>
+  <data name="Schutz_Entfernen" xml:space="preserve"><value>eliminar</value></data>
+  <data name="Schutz_CodeNeuErzeugen" xml:space="preserve"><value>generar uno nuevo</value></data>
+  <data name="Schutz_CodeErzeugen" xml:space="preserve"><value>generar (recomendado)</value></data>
+  <data name="Schutz_CodeSelbst" xml:space="preserve"><value>elegir uno propio</value></data>
+  <data name="Schutz_KeinCode" xml:space="preserve"><value>ninguno</value></data>
+  <data name="Schutz_NeuerCode" xml:space="preserve"><value>Código &amp;nuevo:</value></data>
+  <data name="Schutz_Wiederholen" xml:space="preserve"><value>&amp;Repetir:</value></data>
+  <data name="Schutz_Karte" xml:space="preserve"><value>&amp;Tarjeta inteligente:</value></data>
+  <data name="Schutz_Karte_Name" xml:space="preserve"><value>Cambiar tarjeta inteligente</value></data>
+  <data name="Schutz_KarteWeitere" xml:space="preserve"><value>añadir otra</value></data>
+  <data name="Schutz_KarteErsetzen" xml:space="preserve"><value>sustituir (eliminar los certificados antiguos)</value></data>
+  <data name="Schutz_KeineKarte" xml:space="preserve"><value>ninguna</value></data>
+  <data name="Schutz_KarteHinzufuegen" xml:space="preserve"><value>añadir</value></data>
+  <data name="Schutz_Zertifikat" xml:space="preserve"><value>Certi&amp;ficado:</value></data>
+  <data name="Schutzart_Smartcard" xml:space="preserve"><value>tarjeta inteligente</value></data>
+  <data name="Schutzart_Code" xml:space="preserve"><value>código de acceso</value></data>
+  <data name="Schutzart_Schluessel" xml:space="preserve"><value>clave de recuperación</value></data>
+  <data name="Fehler_SchutzLeer" xml:space="preserve"><value>Debe quedar al menos el código de acceso o una tarjeta inteligente.</value></data>
+  <data name="Fehler_KeinWiederherstellungsschluessel" xml:space="preserve"><value>El contenedor no tiene clave de recuperación. Por seguridad, no se cambia su protección.</value></data>
+  <data name="Frage_SchutzEntfernen" xml:space="preserve"><value>¿Eliminar la protección?
+
+El código de acceso o los certificados de tarjeta inteligente eliminados ya no abrirán el contenedor. ¿Tiene a mano la clave de recuperación?</value></data>
+  <data name="Log_CodeGesetzt" xml:space="preserve"><value>Código de acceso establecido ({0}); códigos antiguos eliminados.</value></data>
+  <data name="Log_SchutzJetzt" xml:space="preserve"><value>Protección actual: {0}.</value></data>
+  <data name="Status_Schutz" xml:space="preserve"><value>Cambiando la protección de {0} …</value></data>
+  <data name="Status_SchutzGeaendert" xml:space="preserve"><value>Protección de {0} cambiada: {1}.</value></data>
+  <data name="Status_SchutzFehler" xml:space="preserve"><value>No se ha podido cambiar la protección.</value></data>
+  <data name="Ergebnis_TitelGeaendert" xml:space="preserve"><value>Código de acceso cambiado: guárdelo en un lugar seguro</value></data>
+  <data name="Ergebnis_TextGeaendert" xml:space="preserve"><value>Se ha cambiado el código de acceso del contenedor (unidad {0}); el código anterior ya no lo abre. La clave de recuperación no cambia. Guarde ambos en un lugar seguro, separados del contenedor.</value></data>
 </root>

@@ -78,8 +78,8 @@ Después, desconecte brevemente el YubiKey y vuelva a conectarlo.
 Uso:
 - Nuevo contenedor > Protección: "tarjeta inteligente o código de
   acceso" o "solo tarjeta inteligente".
-- Contenedor abierto: Herramientas > Añadir tarjeta inteligente …, si se
-  desea eliminando el código de acceso.
+- Contenedor abierto: Herramientas > Cambiar protección … establece,
+  sustituye o elimina el código de acceso y la tarjeta inteligente.
 
 Conviene saber:
 - Un contenedor solo es tan seguro como su acceso más débil. Mientras
@@ -98,8 +98,8 @@ Conviene saber:
   desbloquear con el PUK (ykman piv access unblock-pin).
 - Renovar el certificado: el programa avisa 30 días antes de que
   caduque. Cree un certificado nuevo en una ranura libre (p. ej., 9D),
-  abra el contenedor y use Herramientas > Añadir tarjeta inteligente con
-  "eliminar certificados antiguos". Solo después sobrescriba el
+  abra el contenedor y use Herramientas > Cambiar protección, tarjeta
+  inteligente "sustituir". Solo después sobrescriba el
   certificado antiguo en la tarjeta. No se ha comprobado si un
   certificado caducado sigue desbloqueando.
 
@@ -149,7 +149,7 @@ Versiones
 1.2.0  Protección con tarjeta inteligente (p. ej., YubiKey con PIN):
        al crear, "tarjeta inteligente o código de acceso" o "solo
        tarjeta inteligente"; para contenedores abiertos en Herramientas >
-       Añadir tarjeta inteligente (si se desea sin código de acceso);
+       Cambiar protección (cambiar o eliminar código y tarjeta);
        aviso antes de que caduque el certificado, renovación en un paso.
 1.1.0  Letra de unidad seleccionable por contenedor, recordada y
        mostrada en la lista; si está en uso, el programa propone la

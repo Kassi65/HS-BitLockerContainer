@@ -19,6 +19,31 @@ namespace HubeSoft.BitLockerContainer
         public ProtectionMode Protection { get; set; }
         /// <summary>Fingerabdruck des Smartcard-Zertifikats oder null.</summary>
         public string CertificateThumbprint { get; set; }
+        /// <summary>true = Schutz eines vorhandenen Containers geändert (nicht neu erstellt).</summary>
+        public bool Changed { get; set; }
+    }
+
+    /// <summary>Aktueller Schutz eines geöffneten Containers.</summary>
+    public sealed class ProtectionInfo
+    {
+        public ProtectorTypes Types { get; set; }
+        public string[] Thumbprints { get; set; }
+        public string Drive { get; set; }
+    }
+
+    /// <summary>Gewünschte Änderung am Schutz (siehe <see cref="ContainerService.ChangeProtection"/>).</summary>
+    public sealed class ProtectionChange
+    {
+        /// <summary>Zugangscode neu setzen (ersetzt einen vorhandenen).</summary>
+        public bool SetCode { get; set; }
+        public string Passphrase { get; set; }
+        public bool PassphraseGenerated { get; set; }
+        public bool RemoveCode { get; set; }
+        /// <summary>Fingerabdruck eines hinzuzufügenden Smartcard-Zertifikats oder null.</summary>
+        public string AddCertificate { get; set; }
+        /// <summary>Nach dem Hinzufügen alle anderen Smartcard-Zertifikate entfernen (Erneuern).</summary>
+        public bool ReplaceCertificates { get; set; }
+        public bool RemoveCertificates { get; set; }
     }
 
     /// <summary>Fortschritt: aktueller Schritt (Textschlüssel) und Anteil 0–1 am ganzen Vorgang.</summary>
@@ -212,46 +237,102 @@ namespace HubeSoft.BitLockerContainer
             return ok;
         }
 
-        /// <summary>
-        /// Fügt einem geöffneten (entsperrten) Container ein Smartcard-Zertifikat hinzu und entfernt auf Wunsch
-        /// den Zugangscode. Setzt dafür nötigenfalls die Richtlinie für selbstsignierte Zertifikate.
-        /// Liefert die Schutzelemente danach.
-        /// </summary>
-        public static ProtectorTypes AddSmartCard(string path, string thumbprint, bool removePassword, OperationLog log) =>
-            AddSmartCard(path, thumbprint, removePassword, false, log);
+        /// <summary>Aktueller Schutz eines geöffneten (entsperrten) Containers.</summary>
+        public static ProtectionInfo GetProtection(string path)
+        {
+            DataVolume volume = OpenVolume(path);
+            return new ProtectionInfo
+            {
+                Types = BitLocker.GetProtectorTypes(volume.VolumePath),
+                Thumbprints = BitLocker.GetCertificateThumbprints(volume.VolumePath),
+                Drive = volume.Drive,
+            };
+        }
 
-        /// <summary>Wie oben; <paramref name="removeOldCertificates"/> entfernt danach alle anderen Smartcard-Zertifikate (Erneuern).</summary>
-        public static ProtectorTypes AddSmartCard(string path, string thumbprint, bool removePassword, bool removeOldCertificates, OperationLog log)
+        /// <summary>
+        /// Ändert den Schutz eines geöffneten (entsperrten) Containers: Zugangscode setzen/ändern/entfernen,
+        /// Smartcard hinzufügen/ersetzen/entfernen. Reihenfolge: erst Neues eintragen, dann Altes entfernen.
+        /// Verweigert, wenn danach weder Zugangscode noch Smartcard übrig wäre. Liefert bei neuem Zugangscode
+        /// die Angaben für den Ergebnisdialog (mit Wiederherstellungsschlüssel), sonst null.
+        /// </summary>
+        public static CreateResult ChangeProtection(string path, ProtectionChange c, OperationLog log)
         {
             try
             {
-                thumbprint = SmartCards.NormalizeThumbprint(thumbprint);
-                if (thumbprint.Length == 0) throw new ContainerException("Pruefung_KeineSmartcard");
-                int disk = VirtualDisk.AttachedDiskNumber(path) ?? throw new ContainerException("Fehler_NichtGeoeffnet");
-                DataVolume volume = DiskSetup.FindDataVolume(disk, 2) ?? throw new ContainerException("Fehler_KeinVolume");
-                if (BitLocker.IsLocked(volume.VolumePath)) throw new ContainerException("Fehler_NichtGeoeffnet");
-                if (BitLocker.AllowSelfSignedCertificates()) log.Step("Log_RichtlinieGesetzt");
-                BitLocker.AddCertificateProtector(volume.VolumePath, thumbprint);
-                log.Step("Log_ZertifikatHinzugefuegt", thumbprint);
-                if (removeOldCertificates)
+                DataVolume volume = OpenVolume(path);
+                string vp = volume.VolumePath;
+                ProtectorTypes before = BitLocker.GetProtectorTypes(vp);
+                string thumbprint = c.AddCertificate == null ? null : SmartCards.NormalizeThumbprint(c.AddCertificate);
+                bool codeAfter = c.SetCode || (before.HasFlag(ProtectorTypes.Password) && !c.RemoveCode);
+                bool cardAfter = !string.IsNullOrEmpty(thumbprint) || (before.HasFlag(ProtectorTypes.Certificate) && !c.RemoveCertificates);
+                if (!codeAfter && !cardAfter) throw new ContainerException("Fehler_SchutzLeer");
+                if (!before.HasFlag(ProtectorTypes.RecoveryKey)) throw new ContainerException("Fehler_KeinWiederherstellungsschluessel");
+                if (c.SetCode && Passwords.Validate(c.Passphrase, c.Passphrase) is string problem)
+                    throw new ContainerException(problem, Passwords.MinLength, Passwords.MaxLength);
+
+                if (c.SetCode)
                 {
-                    int removed = BitLocker.RemoveCertificateProtectors(volume.VolumePath, thumbprint);
-                    log.Step("Log_AlteZertifikateEntfernt", removed);
+                    BitLocker.SetPassword(vp, c.Passphrase);
+                    log.Step("Log_CodeGesetzt", Texte.T(c.PassphraseGenerated ? "Log_CodeErzeugt" : "Log_CodeEigen"));
                 }
-                if (removePassword)
+                if (!string.IsNullOrEmpty(thumbprint))
                 {
-                    BitLocker.RemovePasswordProtectors(volume.VolumePath);
+                    if (BitLocker.AllowSelfSignedCertificates()) log.Step("Log_RichtlinieGesetzt");
+                    BitLocker.AddCertificateProtector(vp, thumbprint);
+                    log.Step("Log_ZertifikatHinzugefuegt", thumbprint);
+                    if (c.ReplaceCertificates)
+                        log.Step("Log_AlteZertifikateEntfernt", BitLocker.RemoveCertificateProtectors(vp, thumbprint));
+                }
+                if (c.RemoveCertificates && string.IsNullOrEmpty(thumbprint))
+                    log.Step("Log_AlteZertifikateEntfernt", BitLocker.RemoveCertificateProtectors(vp, null));
+                if (c.RemoveCode && !c.SetCode)
+                {
+                    BitLocker.RemovePasswordProtectors(vp);
                     log.Step("Log_KennwortEntfernt");
                 }
-                ProtectorTypes types = BitLocker.GetProtectorTypes(volume.VolumePath);
+
+                ProtectorTypes after = BitLocker.GetProtectorTypes(vp);
+                log.Step("Log_SchutzJetzt", Describe(after));
+                CreateResult result = null;
+                if (c.SetCode)
+                {
+                    var (key, keyId) = BitLocker.GetRecoveryKey(vp);
+                    string[] certs = BitLocker.GetCertificateThumbprints(vp);
+                    result = new CreateResult
+                    {
+                        Path = path, Created = DateTime.Now, Drive = volume.Drive, Encrypted = true, Changed = true,
+                        RecoveryKey = key, RecoveryKeyId = keyId, Passphrase = c.Passphrase, PassphraseGenerated = c.PassphraseGenerated,
+                        Protection = after.HasFlag(ProtectorTypes.Certificate) ? ProtectionMode.SmartCardAndCode : ProtectionMode.Code,
+                        CertificateThumbprint = certs.FirstOrDefault(),
+                    };
+                }
                 log.Finish(Outcome.Erfolgreich);
-                return types;
+                return result;
             }
             catch (Exception ex)
             {
-                log.Finish(Outcome.Fehler, ex.Message);
+                log.Finish(Outcome.Fehler, ContainerLog.Describe(ex));
                 throw;
             }
+        }
+
+        /// <summary>Schutzarten als Text, z. B. „Smartcard, Zugangscode, Wiederherstellungsschlüssel“.</summary>
+        public static string Describe(ProtectorTypes t)
+        {
+            var parts = new System.Collections.Generic.List<string>();
+            if (t.HasFlag(ProtectorTypes.Certificate)) parts.Add(Texte.T("Schutzart_Smartcard"));
+            if (t.HasFlag(ProtectorTypes.Password)) parts.Add(Texte.T("Schutzart_Code"));
+            if (t.HasFlag(ProtectorTypes.RecoveryKey)) parts.Add(Texte.T("Schutzart_Schluessel"));
+            return string.Join(", ", parts);
+        }
+
+        /// <summary>Datenvolume eines angehängten und entsperrten Containers.</summary>
+        private static DataVolume OpenVolume(string path)
+        {
+            int disk = VirtualDisk.AttachedDiskNumber(path) ?? throw new ContainerException("Fehler_NichtGeoeffnet");
+            DataVolume volume = DiskSetup.FindDataVolume(disk, 2) ?? throw new ContainerException("Fehler_KeinVolume");
+            if (BitLocker.IsLocked(volume.VolumePath)) throw new ContainerException("Fehler_NichtGeoeffnet");
+            return volume;
         }
 
         /// <summary>

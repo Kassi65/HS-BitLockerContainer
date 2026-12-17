@@ -152,7 +152,7 @@ Attention : cela occupe l’emplacement 9A et écrase ce qui s’y trouve. Débr
 Utilisation :
 
 - Nouveau conteneur › Protection : « carte à puce ou code d’accès » ou « carte à puce uniquement ».
-- Conteneur ouvert : Outils › Ajouter une carte à puce …, en supprimant si souhaité le code d’accès.
+- Conteneur ouvert : Outils › Modifier la protection … définit, remplace ou supprime le code d’accès et la carte à puce.
 
 Bon à savoir :
 
@@ -160,7 +160,7 @@ Bon à savoir :
 - La clé de récupération ouvre toujours le conteneur ; sans la carte, c’est le seul accès.
 - Par défaut, Windows n’autorise pas les certificats auto-signés pour BitLocker. Le programme définit donc sur le PC la stratégie `SelfSignedCertificates` sous `HKLM\SOFTWARE\Policies\Microsoft\FVE`. Il n’a pas encore été vérifié si d’autres PC en ont aussi besoin pour déverrouiller.
 - Après plusieurs codes PIN erronés, la carte se bloque ; elle se débloque avec le PUK (`ykman piv access unblock-pin`).
-- Renouveler le certificat : le programme prévient 30 jours avant l’expiration. Créez un nouveau certificat dans un emplacement libre (p. ex. 9D), ouvrez le conteneur, puis Outils › Ajouter une carte à puce avec « retirer les anciens certificats ». Ce n’est qu’ensuite qu’il faut écraser l’ancien certificat sur la carte. Il n’a pas été vérifié si un certificat expiré déverrouille encore.
+- Renouveler le certificat : le programme prévient 30 jours avant l’expiration. Créez un nouveau certificat dans un emplacement libre (p. ex. 9D), ouvrez le conteneur, puis Outils › Modifier la protection, carte à puce « remplacer ». Ce n’est qu’ensuite qu’il faut écraser l’ancien certificat sur la carte. Il n’a pas été vérifié si un certificat expiré déverrouille encore.
 
 ## Lecteurs réseau
 

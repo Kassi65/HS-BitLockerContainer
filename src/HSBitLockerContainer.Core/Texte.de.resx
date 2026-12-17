@@ -343,7 +343,6 @@ Den gemerkten Buchstaben dauerhaft ändern: bei geschlossenem Container über �
   <data name="Neu_Schutz" xml:space="preserve"><value>Schu&amp;tz:</value></data>
   <data name="Neu_Schutz_Name" xml:space="preserve"><value>Schutz</value></data>
   <data name="Neu_Smartcard" xml:space="preserve"><value>Smartcard-Zertifi&amp;kat:</value></data>
-  <data name="Smartcard_Zertifikat" xml:space="preserve"><value>Smartcard-&amp;Zertifikat:</value></data>
   <data name="Smartcard_Zertifikat_Name" xml:space="preserve"><value>Smartcard-Zertifikat</value></data>
   <data name="Smartcard_Eintrag" xml:space="preserve"><value>{0} ({1}, bis {2})</value></data>
   <data name="Smartcard_Abgelaufen" xml:space="preserve"><value>(abgelaufen)</value></data>
@@ -352,34 +351,53 @@ Den gemerkten Buchstaben dauerhaft ändern: bei geschlossenem Container über �
   <data name="Hinweis_SchutzBeides" xml:space="preserve"><value>Der Container öffnet sich mit Smartcard und PIN oder mit dem Zugangscode. Er ist damit nur so sicher wie der Zugangscode.</value></data>
   <data name="Hinweis_SchutzNurKarte" xml:space="preserve"><value>Nur die Smartcard mit PIN oder der Wiederherstellungsschlüssel öffnen den Container. Den Schlüssel gut aufbewahren: Ohne Karte ist er der einzige Zugang.</value></data>
   <data name="Hinweis_Richtlinie" xml:space="preserve"><value>Für selbstsignierte Zertifikate setzt das Programm auf diesem PC die Windows-Richtlinie „selbstsignierte Zertifikate für BitLocker erlauben“.</value></data>
-  <data name="Smartcard_Titel" xml:space="preserve"><value>Smartcard hinzufügen</value></data>
-  <data name="Smartcard_Text" xml:space="preserve"><value>{0} lässt sich danach auch mit der gewählten Smartcard und ihrer PIN öffnen.</value></data>
-  <data name="Smartcard_CodeEntfernen" xml:space="preserve"><value>Zugangscode &amp;entfernen (nur noch Smartcard)</value></data>
-  <data name="Hinweis_CodeEntfernen" xml:space="preserve"><value>Danach öffnen nur noch Smartcard mit PIN oder der Wiederherstellungsschlüssel den Container. Solange der Zugangscode besteht, ist der Container nur so sicher wie dieser.</value></data>
-  <data name="Knopf_SmartcardHinzufuegen" xml:space="preserve"><value>Hinzu&amp;fügen</value></data>
-  <data name="Frage_CodeEntfernen" xml:space="preserve"><value>Zugangscode entfernen?
-
-Danach öffnet sich der Container nur noch mit Smartcard und PIN oder mit dem Wiederherstellungsschlüssel. Liegt der Wiederherstellungsschlüssel bereit?</value></data>
   <data name="Entsperren_Smartcard" xml:space="preserve"><value>Smart&amp;card</value></data>
   <data name="Entsperren_Pin_Name" xml:space="preserve"><value>Smartcard-PIN</value></data>
   <data name="Hinweis_PinEingabe" xml:space="preserve"><value>PIN der gesteckten Smartcard; nach mehreren Fehlversuchen sperrt sich die Karte</value></data>
   <data name="Pruefung_PinLeer" xml:space="preserve"><value>Bitte die PIN der Smartcard eingeben.</value></data>
   <data name="Entsperren_FalschePin" xml:space="preserve"><value>Die PIN stimmt nicht. Achtung: Nach mehreren Fehlversuchen sperrt sich die Smartcard.</value></data>
-  <data name="Menu_Smartcard" xml:space="preserve"><value>&amp;Smartcard hinzufügen …</value></data>
-  <data name="Status_Smartcard" xml:space="preserve"><value>Smartcard wird zu {0} hinzugefügt …</value></data>
-  <data name="Status_SmartcardHinzugefuegt" xml:space="preserve"><value>{0} öffnet sich jetzt auch mit der Smartcard.</value></data>
-  <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} öffnet sich jetzt nur noch mit Smartcard oder Wiederherstellungsschlüssel.</value></data>
-  <data name="Status_SmartcardFehler" xml:space="preserve"><value>Die Smartcard konnte nicht hinzugefügt werden.</value></data>
+  <data name="Menu_Schutz" xml:space="preserve"><value>&amp;Schutz ändern …</value></data>
   <data name="Ergebnis_KeinCode" xml:space="preserve"><value>kein Zugangscode – geöffnet wird mit Smartcard und PIN</value></data>
   <data name="Smartcard_LaeuftAb" xml:space="preserve"><value>(läuft bald ab)</value></data>
-  <data name="Smartcard_AlteEntfernen" xml:space="preserve"><value>&amp;Alte Smartcard-Zertifikate entfernen (erneuern)</value></data>
-  <data name="Hinweis_AlteEntfernen" xml:space="preserve"><value>Erst wird das neue Zertifikat eingetragen, danach werden alle anderen entfernt. Alte Zertifikate erst entfernen, wenn das neue auf der Karte ist.</value></data>
   <data name="Log_AlteZertifikateEntfernt" xml:space="preserve"><value>Alte Smartcard-Zertifikate entfernt: {0}</value></data>
   <data name="Fehler_ZertifikatEntfernen" xml:space="preserve"><value>Alte Zertifikate lassen sich nur entfernen, wenn das neue Smartcard-Zertifikat und der Wiederherstellungsschlüssel den Container schützen.</value></data>
   <data name="Fehler_ZertifikatEntfernenWindows" xml:space="preserve"><value>Ein altes Smartcard-Zertifikat konnte nicht entfernt werden: {0} ({1})</value></data>
-  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat läuft am {2} ab – bitte über Extras › Smartcard hinzufügen ein neues eintragen.</value></data>
-  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat ist am {2} abgelaufen – bitte über Extras › Smartcard hinzufügen ein neues eintragen.</value></data>
-  <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} öffnet sich jetzt mit dem neuen Smartcard-Zertifikat; alte Zertifikate wurden entfernt.</value></data>
+  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat läuft am {2} ab – bitte über Extras › Schutz ändern ein neues eintragen.</value></data>
+  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} ist als Laufwerk {1} geöffnet. Das Smartcard-Zertifikat ist am {2} abgelaufen – bitte über Extras › Schutz ändern ein neues eintragen.</value></data>
   <data name="Ergebnis_TextKarte" xml:space="preserve"><value>Der Container ist erstellt und als Laufwerk {0} geöffnet. Er öffnet sich mit Smartcard und PIN. Den Wiederherstellungsschlüssel sicher und getrennt vom Container aufbewahren: Ohne Karte ist er der einzige Zugang – sonst kann niemand, auch HubeSoft nicht, die Daten wiederherstellen.</value></data>
   <data name="Log_SchutzUnbekannt" xml:space="preserve"><value>Schutzarten nicht lesbar ({0}); alle Wege zum Entsperren werden angeboten.</value></data>
+  <data name="Schutz_Titel" xml:space="preserve"><value>Schutz ändern</value></data>
+  <data name="Schutz_Text" xml:space="preserve"><value>{0} ist derzeit geschützt mit: {1}. Änderungen gelten sofort; der Wiederherstellungsschlüssel bleibt gleich.</value></data>
+  <data name="Schutz_Zugangscode" xml:space="preserve"><value>&amp;Zugangscode:</value></data>
+  <data name="Schutz_Zugangscode_Name" xml:space="preserve"><value>Zugangscode ändern</value></data>
+  <data name="Schutz_Behalten" xml:space="preserve"><value>beibehalten</value></data>
+  <data name="Schutz_Entfernen" xml:space="preserve"><value>entfernen</value></data>
+  <data name="Schutz_CodeNeuErzeugen" xml:space="preserve"><value>neu erzeugen</value></data>
+  <data name="Schutz_CodeErzeugen" xml:space="preserve"><value>erzeugen (empfohlen)</value></data>
+  <data name="Schutz_CodeSelbst" xml:space="preserve"><value>selbst wählen</value></data>
+  <data name="Schutz_KeinCode" xml:space="preserve"><value>keiner</value></data>
+  <data name="Schutz_NeuerCode" xml:space="preserve"><value>Neuer &amp;Code:</value></data>
+  <data name="Schutz_Wiederholen" xml:space="preserve"><value>&amp;Wiederholen:</value></data>
+  <data name="Schutz_Karte" xml:space="preserve"><value>&amp;Smartcard:</value></data>
+  <data name="Schutz_Karte_Name" xml:space="preserve"><value>Smartcard ändern</value></data>
+  <data name="Schutz_KarteWeitere" xml:space="preserve"><value>weitere hinzufügen</value></data>
+  <data name="Schutz_KarteErsetzen" xml:space="preserve"><value>ersetzen (alte Zertifikate entfernen)</value></data>
+  <data name="Schutz_KeineKarte" xml:space="preserve"><value>keine</value></data>
+  <data name="Schutz_KarteHinzufuegen" xml:space="preserve"><value>hinzufügen</value></data>
+  <data name="Schutz_Zertifikat" xml:space="preserve"><value>Zertifi&amp;kat:</value></data>
+  <data name="Schutzart_Smartcard" xml:space="preserve"><value>Smartcard</value></data>
+  <data name="Schutzart_Code" xml:space="preserve"><value>Zugangscode</value></data>
+  <data name="Schutzart_Schluessel" xml:space="preserve"><value>Wiederherstellungsschlüssel</value></data>
+  <data name="Fehler_SchutzLeer" xml:space="preserve"><value>Mindestens Zugangscode oder Smartcard muss bleiben.</value></data>
+  <data name="Fehler_KeinWiederherstellungsschluessel" xml:space="preserve"><value>Der Container hat keinen Wiederherstellungsschlüssel. Sicherheitshalber wird sein Schutz nicht geändert.</value></data>
+  <data name="Frage_SchutzEntfernen" xml:space="preserve"><value>Schutz entfernen?
+
+Der entfernte Zugangscode bzw. die entfernten Smartcard-Zertifikate öffnen den Container danach nicht mehr. Liegt der Wiederherstellungsschlüssel bereit?</value></data>
+  <data name="Log_CodeGesetzt" xml:space="preserve"><value>Zugangscode gesetzt ({0}); alte Zugangscodes entfernt.</value></data>
+  <data name="Log_SchutzJetzt" xml:space="preserve"><value>Schutz jetzt: {0}.</value></data>
+  <data name="Status_Schutz" xml:space="preserve"><value>Schutz von {0} wird geändert …</value></data>
+  <data name="Status_SchutzGeaendert" xml:space="preserve"><value>Schutz von {0} geändert: {1}.</value></data>
+  <data name="Status_SchutzFehler" xml:space="preserve"><value>Der Schutz konnte nicht geändert werden.</value></data>
+  <data name="Ergebnis_TitelGeaendert" xml:space="preserve"><value>Zugangscode geändert – sicher aufbewahren</value></data>
+  <data name="Ergebnis_TextGeaendert" xml:space="preserve"><value>Der Zugangscode des Containers (Laufwerk {0}) ist geändert; der alte Code öffnet ihn nicht mehr. Der Wiederherstellungsschlüssel bleibt gleich. Beide sicher und getrennt vom Container aufbewahren.</value></data>
 </root>

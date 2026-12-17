@@ -74,8 +74,8 @@ Afterwards, unplug the YubiKey briefly and plug it in again.
 Use:
 - New container > Protection: "smart card or access code" or "smart
   card only".
-- Open container: Tools > Add smart card …, optionally removing the
-  access code.
+- Open container: Tools > Change protection … sets, replaces or
+  removes the access code and smart card.
 
 Good to know:
 - A container is only as secure as its weakest way in. As long as an
@@ -93,8 +93,8 @@ Good to know:
   with the PUK (ykman piv access unblock-pin).
 - Renewing the certificate: the program gives notice 30 days before it
   expires. Create a new certificate in a free slot (e.g. 9D), open the
-  container, then Tools > Add smart card with "remove old smart card
-  certificates". Only then overwrite the old certificate on the card.
+  container, then Tools > Change protection, smart card "replace".
+  Only then overwrite the old certificate on the card.
   Whether an expired certificate still unlocks has not been tested.
 
 Network drives
@@ -140,8 +140,8 @@ Versions
 --------
 1.2.0  Smart card protection (e.g. YubiKey with PIN): when creating,
        "smart card or access code" or "smart card only"; for open
-       containers via Tools > Add smart card (optionally without access
-       code); notice before the certificate expires, renewal in one
+       containers via Tools > Change protection (change or remove the
+       access code and smart card); notice before the certificate expires, renewal in one
        step.
 1.1.0  Drive letter selectable per container, remembered and shown in
        the list; if it is in use, the program suggests the next free

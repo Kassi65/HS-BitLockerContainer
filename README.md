@@ -152,7 +152,7 @@ Caution: this uses slot 9A and overwrites whatever is stored there. Afterwards, 
 Use:
 
 - New container › Protection: “smart card or access code” or “smart card only”.
-- Open container: Tools › Add smart card …, optionally removing the access code.
+- Open container: Tools › Change protection … sets, replaces or removes the access code and smart card.
 
 Good to know:
 
@@ -160,7 +160,7 @@ Good to know:
 - The recovery key always opens the container; without the card it is the only way in.
 - By default, Windows does not allow self-signed certificates for BitLocker. The program therefore sets the policy `SelfSignedCertificates` under `HKLM\SOFTWARE\Policies\Microsoft\FVE` on the PC. Whether other PCs also need it for unlocking has not been tested yet.
 - After several wrong PINs the card locks itself; it can be unlocked with the PUK (`ykman piv access unblock-pin`).
-- Renewing the certificate: the program gives notice 30 days before it expires. Create a new certificate in a free slot (e.g. 9D), open the container, then Tools › Add smart card with “remove old smart card certificates”. Only then overwrite the old certificate on the card. Whether an expired certificate still unlocks has not been tested.
+- Renewing the certificate: the program gives notice 30 days before it expires. Create a new certificate in a free slot (e.g. 9D), open the container, then Tools › Change protection, smart card “replace”. Only then overwrite the old certificate on the card. Whether an expired certificate still unlocks has not been tested.
 
 ## Network drives
 

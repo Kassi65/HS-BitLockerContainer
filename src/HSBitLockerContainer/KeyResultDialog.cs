@@ -60,8 +60,8 @@ namespace HubeSoft.BitLockerContainer
         protected override void ApplyTexts()
         {
             base.ApplyTexts();
-            Text = T("Ergebnis_Titel");
-            lblIntro.Text = result.Encrypted ? F(string.IsNullOrEmpty(result.Passphrase) ? "Ergebnis_TextKarte" : "Ergebnis_Text", result.Drive ?? "–") : F("Ergebnis_TextOhne", result.Drive ?? "–");
+            Text = T(result.Changed ? "Ergebnis_TitelGeaendert" : "Ergebnis_Titel");
+            lblIntro.Text = result.Changed ? F("Ergebnis_TextGeaendert", result.Drive ?? "–") : result.Encrypted ? F(string.IsNullOrEmpty(result.Passphrase) ? "Ergebnis_TextKarte" : "Ergebnis_Text", result.Drive ?? "–") : F("Ergebnis_TextOhne", result.Drive ?? "–");
             lblContainer.Text = T("Ergebnis_Container");
             lblContainerValue.Text = result.Path;
             lblKey.Text = T("Ergebnis_Schluessel");

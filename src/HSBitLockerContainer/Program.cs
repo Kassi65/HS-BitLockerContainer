@@ -24,7 +24,7 @@ namespace HubeSoft.BitLockerContainer
 #if DEBUG
             Demo = args.Any(a => a.StartsWith("/demo", StringComparison.OrdinalIgnoreCase));
             NoBitLocker = args.Any(a => a.Equals("/nobitlocker", StringComparison.OrdinalIgnoreCase));
-            // /demo:create, /demo:key, /demo:keycard, /demo:unlock, /demo:unlockcard, /demo:smartcard, /demo:letter zeigen einen Dialog allein mit Beispielinhalten (Screenshots, Prüfung)
+            // /demo:create, /demo:key, /demo:keycard, /demo:unlock, /demo:unlockcard, /demo:protection, /demo:letter zeigen einen Dialog allein mit Beispielinhalten (Screenshots, Prüfung)
             string dialog = args.FirstOrDefault(a => a.StartsWith("/demo:", StringComparison.OrdinalIgnoreCase))?.Substring(6).ToLowerInvariant();
             if (dialog != null)
             {
@@ -46,7 +46,7 @@ namespace HubeSoft.BitLockerContainer
                           : dialog == "unlock" ? new UnlockDialog(mode, sample.Path, null)
                           : dialog == "unlockcard" ? new UnlockDialog(mode, sample.Path, null,
                                 ProtectorTypes.Certificate | ProtectorTypes.Password | ProtectorTypes.RecoveryKey)
-                          : dialog == "smartcard" ? new SmartCardDialog(mode, sample.Path)
+                          : dialog == "protection" ? new ProtectionDialog(mode, sample.Path, new ProtectionInfo { Types = ProtectorTypes.Password | ProtectorTypes.RecoveryKey, Thumbprints = new string[0] })
                           : dialog == "letter" ? new DriveLetterDialog(mode, sample.Path, 'T')
                           : (Form)new CreateDialog(mode, null, @"D:\Demo\Tresor.vhdx");
                 Application.Run(form);

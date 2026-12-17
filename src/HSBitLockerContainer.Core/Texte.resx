@@ -343,7 +343,6 @@ To change the remembered letter permanently, use “Drive letter …” while th
   <data name="Neu_Schutz" xml:space="preserve"><value>Pro&amp;tection:</value></data>
   <data name="Neu_Schutz_Name" xml:space="preserve"><value>Protection</value></data>
   <data name="Neu_Smartcard" xml:space="preserve"><value>S&amp;mart card:</value></data>
-  <data name="Smartcard_Zertifikat" xml:space="preserve"><value>Smart card &amp;certificate:</value></data>
   <data name="Smartcard_Zertifikat_Name" xml:space="preserve"><value>Smart card certificate</value></data>
   <data name="Smartcard_Eintrag" xml:space="preserve"><value>{0} ({1}, until {2})</value></data>
   <data name="Smartcard_Abgelaufen" xml:space="preserve"><value>(expired)</value></data>
@@ -352,34 +351,53 @@ To change the remembered letter permanently, use “Drive letter …” while th
   <data name="Hinweis_SchutzBeides" xml:space="preserve"><value>The container opens with the smart card and PIN or with the access code. It is only as secure as the access code.</value></data>
   <data name="Hinweis_SchutzNurKarte" xml:space="preserve"><value>Only the smart card with PIN or the recovery key opens the container. Keep the recovery key safe: without the card it is the only way in.</value></data>
   <data name="Hinweis_Richtlinie" xml:space="preserve"><value>For self-signed certificates, the program sets the Windows policy “allow self-signed certificates for BitLocker” on this PC.</value></data>
-  <data name="Smartcard_Titel" xml:space="preserve"><value>Add smart card</value></data>
-  <data name="Smartcard_Text" xml:space="preserve"><value>{0} will also open with the chosen smart card and its PIN.</value></data>
-  <data name="Smartcard_CodeEntfernen" xml:space="preserve"><value>&amp;Remove access code (smart card only)</value></data>
-  <data name="Hinweis_CodeEntfernen" xml:space="preserve"><value>Afterwards only the smart card with PIN or the recovery key opens the container. As long as the access code exists, the container is only as secure as the code.</value></data>
-  <data name="Knopf_SmartcardHinzufuegen" xml:space="preserve"><value>A&amp;dd</value></data>
-  <data name="Frage_CodeEntfernen" xml:space="preserve"><value>Remove the access code?
-
-Afterwards the container opens only with the smart card and PIN or with the recovery key. Do you have the recovery key at hand?</value></data>
   <data name="Entsperren_Smartcard" xml:space="preserve"><value>&amp;Smart card</value></data>
   <data name="Entsperren_Pin_Name" xml:space="preserve"><value>Smart card PIN</value></data>
   <data name="Hinweis_PinEingabe" xml:space="preserve"><value>PIN of the inserted smart card; after several wrong attempts the card locks itself</value></data>
   <data name="Pruefung_PinLeer" xml:space="preserve"><value>Please enter the PIN of the smart card.</value></data>
   <data name="Entsperren_FalschePin" xml:space="preserve"><value>The PIN is not correct. Caution: after several wrong attempts the smart card locks itself.</value></data>
-  <data name="Menu_Smartcard" xml:space="preserve"><value>Add &amp;smart card …</value></data>
-  <data name="Status_Smartcard" xml:space="preserve"><value>Adding smart card to {0} …</value></data>
-  <data name="Status_SmartcardHinzugefuegt" xml:space="preserve"><value>{0} now also opens with the smart card.</value></data>
-  <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} now opens only with the smart card or the recovery key.</value></data>
-  <data name="Status_SmartcardFehler" xml:space="preserve"><value>The smart card could not be added.</value></data>
+  <data name="Menu_Schutz" xml:space="preserve"><value>Change &amp;protection …</value></data>
   <data name="Ergebnis_KeinCode" xml:space="preserve"><value>no access code – opens with smart card and PIN</value></data>
   <data name="Smartcard_LaeuftAb" xml:space="preserve"><value>(expires soon)</value></data>
-  <data name="Smartcard_AlteEntfernen" xml:space="preserve"><value>Remove &amp;old smart card certificates (renewal)</value></data>
-  <data name="Hinweis_AlteEntfernen" xml:space="preserve"><value>The new certificate is added first, then all others are removed. Only remove old certificates once the new one is on the card.</value></data>
   <data name="Log_AlteZertifikateEntfernt" xml:space="preserve"><value>Old smart card certificates removed: {0}</value></data>
   <data name="Fehler_ZertifikatEntfernen" xml:space="preserve"><value>Old certificates can only be removed if the new smart card certificate and the recovery key protect the container.</value></data>
   <data name="Fehler_ZertifikatEntfernenWindows" xml:space="preserve"><value>An old smart card certificate could not be removed: {0} ({1})</value></data>
-  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} is open as drive {1}. The smart card certificate expires on {2} – please add a new one via Tools › Add smart card.</value></data>
-  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} is open as drive {1}. The smart card certificate expired on {2} – please add a new one via Tools › Add smart card.</value></data>
-  <data name="Status_SmartcardErneuert" xml:space="preserve"><value>{0} now opens with the new smart card certificate; old certificates have been removed.</value></data>
+  <data name="Status_ZertifikatLaeuftAb" xml:space="preserve"><value>{0} is open as drive {1}. The smart card certificate expires on {2} – please add a new one via Tools › Change protection.</value></data>
+  <data name="Status_ZertifikatAbgelaufen" xml:space="preserve"><value>{0} is open as drive {1}. The smart card certificate expired on {2} – please add a new one via Tools › Change protection.</value></data>
   <data name="Ergebnis_TextKarte" xml:space="preserve"><value>The container has been created and is open as drive {0}. It opens with the smart card and PIN. Keep the recovery key in a safe place, separately from the container: without the card it is the only way in – nobody, not even HubeSoft, can recover the data otherwise.</value></data>
   <data name="Log_SchutzUnbekannt" xml:space="preserve"><value>Protection could not be read ({0}); all ways of unlocking are offered.</value></data>
+  <data name="Schutz_Titel" xml:space="preserve"><value>Change protection</value></data>
+  <data name="Schutz_Text" xml:space="preserve"><value>{0} is currently protected by: {1}. Changes take effect immediately; the recovery key stays the same.</value></data>
+  <data name="Schutz_Zugangscode" xml:space="preserve"><value>Access c&amp;ode:</value></data>
+  <data name="Schutz_Zugangscode_Name" xml:space="preserve"><value>Change access code</value></data>
+  <data name="Schutz_Behalten" xml:space="preserve"><value>keep</value></data>
+  <data name="Schutz_Entfernen" xml:space="preserve"><value>remove</value></data>
+  <data name="Schutz_CodeNeuErzeugen" xml:space="preserve"><value>generate a new one</value></data>
+  <data name="Schutz_CodeErzeugen" xml:space="preserve"><value>generate (recommended)</value></data>
+  <data name="Schutz_CodeSelbst" xml:space="preserve"><value>choose my own</value></data>
+  <data name="Schutz_KeinCode" xml:space="preserve"><value>none</value></data>
+  <data name="Schutz_NeuerCode" xml:space="preserve"><value>&amp;New code:</value></data>
+  <data name="Schutz_Wiederholen" xml:space="preserve"><value>&amp;Repeat:</value></data>
+  <data name="Schutz_Karte" xml:space="preserve"><value>&amp;Smart card:</value></data>
+  <data name="Schutz_Karte_Name" xml:space="preserve"><value>Change smart card</value></data>
+  <data name="Schutz_KarteWeitere" xml:space="preserve"><value>add another one</value></data>
+  <data name="Schutz_KarteErsetzen" xml:space="preserve"><value>replace (remove old certificates)</value></data>
+  <data name="Schutz_KeineKarte" xml:space="preserve"><value>none</value></data>
+  <data name="Schutz_KarteHinzufuegen" xml:space="preserve"><value>add</value></data>
+  <data name="Schutz_Zertifikat" xml:space="preserve"><value>Cer&amp;tificate:</value></data>
+  <data name="Schutzart_Smartcard" xml:space="preserve"><value>smart card</value></data>
+  <data name="Schutzart_Code" xml:space="preserve"><value>access code</value></data>
+  <data name="Schutzart_Schluessel" xml:space="preserve"><value>recovery key</value></data>
+  <data name="Fehler_SchutzLeer" xml:space="preserve"><value>At least the access code or a smart card must remain.</value></data>
+  <data name="Fehler_KeinWiederherstellungsschluessel" xml:space="preserve"><value>The container has no recovery key. To be safe, its protection is not changed.</value></data>
+  <data name="Frage_SchutzEntfernen" xml:space="preserve"><value>Remove protection?
+
+The removed access code or smart card certificates will no longer open the container. Do you have the recovery key at hand?</value></data>
+  <data name="Log_CodeGesetzt" xml:space="preserve"><value>Access code set ({0}); old access codes removed.</value></data>
+  <data name="Log_SchutzJetzt" xml:space="preserve"><value>Protection now: {0}.</value></data>
+  <data name="Status_Schutz" xml:space="preserve"><value>Changing protection of {0} …</value></data>
+  <data name="Status_SchutzGeaendert" xml:space="preserve"><value>Protection of {0} changed: {1}.</value></data>
+  <data name="Status_SchutzFehler" xml:space="preserve"><value>The protection could not be changed.</value></data>
+  <data name="Ergebnis_TitelGeaendert" xml:space="preserve"><value>Access code changed – keep it safe</value></data>
+  <data name="Ergebnis_TextGeaendert" xml:space="preserve"><value>The access code of the container (drive {0}) has been changed; the old code no longer opens it. The recovery key is unchanged. Keep both in a safe place, separately from the container.</value></data>
 </root>
