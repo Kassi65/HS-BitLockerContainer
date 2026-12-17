@@ -17,6 +17,7 @@ Ein Container ist eine einzelne `.vhdx`-Datei auf einer SSD, einem USB-Stick ode
 - Zugangscode wird erzeugt (empfohlen) oder selbst gewählt
 - Zeigt Zugangscode und 48-stelligen BitLocker-Wiederherstellungsschlüssel – kopieren, als Textdatei speichern oder drucken; warnt, wenn der Schlüssel im Container oder auf demselben Laufwerk gespeichert werden soll
 - Öffnet Container mit Zugangscode oder Wiederherstellungsschlüssel, schließt (sperrt und hängt ab) mit einem Klick
+- Optional Smartcard oder YubiKey mit PIN (Zwei-Faktor-Schutz über BitLocker): „Smartcard und Zugangscode“ oder „nur Smartcard“; Hinweis vor dem Ablauf des Zertifikats, Erneuern in einem Schritt
 - Laufwerksbuchstabe je Container wählbar oder automatisch; das Programm merkt ihn sich, zeigt ihn in der Liste und schlägt den nächsten freien vor, wenn er belegt ist
 - Container auf lokalen Laufwerken, USB-Sticks und Netzlaufwerken (mit Hinweis auf Einschränkungen im Netz)
 - Protokoll jedes Vorgangs – ohne Geheimnisse, nur mit der Schlüssel-ID
@@ -52,6 +53,7 @@ Der wesentliche Unterschied liegt in der technischen Umsetzung:
 | Linux/macOS | ❌ Nein (Programm nur für Windows) | ✅ Ja |
 | Windows Home | ❌ Erstellen nicht möglich ³ | ✅ Ja |
 | Versteckte Container | ❌ Nein | ✅ Ja |
+| Smartcard / YubiKey | ✅ PIV-Zertifikat mit PIN (über BitLocker) | ✅ Schlüsseldatei auf dem Token (PKCS #11) |
 | Eigene Verschlüsselungstreiber | ❌ Nein | ✅ Ja |
 | Wiederherstellungsschlüssel | ✅ Ja | ❌ Nein, Sicherung des Volume-Headers |
 | Open Source | Programm ja (MIT), BitLocker nein | ✅ Ja |
@@ -89,6 +91,7 @@ Beide Lösungen können grundsätzlich eine starke Verschlüsselung bieten.
 - Nutzt die in Windows enthaltene BitLocker-Verschlüsselung (XTS-AES oder AES-CBC, 128 oder 256 Bit).
 - Kein zusätzlicher Verschlüsselungstreiber.
 - 48-stelliger Wiederherstellungsschlüssel, falls der Zugangscode verloren geht.
+- Optional Smartcard oder YubiKey mit PIN als zweiter Faktor, ohne zusätzliche Software außer Windows.
 - Erzeugt auf Wunsch einen zufälligen Zugangscode (20 Zeichen).
 
 **Nachteile von HS-BitLockerContainer:**
@@ -132,6 +135,32 @@ Welche Lösung besser passt, hängt vom Einsatz ab: HS-BitLockerContainer für e
 | `HS-BitLockerContainer.zip` | Portable Version: entpacken und `HS-BitLockerContainer.exe` starten. Den Ordner am besten dort ablegen, wo nur Administratoren schreiben dürfen. |
 
 > **Hinweis zu SmartScreen:** Programm und Setup sind nicht digital signiert. Windows meldet beim ersten Start eventuell „Der Computer wurde durch Windows geschützt“. Dann *Weitere Informationen › Trotzdem ausführen* wählen.
+
+## Smartcard (YubiKey)
+
+Statt oder zusätzlich zum Zugangscode lässt sich ein Container mit einer Smartcard und ihrer PIN schützen, z. B. mit einem YubiKey mit PIV-Funktion. Das nutzt den Zertifikatsschutz von BitLocker selbst; auch der Explorer kann den Container dann entsperren, sobald die Karte steckt.
+
+Einrichten (YubiKey, einmalig) mit dem YubiKey Manager (`ykman`):
+
+```powershell
+ykman piv keys generate --algorithm RSA2048 9a pub.pem
+ykman piv certificates generate --subject "CN=HS-BitLockerContainer" --valid-days 3650 9a pub.pem
+```
+
+Achtung: Das belegt Slot 9A und überschreibt, was dort liegt. Danach den YubiKey kurz abziehen und wieder einstecken.
+
+Verwenden:
+
+- Neuer Container › Schutz: „Smartcard und Zugangscode“ oder „nur Smartcard“.
+- Geöffneter Container: Extras › Smartcard hinzufügen …, auf Wunsch den Zugangscode entfernen.
+
+Gut zu wissen:
+
+- Ein Container ist nur so sicher wie sein schwächster Zugang. Solange ein Zugangscode besteht, schützt die Smartcard vor allem gegen abgeschaute oder mitgeschnittene Codes, nicht gegen Angriffe auf die Datei. Echten Zwei-Faktor-Schutz bietet „nur Smartcard“.
+- Der Wiederherstellungsschlüssel öffnet immer; ohne Karte ist er der einzige Zugang.
+- Windows erlaubt für BitLocker standardmäßig keine selbstsignierten Zertifikate. Das Programm setzt deshalb auf dem PC die Richtlinie `SelfSignedCertificates` unter `HKLM\SOFTWARE\Policies\Microsoft\FVE`. Ob andere PCs sie zum Entsperren ebenfalls brauchen, ist noch nicht geprüft.
+- Nach mehreren falschen PINs sperrt sich die Karte; entsperren lässt sie sich mit der PUK (`ykman piv access unblock-pin`).
+- Zertifikat erneuern: 30 Tage vor dem Ablauf weist das Programm darauf hin. Neues Zertifikat in einem freien Slot (z. B. 9D) erzeugen, Container öffnen, Extras › Smartcard hinzufügen mit „alte Smartcard-Zertifikate entfernen“. Erst danach das alte Zertifikat auf der Karte überschreiben. Ob ein abgelaufenes Zertifikat noch entsperrt, ist nicht geprüft.
 
 ## Netzlaufwerke
 

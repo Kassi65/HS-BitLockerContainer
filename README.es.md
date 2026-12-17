@@ -17,6 +17,7 @@ Un contenedor es un único archivo `.vhdx` en un SSD, una memoria USB o una unid
 - Código de acceso generado (recomendado) o elegido por usted
 - Muestra el código de acceso y la clave de recuperación BitLocker de 48 dígitos – copiar, guardar como archivo de texto o imprimir; avisa si la clave se guarda dentro del contenedor o en la misma unidad
 - Abre contenedores con el código de acceso o la clave de recuperación, los cierra (bloquea y desconecta) con un clic
+- Tarjeta inteligente o YubiKey con PIN opcional (protección de dos factores mediante BitLocker): «tarjeta inteligente y código de acceso» o «solo tarjeta inteligente»; aviso antes de que caduque el certificado, renovación en un paso
 - Letra de unidad por contenedor, elegida por usted o automática; el programa la recuerda, la muestra en la lista y propone la siguiente libre si está en uso
 - Contenedores en unidades locales, memorias USB y unidades de red (con aviso sobre las limitaciones de red)
 - Registro de cada operación – sin secretos, solo con el ID de la clave
@@ -52,6 +53,7 @@ La diferencia principal está en la implementación técnica:
 | Linux/macOS | ❌ No (programa solo para Windows) | ✅ Sí |
 | Windows Home | ❌ No permite crear ³ | ✅ Sí |
 | Contenedores ocultos | ❌ No | ✅ Sí |
+| Tarjeta inteligente / YubiKey | ✅ Certificado PIV con PIN (mediante BitLocker) | ✅ Archivo de claves en el token (PKCS #11) |
 | Controlador de cifrado propio | ❌ No | ✅ Sí |
 | Clave de recuperación | ✅ Sí | ❌ No, copia de la cabecera del volumen |
 | Código abierto | Programa sí (MIT), BitLocker no | ✅ Sí |
@@ -89,6 +91,7 @@ En principio, ambas soluciones pueden ofrecer un cifrado robusto.
 - Utiliza el cifrado BitLocker incluido en Windows (XTS-AES o AES-CBC, 128 o 256 bits).
 - No instala ningún controlador de cifrado adicional.
 - Clave de recuperación de 48 dígitos por si se pierde el código de acceso.
+- Tarjeta inteligente o YubiKey con PIN opcional como segundo factor, sin más software que Windows.
 - Puede generar un código de acceso aleatorio (20 caracteres).
 
 **Desventajas de HS-BitLockerContainer:**
@@ -132,6 +135,32 @@ Qué solución conviene más depende del uso: HS-BitLockerContainer para contene
 | `HS-BitLockerContainer.zip` | Versión portátil: descomprimir y ejecutar `HS-BitLockerContainer.exe`. Es preferible guardar la carpeta donde solo los administradores puedan escribir. |
 
 > **Nota sobre SmartScreen:** El programa y el instalador no están firmados digitalmente. Windows puede mostrar «Windows protegió su PC» al iniciarlo por primera vez. Elija *Más información › Ejecutar de todas formas*.
+
+## Tarjeta inteligente (YubiKey)
+
+En lugar del código de acceso o además de él, un contenedor puede protegerse con una tarjeta inteligente y su PIN, p. ej., un YubiKey con función PIV. Se utiliza la protección por certificado del propio BitLocker; así, el Explorador también puede desbloquear el contenedor en cuanto se inserta la tarjeta.
+
+Configuración (YubiKey, una vez) con YubiKey Manager (`ykman`):
+
+```powershell
+ykman piv keys generate --algorithm RSA2048 9a pub.pem
+ykman piv certificates generate --subject "CN=HS-BitLockerContainer" --valid-days 3650 9a pub.pem
+```
+
+Atención: se ocupa la ranura 9A y se sobrescribe lo que contenga. Después, desconecte brevemente el YubiKey y vuelva a conectarlo.
+
+Uso:
+
+- Nuevo contenedor › Protección: «tarjeta inteligente y código de acceso» o «solo tarjeta inteligente».
+- Contenedor abierto: Herramientas › Añadir tarjeta inteligente …, si se desea eliminando el código de acceso.
+
+Conviene saber:
+
+- Un contenedor solo es tan seguro como su acceso más débil. Mientras exista un código de acceso, la tarjeta inteligente protege sobre todo frente a códigos observados o grabados, no frente a ataques al archivo. La verdadera protección de dos factores la ofrece «solo tarjeta inteligente».
+- La clave de recuperación siempre abre el contenedor; sin la tarjeta es el único acceso.
+- De forma predeterminada, Windows no permite certificados autofirmados para BitLocker. Por eso el programa establece en el equipo la directiva `SelfSignedCertificates` en `HKLM\SOFTWARE\Policies\Microsoft\FVE`. Aún no se ha comprobado si otros equipos también la necesitan para desbloquear.
+- Tras varios PIN incorrectos la tarjeta se bloquea; se puede desbloquear con el PUK (`ykman piv access unblock-pin`).
+- Renovar el certificado: el programa avisa 30 días antes de que caduque. Cree un certificado nuevo en una ranura libre (p. ej., 9D), abra el contenedor y use Herramientas › Añadir tarjeta inteligente con «eliminar certificados antiguos». Solo después sobrescriba el certificado antiguo en la tarjeta. No se ha comprobado si un certificado caducado sigue desbloqueando.
 
 ## Unidades de red
 

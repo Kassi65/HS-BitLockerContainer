@@ -17,6 +17,7 @@ A container is a single `.vhdx` file on an SSD, a USB stick or a network drive. 
 - Access code generated (recommended) or chosen by you
 - Shows the access code and the 48-digit BitLocker recovery key – copy, save as text file or print; warns if you save the key inside the container or on the same drive
 - Opens containers with the access code or the recovery key, closes (locks and detaches) them with one click
+- Optional smart card or YubiKey with PIN (two-factor protection via BitLocker): “smart card and access code” or “smart card only”; notice before the certificate expires, renewal in one step
 - Drive letter per container, chosen by you or automatic; the program remembers it, shows it in the list and suggests the next free letter if it is in use
 - Containers on local drives, USB sticks and network drives (with a note on network limitations)
 - Log of every operation – without secrets, only the key ID
@@ -52,6 +53,7 @@ The main difference lies in the technical implementation:
 | Linux/macOS | ❌ No (program is Windows only) | ✅ Yes |
 | Windows Home | ❌ Cannot create ³ | ✅ Yes |
 | Hidden containers | ❌ No | ✅ Yes |
+| Smart card / YubiKey | ✅ PIV certificate with PIN (via BitLocker) | ✅ Key file on the token (PKCS #11) |
 | Own encryption driver | ❌ No | ✅ Yes |
 | Recovery key | ✅ Yes | ❌ No, volume header backup |
 | Open source | Program yes (MIT), BitLocker no | ✅ Yes |
@@ -89,6 +91,7 @@ In principle, both solutions can provide strong encryption.
 - Uses the BitLocker encryption included in Windows (XTS-AES or AES-CBC, 128 or 256 bit).
 - No additional encryption driver.
 - 48-digit recovery key in case the access code is lost.
+- Optional smart card or YubiKey with PIN as a second factor, with no software besides Windows.
 - Can generate a random access code (20 characters).
 
 **Disadvantages of HS-BitLockerContainer:**
@@ -132,6 +135,32 @@ Which solution fits better depends on the use: HS-BitLockerContainer for simple 
 | `HS-BitLockerContainer.zip` | Portable version: extract and run `HS-BitLockerContainer.exe`. Preferably keep the folder where only administrators can write. |
 
 > **SmartScreen note:** Program and setup are not digitally signed. Windows may report “Windows protected your PC” on first start. Choose *More info › Run anyway*.
+
+## Smart card (YubiKey)
+
+Instead of or in addition to the access code, a container can be protected with a smart card and its PIN, e.g. a YubiKey with the PIV function. This uses BitLocker’s own certificate protection; Explorer can then unlock the container too as soon as the card is inserted.
+
+Setup (YubiKey, once) with YubiKey Manager (`ykman`):
+
+```powershell
+ykman piv keys generate --algorithm RSA2048 9a pub.pem
+ykman piv certificates generate --subject "CN=HS-BitLockerContainer" --valid-days 3650 9a pub.pem
+```
+
+Caution: this uses slot 9A and overwrites whatever is stored there. Afterwards, unplug the YubiKey briefly and plug it in again.
+
+Use:
+
+- New container › Protection: “smart card and access code” or “smart card only”.
+- Open container: Tools › Add smart card …, optionally removing the access code.
+
+Good to know:
+
+- A container is only as secure as its weakest way in. As long as an access code exists, the smart card mainly protects against codes that are watched or recorded, not against attacks on the file. Real two-factor protection requires “smart card only”.
+- The recovery key always opens the container; without the card it is the only way in.
+- By default, Windows does not allow self-signed certificates for BitLocker. The program therefore sets the policy `SelfSignedCertificates` under `HKLM\SOFTWARE\Policies\Microsoft\FVE` on the PC. Whether other PCs also need it for unlocking has not been tested yet.
+- After several wrong PINs the card locks itself; it can be unlocked with the PUK (`ykman piv access unblock-pin`).
+- Renewing the certificate: the program gives notice 30 days before it expires. Create a new certificate in a free slot (e.g. 9D), open the container, then Tools › Add smart card with “remove old smart card certificates”. Only then overwrite the old certificate on the card. Whether an expired certificate still unlocks has not been tested.
 
 ## Network drives
 

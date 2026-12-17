@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.1.0
+﻿HS-BitLockerContainer 1.2.0
 ===========================
 HubeSoft – Licence MIT – https://hubesoft.de
 
@@ -63,6 +63,48 @@ Utilisation
    fermé, « Lettre de lecteur … » la modifie ou la remet sur
    « automatique ».
 
+Carte à puce (YubiKey)
+----------------------
+À la place du code d’accès ou en plus de celui-ci, un conteneur peut
+être protégé par une carte à puce et son code PIN, p. ex. une YubiKey
+avec la fonction PIV. Cela utilise la protection par certificat de
+BitLocker lui-même ; l’Explorateur peut alors aussi déverrouiller le
+conteneur dès que la carte est insérée.
+
+Configuration (YubiKey, une fois) avec YubiKey Manager (ykman) :
+  ykman piv keys generate --algorithm RSA2048 9a pub.pem
+  ykman piv certificates generate --subject "CN=HS-BitLockerContainer" --valid-days 3650 9a pub.pem
+Attention : cela occupe l’emplacement 9A et écrase ce qui s’y trouve.
+Débranchez ensuite brièvement la YubiKey et rebranchez-la.
+
+Utilisation :
+- Nouveau conteneur > Protection : " carte à puce et code d’accès " ou "
+  carte à puce uniquement ".
+- Conteneur ouvert : Outils > Ajouter une carte à puce …, en supprimant
+  si souhaité le code d’accès.
+
+Bon à savoir :
+- Un conteneur n’est pas plus sûr que son accès le plus faible. Tant
+  qu’un code d’accès existe, la carte à puce protège surtout contre les
+  codes observés ou enregistrés, pas contre les attaques sur le fichier.
+  Seule l’option " carte à puce uniquement " offre une vraie protection
+  à deux facteurs.
+- La clé de récupération ouvre toujours le conteneur ; sans la carte,
+  c’est le seul accès.
+- Par défaut, Windows n’autorise pas les certificats auto-signés pour
+  BitLocker. Le programme définit donc sur le PC la stratégie
+  SelfSignedCertificates sous HKLM\SOFTWARE\Policies\Microsoft\FVE. Il
+  n’a pas encore été vérifié si d’autres PC en ont aussi besoin pour
+  déverrouiller.
+- Après plusieurs codes PIN erronés, la carte se bloque ; elle se
+  débloque avec le PUK (ykman piv access unblock-pin).
+- Renouveler le certificat : le programme prévient 30 jours avant
+  l’expiration. Créez un nouveau certificat dans un emplacement libre
+  (p. ex. 9D), ouvrez le conteneur, puis Outils > Ajouter une carte à
+  puce avec " retirer les anciens certificats ". Ce n’est qu’ensuite
+  qu’il faut écraser l’ancien certificat sur la carte. Il n’a pas été
+  vérifié si un certificat expiré déverrouille encore.
+
 Lecteurs réseau
 ---------------
 Les conteneurs sur des lecteurs réseau sont possibles. Certains stockages
@@ -106,6 +148,12 @@ Site web : https://hubesoft.de
 
 Versions
 --------
+1.2.0  Protection par carte à puce (p. ex. YubiKey avec code PIN) :
+       à la création, « carte à puce et code d’accès » ou « carte à
+       puce uniquement » ; pour les conteneurs ouverts via Outils >
+       Ajouter une carte à puce (au besoin sans code d’accès) ;
+       avertissement avant l’expiration du certificat, renouvellement
+       en une étape.
 1.1.0  Lettre de lecteur au choix pour chaque conteneur, mémorisée et
        affichée dans la liste ; si elle est occupée, le programme
        propose la suivante libre. Lors de la création d’un conteneur,

@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.1.0
+﻿HS-BitLockerContainer 1.2.0
 ===========================
 HubeSoft – MIT-Lizenz – https://hubesoft.de
 
@@ -62,6 +62,47 @@ Bedienung
    Bei geschlossenem Container ändert "Laufwerksbuchstabe …" ihn oder
    stellt ihn auf "automatisch" zurück.
 
+Smartcard (YubiKey)
+-------------------
+Statt oder zusätzlich zum Zugangscode lässt sich ein Container mit einer
+Smartcard und ihrer PIN schützen, z. B. mit einem YubiKey mit
+PIV-Funktion. Das nutzt den Zertifikatsschutz von BitLocker selbst; auch
+der Explorer kann den Container dann entsperren, sobald die Karte
+steckt.
+
+Einrichten (YubiKey, einmalig) mit dem YubiKey Manager (ykman):
+  ykman piv keys generate --algorithm RSA2048 9a pub.pem
+  ykman piv certificates generate --subject "CN=HS-BitLockerContainer" --valid-days 3650 9a pub.pem
+Achtung: Das belegt Slot 9A und überschreibt, was dort liegt. Danach den
+YubiKey kurz abziehen und wieder einstecken.
+
+Verwenden:
+- Neuer Container > Schutz: "Smartcard und Zugangscode" oder "nur
+  Smartcard".
+- Geöffneter Container: Extras > Smartcard hinzufügen …, auf Wunsch den
+  Zugangscode entfernen.
+
+Gut zu wissen:
+- Ein Container ist nur so sicher wie sein schwächster Zugang. Solange
+  ein Zugangscode besteht, schützt die Smartcard vor allem gegen
+  abgeschaute oder mitgeschnittene Codes, nicht gegen Angriffe auf die
+  Datei. Echten Zwei-Faktor-Schutz bietet "nur Smartcard".
+- Der Wiederherstellungsschlüssel öffnet immer; ohne Karte ist er der
+  einzige Zugang.
+- Windows erlaubt für BitLocker standardmäßig keine selbstsignierten
+  Zertifikate. Das Programm setzt deshalb auf dem PC die Richtlinie
+  SelfSignedCertificates unter HKLM\SOFTWARE\Policies\Microsoft\FVE. Ob
+  andere PCs sie zum Entsperren ebenfalls brauchen, ist noch nicht
+  geprüft.
+- Nach mehreren falschen PINs sperrt sich die Karte; entsperren lässt
+  sie sich mit der PUK (ykman piv access unblock-pin).
+- Zertifikat erneuern: 30 Tage vor dem Ablauf weist das Programm darauf
+  hin. Neues Zertifikat in einem freien Slot (z. B. 9D) erzeugen,
+  Container öffnen, Extras > Smartcard hinzufügen mit "alte
+  Smartcard-Zertifikate entfernen". Erst danach das alte Zertifikat auf
+  der Karte überschreiben. Ob ein abgelaufenes Zertifikat noch
+  entsperrt, ist nicht geprüft.
+
 Netzlaufwerke
 -------------
 Container auf Netzlaufwerken sind möglich. Manche Netzspeicher (z. B.
@@ -104,6 +145,11 @@ Webseite: https://hubesoft.de
 
 Versionen
 ---------
+1.2.0  Smartcard-Schutz (z. B. YubiKey mit PIN): beim Erstellen
+       "Smartcard und Zugangscode" oder "nur Smartcard", für geöffnete
+       Container über Extras > Smartcard hinzufügen (auf Wunsch ohne
+       Zugangscode); Hinweis vor dem Ablauf des Zertifikats, Erneuern in
+       einem Schritt.
 1.1.0  Laufwerksbuchstabe je Container wählbar, gemerkt und in der Liste
        angezeigt; ist er belegt, schlägt das Programm den nächsten
        freien vor. Beim Erstellen erscheint keine Windows-Meldung

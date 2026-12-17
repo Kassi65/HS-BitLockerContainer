@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.1.0
+﻿HS-BitLockerContainer 1.2.0
 ===========================
 HubeSoft – MIT License – https://hubesoft.de
 
@@ -58,6 +58,45 @@ How to use
    program suggests the next free letter. While a container is closed,
    "Drive letter …" changes it or sets it back to "automatic".
 
+Smart card (YubiKey)
+--------------------
+Instead of or in addition to the access code, a container can be
+protected with a smart card and its PIN, e.g. a YubiKey with the PIV
+function. This uses BitLocker’s own certificate protection; Explorer can
+then unlock the container too as soon as the card is inserted.
+
+Setup (YubiKey, once) with YubiKey Manager (ykman):
+  ykman piv keys generate --algorithm RSA2048 9a pub.pem
+  ykman piv certificates generate --subject "CN=HS-BitLockerContainer" --valid-days 3650 9a pub.pem
+Caution: this uses slot 9A and overwrites whatever is stored there.
+Afterwards, unplug the YubiKey briefly and plug it in again.
+
+Use:
+- New container > Protection: "smart card and access code" or "smart
+  card only".
+- Open container: Tools > Add smart card …, optionally removing the
+  access code.
+
+Good to know:
+- A container is only as secure as its weakest way in. As long as an
+  access code exists, the smart card mainly protects against codes that
+  are watched or recorded, not against attacks on the file. Real
+  two-factor protection requires "smart card only".
+- The recovery key always opens the container; without the card it is
+  the only way in.
+- By default, Windows does not allow self-signed certificates for
+  BitLocker. The program therefore sets the policy
+  SelfSignedCertificates under HKLM\SOFTWARE\Policies\Microsoft\FVE on
+  the PC. Whether other PCs also need it for unlocking has not been
+  tested yet.
+- After several wrong PINs the card locks itself; it can be unlocked
+  with the PUK (ykman piv access unblock-pin).
+- Renewing the certificate: the program gives notice 30 days before it
+  expires. Create a new certificate in a free slot (e.g. 9D), open the
+  container, then Tools > Add smart card with "remove old smart card
+  certificates". Only then overwrite the old certificate on the card.
+  Whether an expired certificate still unlocks has not been tested.
+
 Network drives
 --------------
 Containers on network drives are possible. Some network storage (e.g.
@@ -99,6 +138,11 @@ Website: https://hubesoft.de
 
 Versions
 --------
+1.2.0  Smart card protection (e.g. YubiKey with PIN): when creating,
+       "smart card and access code" or "smart card only"; for open
+       containers via Tools > Add smart card (optionally without access
+       code); notice before the certificate expires, renewal in one
+       step.
 1.1.0  Drive letter selectable per container, remembered and shown in
        the list; if it is in use, the program suggests the next free
        one. No more "You need to format the disk" message from Windows

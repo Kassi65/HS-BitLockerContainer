@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.1.0
+﻿HS-BitLockerContainer 1.2.0
 ===========================
 HubeSoft – Licencia MIT – https://hubesoft.de
 
@@ -61,6 +61,48 @@ Uso
    en uso, propone la siguiente letra libre. Con el contenedor cerrado,
    "Letra de unidad …" la cambia o la vuelve a poner en "automática".
 
+Tarjeta inteligente (YubiKey)
+-----------------------------
+En lugar del código de acceso o además de él, un contenedor puede
+protegerse con una tarjeta inteligente y su PIN, p. ej., un YubiKey con
+función PIV. Se utiliza la protección por certificado del propio
+BitLocker; así, el Explorador también puede desbloquear el contenedor en
+cuanto se inserta la tarjeta.
+
+Configuración (YubiKey, una vez) con YubiKey Manager (ykman):
+  ykman piv keys generate --algorithm RSA2048 9a pub.pem
+  ykman piv certificates generate --subject "CN=HS-BitLockerContainer" --valid-days 3650 9a pub.pem
+Atención: se ocupa la ranura 9A y se sobrescribe lo que contenga.
+Después, desconecte brevemente el YubiKey y vuelva a conectarlo.
+
+Uso:
+- Nuevo contenedor > Protección: "tarjeta inteligente y código de
+  acceso" o "solo tarjeta inteligente".
+- Contenedor abierto: Herramientas > Añadir tarjeta inteligente …, si se
+  desea eliminando el código de acceso.
+
+Conviene saber:
+- Un contenedor solo es tan seguro como su acceso más débil. Mientras
+  exista un código de acceso, la tarjeta inteligente protege sobre todo
+  frente a códigos observados o grabados, no frente a ataques al
+  archivo. La verdadera protección de dos factores la ofrece "solo
+  tarjeta inteligente".
+- La clave de recuperación siempre abre el contenedor; sin la tarjeta es
+  el único acceso.
+- De forma predeterminada, Windows no permite certificados autofirmados
+  para BitLocker. Por eso el programa establece en el equipo la
+  directiva SelfSignedCertificates en
+  HKLM\SOFTWARE\Policies\Microsoft\FVE. Aún no se ha comprobado si otros
+  equipos también la necesitan para desbloquear.
+- Tras varios PIN incorrectos la tarjeta se bloquea; se puede
+  desbloquear con el PUK (ykman piv access unblock-pin).
+- Renovar el certificado: el programa avisa 30 días antes de que
+  caduque. Cree un certificado nuevo en una ranura libre (p. ej., 9D),
+  abra el contenedor y use Herramientas > Añadir tarjeta inteligente con
+  "eliminar certificados antiguos". Solo después sobrescriba el
+  certificado antiguo en la tarjeta. No se ha comprobado si un
+  certificado caducado sigue desbloqueando.
+
 Unidades de red
 ---------------
 Es posible usar contenedores en unidades de red. Algunos almacenamientos
@@ -104,6 +146,11 @@ Sitio web: https://hubesoft.de
 
 Versiones
 ---------
+1.2.0  Protección con tarjeta inteligente (p. ej., YubiKey con PIN):
+       al crear, "tarjeta inteligente y código de acceso" o "solo
+       tarjeta inteligente"; para contenedores abiertos en Herramientas >
+       Añadir tarjeta inteligente (si se desea sin código de acceso);
+       aviso antes de que caduque el certificado, renovación en un paso.
 1.1.0  Letra de unidad seleccionable por contenedor, recordada y
        mostrada en la lista; si está en uso, el programa propone la
        siguiente libre. Al crear un contenedor ya no aparece el

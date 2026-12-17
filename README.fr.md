@@ -17,6 +17,7 @@ Un conteneur est un fichier `.vhdx` unique sur un SSD, une clé USB ou un lecteu
 - Code d’accès généré (recommandé) ou choisi par vous
 - Affiche le code d’accès et la clé de récupération BitLocker à 48 chiffres – copier, enregistrer en fichier texte ou imprimer ; avertit si la clé doit être enregistrée dans le conteneur ou sur le même lecteur
 - Ouvre les conteneurs avec le code d’accès ou la clé de récupération, les ferme (verrouille et détache) en un clic
+- Carte à puce ou YubiKey avec code PIN en option (protection à deux facteurs via BitLocker) : « carte à puce et code d’accès » ou « carte à puce uniquement » ; avertissement avant l’expiration du certificat, renouvellement en une étape
 - Lettre de lecteur par conteneur, choisie par vous ou automatique ; le programme la mémorise, l’affiche dans la liste et propose la suivante libre si elle est occupée
 - Conteneurs sur lecteurs locaux, clés USB et lecteurs réseau (avec un avertissement sur les limites du réseau)
 - Journal de chaque opération – sans secrets, uniquement avec l’ID de la clé
@@ -52,6 +53,7 @@ La différence essentielle réside dans la mise en œuvre technique :
 | Linux/macOS | ❌ Non (programme Windows uniquement) | ✅ Oui |
 | Windows Home | ❌ Création impossible ³ | ✅ Oui |
 | Conteneurs cachés | ❌ Non | ✅ Oui |
+| Carte à puce / YubiKey | ✅ Certificat PIV avec code PIN (via BitLocker) | ✅ Fichier de clé sur le jeton (PKCS #11) |
 | Pilote de chiffrement propre | ❌ Non | ✅ Oui |
 | Clé de récupération | ✅ Oui | ❌ Non, sauvegarde de l’en-tête du volume |
 | Open source | Programme oui (MIT), BitLocker non | ✅ Oui |
@@ -89,6 +91,7 @@ En principe, les deux solutions peuvent offrir un chiffrement robuste.
 - Utilise le chiffrement BitLocker inclus dans Windows (XTS-AES ou AES-CBC, 128 ou 256 bits).
 - Aucun pilote de chiffrement supplémentaire.
 - Clé de récupération à 48 chiffres en cas de perte du code d’accès.
+- Carte à puce ou YubiKey avec code PIN en option comme second facteur, sans autre logiciel que Windows.
 - Peut générer un code d’accès aléatoire (20 caractères).
 
 **Inconvénients de HS-BitLockerContainer :**
@@ -132,6 +135,32 @@ La meilleure solution dépend de l’usage : HS-BitLockerContainer pour des cont
 | `HS-BitLockerContainer.zip` | Version portable : décompresser et lancer `HS-BitLockerContainer.exe`. Placez de préférence le dossier là où seuls les administrateurs peuvent écrire. |
 
 > **Remarque sur SmartScreen :** Le programme et l’installation ne sont pas signés numériquement. Au premier démarrage, Windows peut afficher « Windows a protégé votre ordinateur ». Choisissez *Informations complémentaires › Exécuter quand même*.
+
+## Carte à puce (YubiKey)
+
+À la place du code d’accès ou en plus de celui-ci, un conteneur peut être protégé par une carte à puce et son code PIN, p. ex. une YubiKey avec la fonction PIV. Cela utilise la protection par certificat de BitLocker lui-même ; l’Explorateur peut alors aussi déverrouiller le conteneur dès que la carte est insérée.
+
+Configuration (YubiKey, une fois) avec YubiKey Manager (`ykman`) :
+
+```powershell
+ykman piv keys generate --algorithm RSA2048 9a pub.pem
+ykman piv certificates generate --subject "CN=HS-BitLockerContainer" --valid-days 3650 9a pub.pem
+```
+
+Attention : cela occupe l’emplacement 9A et écrase ce qui s’y trouve. Débranchez ensuite brièvement la YubiKey et rebranchez-la.
+
+Utilisation :
+
+- Nouveau conteneur › Protection : « carte à puce et code d’accès » ou « carte à puce uniquement ».
+- Conteneur ouvert : Outils › Ajouter une carte à puce …, en supprimant si souhaité le code d’accès.
+
+Bon à savoir :
+
+- Un conteneur n’est pas plus sûr que son accès le plus faible. Tant qu’un code d’accès existe, la carte à puce protège surtout contre les codes observés ou enregistrés, pas contre les attaques sur le fichier. Seule l’option « carte à puce uniquement » offre une vraie protection à deux facteurs.
+- La clé de récupération ouvre toujours le conteneur ; sans la carte, c’est le seul accès.
+- Par défaut, Windows n’autorise pas les certificats auto-signés pour BitLocker. Le programme définit donc sur le PC la stratégie `SelfSignedCertificates` sous `HKLM\SOFTWARE\Policies\Microsoft\FVE`. Il n’a pas encore été vérifié si d’autres PC en ont aussi besoin pour déverrouiller.
+- Après plusieurs codes PIN erronés, la carte se bloque ; elle se débloque avec le PUK (`ykman piv access unblock-pin`).
+- Renouveler le certificat : le programme prévient 30 jours avant l’expiration. Créez un nouveau certificat dans un emplacement libre (p. ex. 9D), ouvrez le conteneur, puis Outils › Ajouter une carte à puce avec « retirer les anciens certificats ». Ce n’est qu’ensuite qu’il faut écraser l’ancien certificat sur la carte. Il n’a pas été vérifié si un certificat expiré déverrouille encore.
 
 ## Lecteurs réseau
 
