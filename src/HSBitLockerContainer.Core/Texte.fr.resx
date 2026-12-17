@@ -322,4 +322,22 @@ Pour changer durablement la lettre mémorisée, utilisez « Lettre de lecteur �
   <data name="Meldung_KeinBuchstabe" xml:space="preserve"><value>Toutes les lettres de lecteur de D: à Z: sont utilisées. Veuillez d’abord libérer une lettre de lecteur.</value></data>
   <data name="Status_Buchstabe" xml:space="preserve"><value>{0} : désormais lecteur {1}.</value></data>
   <data name="Status_BuchstabeAuto" xml:space="preserve"><value>{0} : lettre de lecteur désormais automatique.</value></data>
+  <data name="Log_Op_Schuetzen" xml:space="preserve"><value>modifier la protection</value></data>
+  <data name="Log_Schutz" xml:space="preserve"><value>Protection</value></data>
+  <data name="Schutz_Code" xml:space="preserve"><value>code d’accès</value></data>
+  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>carte à puce et code d’accès</value></data>
+  <data name="Schutz_Smartcard" xml:space="preserve"><value>carte à puce uniquement</value></data>
+  <data name="Log_Zertifikat" xml:space="preserve"><value>Certificat de la carte à puce</value></data>
+  <data name="Log_ZertifikatHinzugefuegt" xml:space="preserve"><value>Certificat de la carte à puce ajouté (empreinte {0}).</value></data>
+  <data name="Log_RichtlinieGesetzt" xml:space="preserve"><value>Stratégie Windows « autoriser les certificats auto-signés pour BitLocker » définie.</value></data>
+  <data name="Log_EntsperrenSmartcard" xml:space="preserve"><value>Déverrouillage avec la carte à puce …</value></data>
+  <data name="Log_FalschePin" xml:space="preserve"><value>Code PIN de la carte à puce incorrect.</value></data>
+  <data name="Log_KennwortEntfernt" xml:space="preserve"><value>Code d’accès supprimé ; le conteneur ne s’ouvre plus qu’avec la carte à puce ou la clé de récupération.</value></data>
+  <data name="Fehler_Smartcard" xml:space="preserve"><value>Le certificat de la carte à puce n’a pas pu être ajouté : {0} ({1})</value></data>
+  <data name="Fehler_SelbstSigniert" xml:space="preserve"><value>Une stratégie de groupe n’autorise pas les certificats auto-signés pour BitLocker.</value></data>
+  <data name="Fehler_KeineSmartcard" xml:space="preserve"><value>Aucune carte à puce avec un certificat de ce conteneur n’a été trouvée. Veuillez insérer la carte à puce.</value></data>
+  <data name="Fehler_KennwortEntfernen" xml:space="preserve"><value>Le code d’accès ne peut être supprimé que si le conteneur est aussi protégé par une carte à puce et la clé de récupération.</value></data>
+  <data name="Fehler_KennwortEntfernenWindows" xml:space="preserve"><value>Le code d’accès n’a pas pu être supprimé : {0} ({1})</value></data>
+  <data name="Fehler_NichtGeoeffnet" xml:space="preserve"><value>Le conteneur doit pour cela être ouvert (déverrouillé).</value></data>
+  <data name="Pruefung_KeineSmartcard" xml:space="preserve"><value>Veuillez choisir un certificat de carte à puce.</value></data>
 </root>

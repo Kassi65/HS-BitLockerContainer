@@ -16,6 +16,20 @@ namespace HubeSoft.BitLockerContainer
         AesCbc128 = 3,
     }
 
+    /// <summary>Womit ein Volume entsperrt werden kann (Schutzelemente).</summary>
+    [Flags]
+    public enum ProtectorTypes
+    {
+        None = 0,
+        RecoveryKey = 1,
+        Password = 2,
+        Certificate = 4,
+        Other = 8,
+    }
+
+    /// <summary>Art des Entsperrens.</summary>
+    public enum UnlockMethod { Code, RecoveryKey, SmartCard }
+
     /// <summary>
     /// BitLocker über WMI (root\CIMV2\Security\MicrosoftVolumeEncryption, Klasse Win32_EncryptableVolume).
     /// Braucht Administratorrechte. Verschlüsseln geht nur unter Windows Pro, Enterprise und Education;
@@ -29,6 +43,17 @@ namespace HubeSoft.BitLockerContainer
         internal const uint FVE_E_FAILED_AUTHENTICATION = 0x80310027;
         /// <summary>„Diese Windows-Version unterstützt das Feature nicht“ – z. B. Kennwortschutz unter Home.</summary>
         internal const uint FVE_E_NOT_SUPPORTED_ON_THIS_EDITION = 0x8031005A;
+        /// <summary>Gruppenrichtlinie verbietet selbstsignierte Zertifikate (Standard von Windows).</summary>
+        internal const uint FVE_E_POLICY_PROHIBITS_SELFSIGNED = 0x80310086;
+        /// <summary>Smartcard-PIN falsch (kostet einen PIN-Versuch auf der Karte).</summary>
+        internal const uint FVE_E_PRIVATEKEY_AUTH_FAILED = 0x80310094;
+
+        // KeyProtectorType von Win32_EncryptableVolume
+        private const uint TypeRecoveryKey = 3, TypeCertificate = 7, TypePassword = 8;
+
+        // Nicht dokumentierter, von fvecerts.dll gelesener Richtlinienwert: 1 = selbstsignierte Zertifikate erlaubt
+        private const string PolicyKey = @"SOFTWARE\Policies\Microsoft\FVE";
+        private const string SelfSignedValue = "SelfSignedCertificates";
 
         /// <summary>Windows-Edition laut Registrierung, z. B. „Professional“ oder „Core“ (= Home).</summary>
         public static string EditionId
@@ -97,13 +122,17 @@ namespace HubeSoft.BitLockerContainer
         }
 
         /// <summary>
-        /// Schützt das Volume mit Wiederherstellungsschlüssel und Zugangscode und verschlüsselt es
-        /// (nur belegten Speicher – das neue Volume ist leer, deshalb geht das in Sekunden).
+        /// Schützt das Volume mit Wiederherstellungsschlüssel, Zugangscode und/oder Smartcard-Zertifikat und
+        /// verschlüsselt es (nur belegten Speicher – das neue Volume ist leer, deshalb geht das in Sekunden).
+        /// <paramref name="passphrase"/> leer = ohne Zugangscode (dann ist ein Zertifikat Pflicht).
         /// Liefert Wiederherstellungsschlüssel und dessen Kennung.
         /// </summary>
         public static (string RecoveryKey, string RecoveryKeyId) Encrypt(string volumePath, string passphrase, EncryptionMethod method,
-            Action<double> progress)
+            Action<double> progress, string certificateThumbprint = null)
         {
+            bool withCode = !string.IsNullOrEmpty(passphrase);
+            bool withCard = !string.IsNullOrEmpty(certificateThumbprint);
+            if (!withCode && !withCard) throw new ArgumentException("Zugangscode oder Zertifikat nötig.");
             using (ManagementObject v = FindVolume(volumePath))
             {
                 // 1. Wiederherstellungsschlüssel (48 Ziffern, von Windows erzeugt)
@@ -114,11 +143,15 @@ namespace HubeSoft.BitLockerContainer
                 get["VolumeKeyProtectorID"] = keyId;
                 string recoveryKey = (string)Check(v.InvokeMethod("GetKeyProtectorNumericalPassword", get, null), "Fehler_Wiederherstellungsschluessel")["NumericalPassword"];
 
-                // 2. Zugangscode (Kennwort)
-                ManagementBaseObject pw = v.GetMethodParameters("ProtectKeyWithPassphrase");
-                pw["FriendlyName"] = AppInfo.Name;
-                pw["PassPhrase"] = passphrase;
-                Check(v.InvokeMethod("ProtectKeyWithPassphrase", pw, null), "Fehler_Zugangscode");
+                // 2. Zugangscode (Kennwort) und/oder Smartcard
+                if (withCode)
+                {
+                    ManagementBaseObject pw = v.GetMethodParameters("ProtectKeyWithPassphrase");
+                    pw["FriendlyName"] = AppInfo.Name;
+                    pw["PassPhrase"] = passphrase;
+                    Check(v.InvokeMethod("ProtectKeyWithPassphrase", pw, null), "Fehler_Zugangscode");
+                }
+                if (withCard) AddCertificateProtector(v, certificateThumbprint);
 
                 // 3. Verschlüsseln: nur belegter Speicher (EncryptionFlags = 1)
                 ManagementBaseObject enc = v.GetMethodParameters("Encrypt");
@@ -173,22 +206,165 @@ namespace HubeSoft.BitLockerContainer
         /// Entsperrt mit Zugangscode oder Wiederherstellungsschlüssel. Liefert false bei falschem Code
         /// bzw. Schlüssel, wirft bei anderen Fehlern.
         /// </summary>
-        public static bool Unlock(string volumePath, string secret, bool isRecoveryKey)
+        public static bool Unlock(string volumePath, string secret, bool isRecoveryKey) =>
+            Unlock(volumePath, secret, isRecoveryKey ? UnlockMethod.RecoveryKey : UnlockMethod.Code);
+
+        /// <summary>
+        /// Entsperrt mit Zugangscode, Wiederherstellungsschlüssel oder Smartcard (<paramref name="secret"/> = PIN).
+        /// Bei Smartcard wird das Zertifikat des Containers genommen, das im Zertifikatspeicher liegt (Karte gesteckt),
+        /// sofern <paramref name="thumbprint"/> nicht angegeben ist. Liefert false bei falschem Code, Schlüssel oder PIN.
+        /// </summary>
+        public static bool Unlock(string volumePath, string secret, UnlockMethod how, string thumbprint = null)
         {
             using (ManagementObject v = FindVolume(volumePath))
             {
                 if (!IsLocked(v)) return true;
-                string method = isRecoveryKey ? "UnlockWithNumericalPassword" : "UnlockWithPassphrase";
-                ManagementBaseObject p = v.GetMethodParameters(method);
-                p[isRecoveryKey ? "NumericalPassword" : "PassPhrase"] = secret;
-                ManagementBaseObject r = v.InvokeMethod(method, p, null);
-                uint rc = Convert.ToUInt32(r["ReturnValue"]);
+                string method;
+                ManagementBaseObject p;
+                switch (how)
+                {
+                    case UnlockMethod.RecoveryKey:
+                        method = "UnlockWithNumericalPassword";
+                        p = v.GetMethodParameters(method);
+                        p["NumericalPassword"] = secret;
+                        break;
+                    case UnlockMethod.SmartCard:
+                        method = "UnlockWithCertificateThumbprint";
+                        p = v.GetMethodParameters(method);
+                        p["CertThumbprint"] = thumbprint ?? ChooseCertificate(CertificateThumbprints(v));
+                        p["Pin"] = secret;
+                        break;
+                    default:
+                        method = "UnlockWithPassphrase";
+                        p = v.GetMethodParameters(method);
+                        p["PassPhrase"] = secret;
+                        break;
+                }
+                uint rc = Convert.ToUInt32(v.InvokeMethod(method, p, null)["ReturnValue"]);
                 if (rc == 0) return true;
-                // falscher Code: je nach Windows-Version FVE_E_FAILED_AUTHENTICATION oder „Zugriff verweigert“
-                if (rc == FVE_E_FAILED_AUTHENTICATION || rc == 0x80070005) return false;
+                // falscher Code: je nach Windows-Version FVE_E_FAILED_AUTHENTICATION oder „Zugriff verweigert“;
+                // falsche PIN: FVE_E_PRIVATEKEY_AUTH_FAILED
+                if (rc == FVE_E_FAILED_AUTHENTICATION || rc == 0x80070005 || rc == FVE_E_PRIVATEKEY_AUTH_FAILED) return false;
                 throw Fail("Fehler_Entsperren", rc);
             }
         }
+
+        /// <summary>Erstes Zertifikat des Containers, das im Speicher des Benutzers liegt (Smartcard gesteckt).</summary>
+        private static string ChooseCertificate(string[] thumbprints)
+        {
+            string found = thumbprints.FirstOrDefault(SmartCards.IsInStore);
+            if (found == null) throw new ContainerException("Fehler_KeineSmartcard");
+            return found;
+        }
+
+        // ------------------------------------------------------------------ Schutzelemente
+
+        /// <summary>Schutzelemente des Volumes – auch im gesperrten Zustand lesbar.</summary>
+        public static ProtectorTypes GetProtectorTypes(string volumePath)
+        {
+            using (ManagementObject v = FindVolume(volumePath))
+                return ToProtectorTypes(Protectors(v).Select(x => x.Type));
+        }
+
+        /// <summary>Fingerabdrücke der Zertifikate, mit denen das Volume geschützt ist.</summary>
+        public static string[] GetCertificateThumbprints(string volumePath)
+        {
+            using (ManagementObject v = FindVolume(volumePath))
+                return CertificateThumbprints(v);
+        }
+
+        internal static ProtectorTypes ToProtectorTypes(System.Collections.Generic.IEnumerable<uint> types)
+        {
+            ProtectorTypes result = ProtectorTypes.None;
+            foreach (uint t in types)
+                result |= t == TypeRecoveryKey ? ProtectorTypes.RecoveryKey
+                        : t == TypePassword ? ProtectorTypes.Password
+                        : t == TypeCertificate ? ProtectorTypes.Certificate
+                        : ProtectorTypes.Other;
+            return result;
+        }
+
+        /// <summary>
+        /// Fügt ein Smartcard-Zertifikat als Schutzelement hinzu (Volume muss entsperrt sein). Ist es schon
+        /// vorhanden, passiert nichts. Selbstsignierte Zertifikate brauchen vorher <see cref="AllowSelfSignedCertificates"/>.
+        /// </summary>
+        public static void AddCertificateProtector(string volumePath, string thumbprint)
+        {
+            using (ManagementObject v = FindVolume(volumePath))
+                AddCertificateProtector(v, thumbprint);
+        }
+
+        private static void AddCertificateProtector(ManagementObject v, string thumbprint)
+        {
+            thumbprint = SmartCards.NormalizeThumbprint(thumbprint);
+            if (CertificateThumbprints(v).Contains(thumbprint)) return;
+            ManagementBaseObject p = v.GetMethodParameters("ProtectKeyWithCertificateThumbprint");
+            p["FriendlyName"] = AppInfo.Name;
+            p["CertThumbprint"] = thumbprint;
+            uint rc = Convert.ToUInt32(v.InvokeMethod("ProtectKeyWithCertificateThumbprint", p, null)["ReturnValue"]);
+            if (rc == FVE_E_POLICY_PROHIBITS_SELFSIGNED) throw new ContainerException("Fehler_SelbstSigniert");
+            if (rc != 0) throw Fail("Fehler_Smartcard", rc);
+        }
+
+        /// <summary>
+        /// Entfernt den Zugangscode, sodass nur noch Smartcard oder Wiederherstellungsschlüssel öffnen.
+        /// Verweigert, wenn eines von beiden fehlt (sonst wäre der Container nicht mehr zu öffnen).
+        /// </summary>
+        public static void RemovePasswordProtectors(string volumePath)
+        {
+            using (ManagementObject v = FindVolume(volumePath))
+            {
+                var list = Protectors(v);
+                ProtectorTypes types = ToProtectorTypes(list.Select(x => x.Type));
+                if (!types.HasFlag(ProtectorTypes.Certificate) || !types.HasFlag(ProtectorTypes.RecoveryKey))
+                    throw new ContainerException("Fehler_KennwortEntfernen");
+                foreach (var (id, type) in list.Where(x => x.Type == TypePassword))
+                {
+                    ManagementBaseObject p = v.GetMethodParameters("DeleteKeyProtector");
+                    p["VolumeKeyProtectorID"] = id;
+                    Check(v.InvokeMethod("DeleteKeyProtector", p, null), "Fehler_KennwortEntfernenWindows");
+                }
+            }
+        }
+
+        /// <summary>Erlaubt BitLocker selbstsignierte Zertifikate (Richtlinie für den ganzen PC)?</summary>
+        public static bool SelfSignedCertificatesAllowed
+        {
+            get
+            {
+                using (RegistryKey key = Registry.LocalMachine.OpenSubKey(PolicyKey))
+                    return key?.GetValue(SelfSignedValue) is int i && i == 1;
+            }
+        }
+
+        /// <summary>Setzt die Richtlinie für selbstsignierte Zertifikate. Liefert true, wenn sie geändert wurde.</summary>
+        public static bool AllowSelfSignedCertificates()
+        {
+            if (SelfSignedCertificatesAllowed) return false;
+            using (RegistryKey key = Registry.LocalMachine.CreateSubKey(PolicyKey))
+                key.SetValue(SelfSignedValue, 1, RegistryValueKind.DWord);
+            return true;
+        }
+
+        private static (string Id, uint Type)[] Protectors(ManagementObject v)
+        {
+            ManagementBaseObject r = Check(v.InvokeMethod("GetKeyProtectors", null, null), "Fehler_Status");
+            var ids = r["VolumeKeyProtectorID"] as string[] ?? new string[0];
+            return ids.Select(id =>
+            {
+                ManagementBaseObject p = v.GetMethodParameters("GetKeyProtectorType");
+                p["VolumeKeyProtectorID"] = id;
+                return (id, Convert.ToUInt32(Check(v.InvokeMethod("GetKeyProtectorType", p, null), "Fehler_Status")["KeyProtectorType"]));
+            }).ToArray();
+        }
+
+        private static string[] CertificateThumbprints(ManagementObject v) =>
+            Protectors(v).Where(x => x.Type == TypeCertificate).Select(x =>
+            {
+                ManagementBaseObject p = v.GetMethodParameters("GetKeyProtectorCertificate");
+                p["VolumeKeyProtectorID"] = x.Id;
+                return SmartCards.NormalizeThumbprint((string)Check(v.InvokeMethod("GetKeyProtectorCertificate", p, null), "Fehler_Status")["CertThumbprint"]);
+            }).ToArray();
 
         /// <summary>
         /// Sperrt das Volume. Ohne <paramref name="force"/> scheitert das, solange Dateien darauf geöffnet sind –

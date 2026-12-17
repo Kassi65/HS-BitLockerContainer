@@ -322,4 +322,22 @@ Den gemerkten Buchstaben dauerhaft ändern: bei geschlossenem Container über �
   <data name="Meldung_KeinBuchstabe" xml:space="preserve"><value>Alle Laufwerksbuchstaben von D: bis Z: sind belegt. Bitte zuerst einen Laufwerksbuchstaben freigeben.</value></data>
   <data name="Status_Buchstabe" xml:space="preserve"><value>{0}: künftig Laufwerk {1}.</value></data>
   <data name="Status_BuchstabeAuto" xml:space="preserve"><value>{0}: Laufwerksbuchstabe künftig automatisch.</value></data>
+  <data name="Log_Op_Schuetzen" xml:space="preserve"><value>Schutz ändern</value></data>
+  <data name="Log_Schutz" xml:space="preserve"><value>Schutz</value></data>
+  <data name="Schutz_Code" xml:space="preserve"><value>Zugangscode</value></data>
+  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>Smartcard und Zugangscode</value></data>
+  <data name="Schutz_Smartcard" xml:space="preserve"><value>nur Smartcard</value></data>
+  <data name="Log_Zertifikat" xml:space="preserve"><value>Smartcard-Zertifikat</value></data>
+  <data name="Log_ZertifikatHinzugefuegt" xml:space="preserve"><value>Smartcard-Zertifikat hinzugefügt (Fingerabdruck {0}).</value></data>
+  <data name="Log_RichtlinieGesetzt" xml:space="preserve"><value>Windows-Richtlinie „selbstsignierte Zertifikate für BitLocker erlauben“ gesetzt.</value></data>
+  <data name="Log_EntsperrenSmartcard" xml:space="preserve"><value>Entsperren mit Smartcard …</value></data>
+  <data name="Log_FalschePin" xml:space="preserve"><value>Falsche Smartcard-PIN.</value></data>
+  <data name="Log_KennwortEntfernt" xml:space="preserve"><value>Zugangscode entfernt; der Container öffnet sich nur noch mit Smartcard oder Wiederherstellungsschlüssel.</value></data>
+  <data name="Fehler_Smartcard" xml:space="preserve"><value>Das Smartcard-Zertifikat konnte nicht hinzugefügt werden: {0} ({1})</value></data>
+  <data name="Fehler_SelbstSigniert" xml:space="preserve"><value>Eine Gruppenrichtlinie erlaubt für BitLocker keine selbstsignierten Zertifikate.</value></data>
+  <data name="Fehler_KeineSmartcard" xml:space="preserve"><value>Keine Smartcard mit einem Zertifikat dieses Containers gefunden. Bitte die Smartcard einstecken.</value></data>
+  <data name="Fehler_KennwortEntfernen" xml:space="preserve"><value>Der Zugangscode lässt sich nur entfernen, wenn der Container auch mit Smartcard und Wiederherstellungsschlüssel geschützt ist.</value></data>
+  <data name="Fehler_KennwortEntfernenWindows" xml:space="preserve"><value>Der Zugangscode konnte nicht entfernt werden: {0} ({1})</value></data>
+  <data name="Fehler_NichtGeoeffnet" xml:space="preserve"><value>Der Container muss dafür geöffnet (entsperrt) sein.</value></data>
+  <data name="Pruefung_KeineSmartcard" xml:space="preserve"><value>Bitte ein Smartcard-Zertifikat wählen.</value></data>
 </root>

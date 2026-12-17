@@ -2,6 +2,9 @@
 {
     public enum ContainerFileSystem { Ntfs, ExFat }
 
+    /// <summary>Womit der Container geöffnet wird (der Wiederherstellungsschlüssel kommt immer dazu).</summary>
+    public enum ProtectionMode { Code, SmartCardAndCode, SmartCardOnly }
+
     /// <summary>Angaben für einen neuen Container.</summary>
     public sealed class ContainerOptions
     {
@@ -28,6 +31,18 @@
 
         /// <summary>true = vom Programm erzeugt, false = vom Benutzer gewählt.</summary>
         public bool PassphraseGenerated { get; set; }
+
+        public ProtectionMode Protection { get; set; } = ProtectionMode.Code;
+
+        /// <summary>Fingerabdruck des Smartcard-Zertifikats (bei <see cref="ProtectionMode.SmartCardAndCode"/> und <see cref="ProtectionMode.SmartCardOnly"/>).</summary>
+        public string CertificateThumbprint { get; set; }
+
+        public bool UsesCode => Protection != ProtectionMode.SmartCardOnly;
+        public bool UsesSmartCard => Protection != ProtectionMode.Code;
+
+        /// <summary>Textschlüssel der Schutzart, z. B. für Protokoll und Schlüsseldokument.</summary>
+        public static string ProtectionKey(ProtectionMode m) =>
+            m == ProtectionMode.SmartCardOnly ? "Schutz_Smartcard" : m == ProtectionMode.SmartCardAndCode ? "Schutz_SmartcardCode" : "Schutz_Code";
 
         /// <summary>Nur für Tests unter Windows Home (Debug-Build, /nobitlocker): Container ohne BitLocker anlegen.</summary>
         public bool SkipEncryption { get; set; }

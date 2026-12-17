@@ -1374,3 +1374,93 @@ Toutes les lettres de lecteur de D: à Z: sont utilisées. Veuillez d’abord li
 {0}: Laufwerksbuchstabe künftig automatisch.
 {0}: letra de unidad automática en adelante.
 {0} : lettre de lecteur désormais automatique.
+@Log_Op_Schuetzen
+change protection
+Schutz ändern
+cambiar la protección
+modifier la protection
+@Log_Schutz
+Protection
+Schutz
+Protección
+Protection
+@Schutz_Code
+access code
+Zugangscode
+código de acceso
+code d’accès
+@Schutz_SmartcardCode
+smart card and access code
+Smartcard und Zugangscode
+tarjeta inteligente y código de acceso
+carte à puce et code d’accès
+@Schutz_Smartcard
+smart card only
+nur Smartcard
+solo tarjeta inteligente
+carte à puce uniquement
+@Log_Zertifikat
+Smart card certificate
+Smartcard-Zertifikat
+Certificado de la tarjeta inteligente
+Certificat de la carte à puce
+@Log_ZertifikatHinzugefuegt
+Smart card certificate added (thumbprint {0}).
+Smartcard-Zertifikat hinzugefügt (Fingerabdruck {0}).
+Certificado de la tarjeta inteligente añadido (huella digital {0}).
+Certificat de la carte à puce ajouté (empreinte {0}).
+@Log_RichtlinieGesetzt
+Windows policy “allow self-signed certificates for BitLocker” set.
+Windows-Richtlinie „selbstsignierte Zertifikate für BitLocker erlauben“ gesetzt.
+Directiva de Windows «permitir certificados autofirmados para BitLocker» establecida.
+Stratégie Windows « autoriser les certificats auto-signés pour BitLocker » définie.
+@Log_EntsperrenSmartcard
+Unlocking with smart card …
+Entsperren mit Smartcard …
+Desbloqueando con tarjeta inteligente …
+Déverrouillage avec la carte à puce …
+@Log_FalschePin
+Wrong smart card PIN.
+Falsche Smartcard-PIN.
+PIN de la tarjeta inteligente incorrecto.
+Code PIN de la carte à puce incorrect.
+@Log_KennwortEntfernt
+Access code removed; the container now opens only with the smart card or the recovery key.
+Zugangscode entfernt; der Container öffnet sich nur noch mit Smartcard oder Wiederherstellungsschlüssel.
+Código de acceso eliminado; el contenedor solo se abre con la tarjeta inteligente o la clave de recuperación.
+Code d’accès supprimé ; le conteneur ne s’ouvre plus qu’avec la carte à puce ou la clé de récupération.
+@Fehler_Smartcard
+The smart card certificate could not be added: {0} ({1})
+Das Smartcard-Zertifikat konnte nicht hinzugefügt werden: {0} ({1})
+No se ha podido añadir el certificado de la tarjeta inteligente: {0} ({1})
+Le certificat de la carte à puce n’a pas pu être ajouté : {0} ({1})
+@Fehler_SelbstSigniert
+A group policy does not allow self-signed certificates for BitLocker.
+Eine Gruppenrichtlinie erlaubt für BitLocker keine selbstsignierten Zertifikate.
+Una directiva de grupo no permite certificados autofirmados para BitLocker.
+Une stratégie de groupe n’autorise pas les certificats auto-signés pour BitLocker.
+@Fehler_KeineSmartcard
+No smart card with a certificate of this container was found. Please insert the smart card.
+Keine Smartcard mit einem Zertifikat dieses Containers gefunden. Bitte die Smartcard einstecken.
+No se ha encontrado ninguna tarjeta inteligente con un certificado de este contenedor. Inserte la tarjeta inteligente.
+Aucune carte à puce avec un certificat de ce conteneur n’a été trouvée. Veuillez insérer la carte à puce.
+@Fehler_KennwortEntfernen
+The access code can only be removed if the container is also protected by a smart card and the recovery key.
+Der Zugangscode lässt sich nur entfernen, wenn der Container auch mit Smartcard und Wiederherstellungsschlüssel geschützt ist.
+El código de acceso solo se puede eliminar si el contenedor también está protegido con tarjeta inteligente y clave de recuperación.
+Le code d’accès ne peut être supprimé que si le conteneur est aussi protégé par une carte à puce et la clé de récupération.
+@Fehler_KennwortEntfernenWindows
+The access code could not be removed: {0} ({1})
+Der Zugangscode konnte nicht entfernt werden: {0} ({1})
+No se ha podido eliminar el código de acceso: {0} ({1})
+Le code d’accès n’a pas pu être supprimé : {0} ({1})
+@Fehler_NichtGeoeffnet
+The container must be open (unlocked) for this.
+Der Container muss dafür geöffnet (entsperrt) sein.
+Para ello, el contenedor debe estar abierto (desbloqueado).
+Le conteneur doit pour cela être ouvert (déverrouillé).
+@Pruefung_KeineSmartcard
+Please choose a smart card certificate.
+Bitte ein Smartcard-Zertifikat wählen.
+Elija un certificado de tarjeta inteligente.
+Veuillez choisir un certificat de carte à puce.

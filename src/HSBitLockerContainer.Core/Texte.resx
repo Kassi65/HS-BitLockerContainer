@@ -322,4 +322,22 @@ To change the remembered letter permanently, use “Drive letter …” while th
   <data name="Meldung_KeinBuchstabe" xml:space="preserve"><value>All drive letters from D: to Z: are in use. Please free a drive letter first.</value></data>
   <data name="Status_Buchstabe" xml:space="preserve"><value>{0}: drive {1} from now on.</value></data>
   <data name="Status_BuchstabeAuto" xml:space="preserve"><value>{0}: drive letter now automatic.</value></data>
+  <data name="Log_Op_Schuetzen" xml:space="preserve"><value>change protection</value></data>
+  <data name="Log_Schutz" xml:space="preserve"><value>Protection</value></data>
+  <data name="Schutz_Code" xml:space="preserve"><value>access code</value></data>
+  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>smart card and access code</value></data>
+  <data name="Schutz_Smartcard" xml:space="preserve"><value>smart card only</value></data>
+  <data name="Log_Zertifikat" xml:space="preserve"><value>Smart card certificate</value></data>
+  <data name="Log_ZertifikatHinzugefuegt" xml:space="preserve"><value>Smart card certificate added (thumbprint {0}).</value></data>
+  <data name="Log_RichtlinieGesetzt" xml:space="preserve"><value>Windows policy “allow self-signed certificates for BitLocker” set.</value></data>
+  <data name="Log_EntsperrenSmartcard" xml:space="preserve"><value>Unlocking with smart card …</value></data>
+  <data name="Log_FalschePin" xml:space="preserve"><value>Wrong smart card PIN.</value></data>
+  <data name="Log_KennwortEntfernt" xml:space="preserve"><value>Access code removed; the container now opens only with the smart card or the recovery key.</value></data>
+  <data name="Fehler_Smartcard" xml:space="preserve"><value>The smart card certificate could not be added: {0} ({1})</value></data>
+  <data name="Fehler_SelbstSigniert" xml:space="preserve"><value>A group policy does not allow self-signed certificates for BitLocker.</value></data>
+  <data name="Fehler_KeineSmartcard" xml:space="preserve"><value>No smart card with a certificate of this container was found. Please insert the smart card.</value></data>
+  <data name="Fehler_KennwortEntfernen" xml:space="preserve"><value>The access code can only be removed if the container is also protected by a smart card and the recovery key.</value></data>
+  <data name="Fehler_KennwortEntfernenWindows" xml:space="preserve"><value>The access code could not be removed: {0} ({1})</value></data>
+  <data name="Fehler_NichtGeoeffnet" xml:space="preserve"><value>The container must be open (unlocked) for this.</value></data>
+  <data name="Pruefung_KeineSmartcard" xml:space="preserve"><value>Please choose a smart card certificate.</value></data>
 </root>

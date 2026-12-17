@@ -322,4 +322,22 @@ Para cambiar la letra recordada de forma permanente, use «Letra de unidad …»
   <data name="Meldung_KeinBuchstabe" xml:space="preserve"><value>Todas las letras de unidad de D: a Z: están en uso. Libere primero una letra de unidad.</value></data>
   <data name="Status_Buchstabe" xml:space="preserve"><value>{0}: unidad {1} en adelante.</value></data>
   <data name="Status_BuchstabeAuto" xml:space="preserve"><value>{0}: letra de unidad automática en adelante.</value></data>
+  <data name="Log_Op_Schuetzen" xml:space="preserve"><value>cambiar la protección</value></data>
+  <data name="Log_Schutz" xml:space="preserve"><value>Protección</value></data>
+  <data name="Schutz_Code" xml:space="preserve"><value>código de acceso</value></data>
+  <data name="Schutz_SmartcardCode" xml:space="preserve"><value>tarjeta inteligente y código de acceso</value></data>
+  <data name="Schutz_Smartcard" xml:space="preserve"><value>solo tarjeta inteligente</value></data>
+  <data name="Log_Zertifikat" xml:space="preserve"><value>Certificado de la tarjeta inteligente</value></data>
+  <data name="Log_ZertifikatHinzugefuegt" xml:space="preserve"><value>Certificado de la tarjeta inteligente añadido (huella digital {0}).</value></data>
+  <data name="Log_RichtlinieGesetzt" xml:space="preserve"><value>Directiva de Windows «permitir certificados autofirmados para BitLocker» establecida.</value></data>
+  <data name="Log_EntsperrenSmartcard" xml:space="preserve"><value>Desbloqueando con tarjeta inteligente …</value></data>
+  <data name="Log_FalschePin" xml:space="preserve"><value>PIN de la tarjeta inteligente incorrecto.</value></data>
+  <data name="Log_KennwortEntfernt" xml:space="preserve"><value>Código de acceso eliminado; el contenedor solo se abre con la tarjeta inteligente o la clave de recuperación.</value></data>
+  <data name="Fehler_Smartcard" xml:space="preserve"><value>No se ha podido añadir el certificado de la tarjeta inteligente: {0} ({1})</value></data>
+  <data name="Fehler_SelbstSigniert" xml:space="preserve"><value>Una directiva de grupo no permite certificados autofirmados para BitLocker.</value></data>
+  <data name="Fehler_KeineSmartcard" xml:space="preserve"><value>No se ha encontrado ninguna tarjeta inteligente con un certificado de este contenedor. Inserte la tarjeta inteligente.</value></data>
+  <data name="Fehler_KennwortEntfernen" xml:space="preserve"><value>El código de acceso solo se puede eliminar si el contenedor también está protegido con tarjeta inteligente y clave de recuperación.</value></data>
+  <data name="Fehler_KennwortEntfernenWindows" xml:space="preserve"><value>No se ha podido eliminar el código de acceso: {0} ({1})</value></data>
+  <data name="Fehler_NichtGeoeffnet" xml:space="preserve"><value>Para ello, el contenedor debe estar abierto (desbloqueado).</value></data>
+  <data name="Pruefung_KeineSmartcard" xml:space="preserve"><value>Elija un certificado de tarjeta inteligente.</value></data>
 </root>

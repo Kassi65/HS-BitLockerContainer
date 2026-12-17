@@ -8,7 +8,7 @@ using static HubeSoft.BitLockerContainer.Texte;
 
 namespace HubeSoft.BitLockerContainer
 {
-    public enum Operation { Erstellen, Oeffnen, Schliessen }
+    public enum Operation { Erstellen, Oeffnen, Schliessen, Schuetzen }
 
     public enum Outcome { Laeuft, Erfolgreich, Fehler, Abgebrochen }
 
