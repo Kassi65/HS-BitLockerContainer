@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.0.0
+﻿HS-BitLockerContainer 1.0.1
 ===========================
 HubeSoft – Licencia MIT – https://hubesoft.de
 
@@ -99,6 +99,9 @@ Sitio web: https://hubesoft.de
 
 Versiones
 ---------
+1.0.1  Al crear un contenedor ya no aparece el mensaje de Windows
+       "Debe formatear el disco". Al abrir, el campo de entrada del
+       diálogo de desbloqueo tiene el foco de inmediato.
 1.0.0  Primera versión estable, probada en Windows 11 Pro. Tras el
        desbloqueo, el Explorador muestra ahora la unidad del
        contenedor; las ventanas del Explorador abiertas en el

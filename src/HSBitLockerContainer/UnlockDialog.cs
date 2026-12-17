@@ -115,10 +115,15 @@ namespace HubeSoft.BitLockerContainer
             Controls.Add(root);
 
             ClientSize = new Size(S(760), S(320));
+            // Eingabefeld als aktives Element: bekommt den Fokus auch dann, wenn der Dialog erst später aktiv wird
+            // (beim Anhängen meldet sich Windows teils mit einem eigenen BitLocker-Hinweis und nimmt den Vordergrund)
+            ActiveControl = txtInput;
             Shown += (s, e) =>
             {
                 ClientSize = new Size(Math.Max(ClientSize.Width, root.PreferredSize.Width), root.PreferredSize.Height);
-                txtInput.Focus();
+                Activate();
+                ActiveControl = txtInput;
+                txtInput.Select();
                 if (lblError.Visible) Ui.Announce(lblError, lblError.Text);
             };
         }

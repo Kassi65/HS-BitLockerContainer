@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.0.0
+﻿HS-BitLockerContainer 1.0.1
 ===========================
 HubeSoft – MIT-Lizenz – https://hubesoft.de
 
@@ -98,6 +98,9 @@ Webseite: https://hubesoft.de
 
 Versionen
 ---------
+1.0.1  Beim Erstellen erscheint keine Windows-Meldung "Datenträger
+       formatieren?" mehr. Beim Öffnen steht der Cursor im Dialog
+       "Container entsperren" sofort im Eingabefeld.
 1.0.0  Erste reguläre Version, unter Windows 11 Pro getestet. Nach dem
        Entsperren zeigt der Explorer jetzt das Container-Laufwerk;
        Explorer-Fenster auf dem Container verhindern das Schließen

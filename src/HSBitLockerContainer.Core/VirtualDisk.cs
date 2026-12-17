@@ -99,8 +99,11 @@ namespace HubeSoft.BitLockerContainer
         /// <summary>
         /// Hängt die Datei als Datenträger an. Er bleibt angehängt, bis <see cref="Detach"/> ihn abhängt
         /// (oder Windows neu startet). Liefert die Datenträgernummer.
+        /// <paramref name="noDriveLetter"/>: Windows vergibt keine Laufwerksbuchstaben von selbst. Beim Erstellen nötig,
+        /// sonst erscheint die neue, noch unformatierte Partition kurz als Laufwerk und der Explorer fragt
+        /// „Datenträger formatieren?“. Den Buchstaben setzt dann DiskSetup nach dem Formatieren.
         /// </summary>
-        public static int Attach(string path)
+        public static int Attach(string path, bool noDriveLetter = false)
         {
             using (SafeFileHandle handle = Open(path, "Fehler_VhdAnhaengen"))
             {
@@ -109,7 +112,8 @@ namespace HubeSoft.BitLockerContainer
                 try
                 {
                     Marshal.WriteInt32(parameters, 0, 1);   // ATTACH_VIRTUAL_DISK_PARAMETERS Version 1
-                    int rc = AttachVirtualDisk(handle, IntPtr.Zero, ATTACH_VIRTUAL_DISK_FLAG_PERMANENT_LIFETIME, 0, parameters, IntPtr.Zero);
+                    int rc = AttachVirtualDisk(handle, IntPtr.Zero,
+                        ATTACH_VIRTUAL_DISK_FLAG_PERMANENT_LIFETIME | (noDriveLetter ? ATTACH_VIRTUAL_DISK_FLAG_NO_DRIVE_LETTER : 0), 0, parameters, IntPtr.Zero);
                     if (rc != 0) throw Error(rc, "Fehler_VhdAnhaengen");
                 }
                 finally { Marshal.FreeHGlobal(parameters); }
@@ -198,6 +202,7 @@ namespace HubeSoft.BitLockerContainer
         private const int VIRTUAL_STORAGE_TYPE_DEVICE_VHDX = 3;
         private static readonly Guid VendorMicrosoft = new Guid("EC984AEC-A0F9-47e9-901F-71415A66345B");
         private const int CREATE_VIRTUAL_DISK_FLAG_FULL_PHYSICAL_ALLOCATION = 0x1;
+        private const int ATTACH_VIRTUAL_DISK_FLAG_NO_DRIVE_LETTER = 0x2;
         private const int ATTACH_VIRTUAL_DISK_FLAG_PERMANENT_LIFETIME = 0x4;
 
         private const int ERROR_FILE_NOT_FOUND = 2;

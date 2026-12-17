@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.0.0
+﻿HS-BitLockerContainer 1.0.1
 ===========================
 HubeSoft – Licence MIT – https://hubesoft.de
 
@@ -100,6 +100,9 @@ Site web : https://hubesoft.de
 
 Versions
 --------
+1.0.1  Lors de la création d’un conteneur, Windows n’affiche plus le
+       message « Vous devez formater le disque ». À l’ouverture, le
+       champ de saisie du déverrouillage a immédiatement le focus.
 1.0.0  Première version stable, testée sous Windows 11 Professionnel.
        Après le déverrouillage, l’Explorateur affiche désormais le
        lecteur du conteneur ; les fenêtres de l’Explorateur ouvertes

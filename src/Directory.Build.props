@@ -14,7 +14,7 @@
     <NeutralLanguage>en</NeutralLanguage>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
 
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Product>HS-BitLockerContainer</Product>
     <Company>HubeSoft</Company>
     <Authors>HubeSoft</Authors>

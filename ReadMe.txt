@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.0.0
+﻿HS-BitLockerContainer 1.0.1
 ===========================
 HubeSoft – MIT License – https://hubesoft.de
 
@@ -94,6 +94,9 @@ Website: https://hubesoft.de
 
 Versions
 --------
+1.0.1  No more "You need to format the disk" message from Windows while
+       creating a container. When opening, the input field of the
+       unlock dialog has the focus right away.
 1.0.0  First regular version, tested on Windows 11 Pro. After unlocking,
        Explorer now shows the container drive; Explorer windows on
        the container no longer prevent closing it.

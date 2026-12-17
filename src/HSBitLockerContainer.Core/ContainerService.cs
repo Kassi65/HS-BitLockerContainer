@@ -80,7 +80,7 @@ namespace HubeSoft.BitLockerContainer
 
                 log.Step("Schritt_Anhaengen");
                 progress?.Report(new StepProgress("Schritt_Anhaengen", createShare));
-                int disk = VirtualDisk.Attach(path);
+                int disk = VirtualDisk.Attach(path, noDriveLetter: true);
                 log.Step("Log_Datentraeger", disk);
                 token.ThrowIfCancellationRequested();
 
@@ -151,7 +151,9 @@ namespace HubeSoft.BitLockerContainer
             if (!File.Exists(path)) throw new ContainerException("Fehler_DateiFehlt");
             var state = new OpenState { Path = path, WasAttached = VirtualDisk.IsAttached(path) };
             log.Step("Schritt_Anhaengen");
-            int disk = VirtualDisk.Attach(path);
+            // ohne automatischen Laufwerksbuchstaben: sonst meldet Windows das gesperrte Laufwerk selbst und
+            // nimmt dem Entsperren-Dialog den Vordergrund; den Buchstaben vergibt Finish nach dem Entsperren
+            int disk = VirtualDisk.Attach(path, noDriveLetter: true);
             log.Step("Log_Datentraeger", disk);
             state.Volume = DiskSetup.FindDataVolume(disk);
             if (state.Volume == null)
