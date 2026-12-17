@@ -2,10 +2,13 @@
 <#
   Erzeugt das Programmsymbol (app.ico, 16–256 px, PNG-komprimiert) im HubeSoft-Stil:
   abgerundetes Quadrat mit blauem Verlauf, weißes Vorhängeschloss mit orangefarbenem Schlüsselloch.
+  Zusätzlich entsteht dasselbe Motiv als Projekt-Logo (PNG, 512 px, z. B. für SourceForge).
   Beispiel:  .\tools\New-AppIcon.ps1
 #>
 param(
-    [string]$Ziel = (Join-Path $PSScriptRoot '..\src\HSBitLockerContainer\app.ico')
+    [string]$Ziel = (Join-Path $PSScriptRoot '..\src\HSBitLockerContainer\app.ico'),
+    [string]$Logo = (Join-Path $PSScriptRoot '..\docs\logo-512.png'),
+    [int]$LogoGroesse = 512
 )
 Add-Type -AssemblyName System.Drawing
 $groessen = 16, 24, 32, 48, 64, 128, 256
@@ -27,7 +30,7 @@ function New-RundRechteck([float]$x, [float]$y, [float]$b, [float]$h, [float]$r)
     $p
 }
 
-$pngs = foreach ($s in $groessen) {
+function New-SymbolPng([int]$s) {
     $bmp = New-Object System.Drawing.Bitmap($s, $s)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     $g.SmoothingMode = 'AntiAlias'
@@ -44,9 +47,12 @@ $pngs = foreach ($s in $groessen) {
     # --- Motiv: Vorhängeschloss (Container) mit orangefarbenem Schlüsselloch ---
     $buegelBreite = [float][Math]::Max(1.5, $s * 0.085)
     $stift = New-Object System.Drawing.Pen($hell, $buegelBreite)
-    $g.DrawArc($stift, [float]($s * 0.32), [float]($s * 0.17), [float]($s * 0.36), [float]($s * 0.36), 180, 180)
-    $g.DrawLine($stift, [float]($s * 0.32), [float]($s * 0.35), [float]($s * 0.32), [float]($s * 0.47))
-    $g.DrawLine($stift, [float]($s * 0.68), [float]($s * 0.35), [float]($s * 0.68), [float]($s * 0.47))
+    # Bügel als ein Pfad (getrennt gezeichnet entstehen bei großen Größen sichtbare Nähte)
+    $buegel = New-Object System.Drawing.Drawing2D.GraphicsPath
+    $buegel.AddLine([float]($s * 0.32), [float]($s * 0.47), [float]($s * 0.32), [float]($s * 0.35))
+    $buegel.AddArc([float]($s * 0.32), [float]($s * 0.17), [float]($s * 0.36), [float]($s * 0.36), 180, 180)
+    $buegel.AddLine([float]($s * 0.68), [float]($s * 0.35), [float]($s * 0.68), [float]($s * 0.47))
+    $g.DrawPath($stift, $buegel)
     $koerper = New-RundRechteck ($s * 0.22) ($s * 0.44) ($s * 0.56) ($s * 0.38) ([Math]::Max(1, $s * 0.07))
     $g.FillPath((New-Object System.Drawing.SolidBrush($hell)), $koerper)
     $pinsel = New-Object System.Drawing.SolidBrush($akzent)
@@ -63,6 +69,8 @@ $pngs = foreach ($s in $groessen) {
     $bmp.Dispose()
     , $ms.ToArray()
 }
+
+$pngs = foreach ($s in $groessen) { , (New-SymbolPng $s) }
 
 # ICO-Datei zusammensetzen: Header, Verzeichnis, PNG-Daten
 $out = New-Object System.IO.MemoryStream
@@ -82,3 +90,7 @@ $w.Flush()
 $pfad = [System.IO.Path]::GetFullPath($Ziel)
 [System.IO.File]::WriteAllBytes($pfad, $out.ToArray())
 Write-Host "Symbol geschrieben: $pfad"
+
+$logoPfad = [System.IO.Path]::GetFullPath($Logo)
+[System.IO.File]::WriteAllBytes($logoPfad, (New-SymbolPng $LogoGroesse))
+Write-Host "Logo geschrieben: $logoPfad"
