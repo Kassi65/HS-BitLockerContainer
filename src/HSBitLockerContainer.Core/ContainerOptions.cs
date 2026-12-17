@@ -20,6 +20,9 @@
 
         public EncryptionMethod Method { get; set; } = EncryptionMethod.XtsAes256;
 
+        /// <summary>Gewünschter Laufwerksbuchstabe (D–Z); null = automatisch.</summary>
+        public char? DriveLetter { get; set; }
+
         /// <summary>Zugangscode (Kennwort) – wird nie protokolliert oder gespeichert.</summary>
         public string Passphrase { get; set; }
 

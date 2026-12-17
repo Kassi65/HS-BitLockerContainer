@@ -17,6 +17,7 @@ Ein Container ist eine einzelne `.vhdx`-Datei auf einer SSD, einem USB-Stick ode
 - Zugangscode wird erzeugt (empfohlen) oder selbst gewählt
 - Zeigt Zugangscode und 48-stelligen BitLocker-Wiederherstellungsschlüssel – kopieren, als Textdatei speichern oder drucken; warnt, wenn der Schlüssel im Container oder auf demselben Laufwerk gespeichert werden soll
 - Öffnet Container mit Zugangscode oder Wiederherstellungsschlüssel, schließt (sperrt und hängt ab) mit einem Klick
+- Laufwerksbuchstabe je Container wählbar oder automatisch; das Programm merkt ihn sich, zeigt ihn in der Liste und schlägt den nächsten freien vor, wenn er belegt ist
 - Container auf lokalen Laufwerken, USB-Sticks und Netzlaufwerken (mit Hinweis auf Einschränkungen im Netz)
 - Protokoll jedes Vorgangs – ohne Geheimnisse, nur mit der Schlüssel-ID
 - Oberfläche und Installationsprogramm in Deutsch, Englisch, Spanisch und Französisch

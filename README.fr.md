@@ -17,6 +17,7 @@ Un conteneur est un fichier `.vhdx` unique sur un SSD, une clé USB ou un lecteu
 - Code d’accès généré (recommandé) ou choisi par vous
 - Affiche le code d’accès et la clé de récupération BitLocker à 48 chiffres – copier, enregistrer en fichier texte ou imprimer ; avertit si la clé doit être enregistrée dans le conteneur ou sur le même lecteur
 - Ouvre les conteneurs avec le code d’accès ou la clé de récupération, les ferme (verrouille et détache) en un clic
+- Lettre de lecteur par conteneur, choisie par vous ou automatique ; le programme la mémorise, l’affiche dans la liste et propose la suivante libre si elle est occupée
 - Conteneurs sur lecteurs locaux, clés USB et lecteurs réseau (avec un avertissement sur les limites du réseau)
 - Journal de chaque opération – sans secrets, uniquement avec l’ID de la clé
 - Interface et programme d’installation en allemand, anglais, espagnol et français

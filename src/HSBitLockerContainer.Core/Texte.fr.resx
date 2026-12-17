@@ -302,4 +302,24 @@ Conservez ce document en lieu sûr, séparément du conteneur.</value></data>
   <data name="Fehler_NetzDynamisch" xml:space="preserve"><value>Cet emplacement réseau ne prend pas en charge les conteneurs dynamiques. Choisissez « taille fixe ».
 
 Détails : {0}</value></data>
+  <data name="Buchstabe_Automatisch" xml:space="preserve"><value>automatique</value></data>
+  <data name="Log_Buchstabe" xml:space="preserve"><value>Lettre de lecteur</value></data>
+  <data name="Log_BuchstabeAnders" xml:space="preserve"><value>La lettre de lecteur {0} n’était pas libre ; {1} est utilisée.</value></data>
+  <data name="Neu_Buchstabe" xml:space="preserve"><value>&amp;Lettre de lecteur :</value></data>
+  <data name="Neu_Buchstabe_Name" xml:space="preserve"><value>Lettre de lecteur à l’ouverture</value></data>
+  <data name="Hinweis_Buchstabe" xml:space="preserve"><value>mémorisée et utilisée à chaque ouverture du conteneur</value></data>
+  <data name="Spalte_Buchstabe" xml:space="preserve"><value>Lecteur</value></data>
+  <data name="Knopf_Buchstabe" xml:space="preserve"><value>Le&amp;ttre de lecteur …</value></data>
+  <data name="Buchstabe_Titel" xml:space="preserve"><value>Lettre de lecteur</value></data>
+  <data name="Buchstabe_Text" xml:space="preserve"><value>Lettre de lecteur attribuée à {0} à l’ouverture. Avec « automatique », Windows choisit la prochaine lettre libre.</value></data>
+  <data name="Buchstabe_BelegtKurz" xml:space="preserve"><value>{0} (occupée)</value></data>
+  <data name="Knopf_Uebernehmen" xml:space="preserve"><value>A&amp;ppliquer</value></data>
+  <data name="Frage_BuchstabeBelegt" xml:space="preserve"><value>La lettre de lecteur {0} est déjà utilisée.
+
+Ouvrir {1} sous {2} à la place ?
+
+Pour changer durablement la lettre mémorisée, utilisez « Lettre de lecteur … » lorsque le conteneur est fermé.</value></data>
+  <data name="Meldung_KeinBuchstabe" xml:space="preserve"><value>Toutes les lettres de lecteur de D: à Z: sont utilisées. Veuillez d’abord libérer une lettre de lecteur.</value></data>
+  <data name="Status_Buchstabe" xml:space="preserve"><value>{0} : désormais lecteur {1}.</value></data>
+  <data name="Status_BuchstabeAuto" xml:space="preserve"><value>{0} : lettre de lecteur désormais automatique.</value></data>
 </root>

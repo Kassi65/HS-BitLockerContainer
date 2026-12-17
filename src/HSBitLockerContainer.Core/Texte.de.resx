@@ -302,4 +302,24 @@ Dieses Dokument sicher und getrennt vom Container aufbewahren.</value></data>
   <data name="Fehler_NetzDynamisch" xml:space="preserve"><value>Dieser Netzwerk-Speicherort unterstützt keine dynamischen Container. Bitte „feste Größe“ wählen.
 
 Einzelheiten: {0}</value></data>
+  <data name="Buchstabe_Automatisch" xml:space="preserve"><value>automatisch</value></data>
+  <data name="Log_Buchstabe" xml:space="preserve"><value>Laufwerksbuchstabe</value></data>
+  <data name="Log_BuchstabeAnders" xml:space="preserve"><value>Laufwerksbuchstabe {0} war nicht frei; verwendet wird {1}.</value></data>
+  <data name="Neu_Buchstabe" xml:space="preserve"><value>&amp;Laufwerksbuchstabe:</value></data>
+  <data name="Neu_Buchstabe_Name" xml:space="preserve"><value>Laufwerksbuchstabe beim Öffnen</value></data>
+  <data name="Hinweis_Buchstabe" xml:space="preserve"><value>wird gemerkt und bei jedem Öffnen verwendet</value></data>
+  <data name="Spalte_Buchstabe" xml:space="preserve"><value>Laufwerk</value></data>
+  <data name="Knopf_Buchstabe" xml:space="preserve"><value>Laufwerks&amp;buchstabe …</value></data>
+  <data name="Buchstabe_Titel" xml:space="preserve"><value>Laufwerksbuchstabe</value></data>
+  <data name="Buchstabe_Text" xml:space="preserve"><value>Laufwerksbuchstabe, den {0} beim Öffnen bekommt. Bei „automatisch“ wählt Windows den nächsten freien Buchstaben.</value></data>
+  <data name="Buchstabe_BelegtKurz" xml:space="preserve"><value>{0} (belegt)</value></data>
+  <data name="Knopf_Uebernehmen" xml:space="preserve"><value>Ü&amp;bernehmen</value></data>
+  <data name="Frage_BuchstabeBelegt" xml:space="preserve"><value>Der Laufwerksbuchstabe {0} ist bereits belegt.
+
+{1} stattdessen als {2} öffnen?
+
+Den gemerkten Buchstaben dauerhaft ändern: bei geschlossenem Container über „Laufwerksbuchstabe …“.</value></data>
+  <data name="Meldung_KeinBuchstabe" xml:space="preserve"><value>Alle Laufwerksbuchstaben von D: bis Z: sind belegt. Bitte zuerst einen Laufwerksbuchstaben freigeben.</value></data>
+  <data name="Status_Buchstabe" xml:space="preserve"><value>{0}: künftig Laufwerk {1}.</value></data>
+  <data name="Status_BuchstabeAuto" xml:space="preserve"><value>{0}: Laufwerksbuchstabe künftig automatisch.</value></data>
 </root>

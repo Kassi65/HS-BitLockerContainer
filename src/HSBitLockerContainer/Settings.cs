@@ -31,12 +31,17 @@ namespace HubeSoft.BitLockerContainer
 
         private const string ContainersKey = "Container";
 
-        /// <summary>Bekannte Container (Pfade, durch „|“ getrennt – das Zeichen ist in Pfaden nicht erlaubt).</summary>
-        public static List<string> LoadContainers() =>
+        /// <summary>
+        /// Bekannte Container, durch „|“ getrennt (in Pfaden nicht erlaubt), je Eintrag „Pfad“ oder „Pfad*E“ mit
+        /// gemerktem Laufwerksbuchstaben (ohne = automatisch; ältere Einstellungen haben nie einen).
+        /// </summary>
+        public static List<(string Path, char? Letter)> LoadContainers() =>
             (Get(ContainersKey) ?? "").Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries)
-                .Select(p => p.Trim()).Where(p => p.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                .Select(DriveLetters.ParseEntry).Where(e => e.Path.Length > 0)
+                .GroupBy(e => e.Path, StringComparer.OrdinalIgnoreCase).Select(g => g.First()).ToList();
 
-        public static void SaveContainers(IEnumerable<string> paths) => Set(ContainersKey, string.Join("|", paths));
+        public static void SaveContainers(IEnumerable<(string Path, char? Letter)> entries) =>
+            Set(ContainersKey, string.Join("|", entries.Select(e => DriveLetters.FormatEntry(e.Path, e.Letter))));
 
         private const string FolderKey = "LetzterOrdner";
 

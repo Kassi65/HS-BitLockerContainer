@@ -24,7 +24,7 @@ namespace HubeSoft.BitLockerContainer
 #if DEBUG
             Demo = args.Any(a => a.StartsWith("/demo", StringComparison.OrdinalIgnoreCase));
             NoBitLocker = args.Any(a => a.Equals("/nobitlocker", StringComparison.OrdinalIgnoreCase));
-            // /demo:create, /demo:key, /demo:unlock zeigen einen Dialog allein mit Beispielinhalten (Screenshots, Prüfung)
+            // /demo:create, /demo:key, /demo:unlock, /demo:letter zeigen einen Dialog allein mit Beispielinhalten (Screenshots, Prüfung)
             string dialog = args.FirstOrDefault(a => a.StartsWith("/demo:", StringComparison.OrdinalIgnoreCase))?.Substring(6).ToLowerInvariant();
             if (dialog != null)
             {
@@ -37,6 +37,7 @@ namespace HubeSoft.BitLockerContainer
                 };
                 Form form = dialog == "key" ? new KeyResultDialog(mode, sample)
                           : dialog == "unlock" ? new UnlockDialog(mode, sample.Path, null)
+                          : dialog == "letter" ? new DriveLetterDialog(mode, sample.Path, 'T')
                           : (Form)new CreateDialog(mode, null, @"D:\Demo\Tresor.vhdx");
                 Application.Run(form);
                 return 0;

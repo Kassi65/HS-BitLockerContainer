@@ -1293,3 +1293,84 @@ This network location does not support dynamic containers. Please choose “fixe
 Dieser Netzwerk-Speicherort unterstützt keine dynamischen Container. Bitte „feste Größe“ wählen.¶¶Einzelheiten: {0}
 Esta ubicación de red no admite contenedores dinámicos. Elija «tamaño fijo».¶¶Detalles: {0}
 Cet emplacement réseau ne prend pas en charge les conteneurs dynamiques. Choisissez « taille fixe ».¶¶Détails : {0}
+
+@Buchstabe_Automatisch
+automatic
+automatisch
+automática
+automatique
+@Log_Buchstabe
+Drive letter
+Laufwerksbuchstabe
+Letra de unidad
+Lettre de lecteur
+@Log_BuchstabeAnders
+Drive letter {0} was not available; {1} is used instead.
+Laufwerksbuchstabe {0} war nicht frei; verwendet wird {1}.
+La letra de unidad {0} no estaba libre; se usa {1}.
+La lettre de lecteur {0} n’était pas libre ; {1} est utilisée.
+@Neu_Buchstabe
+Dr&ive letter:
+&Laufwerksbuchstabe:
+Letr&a de unidad:
+&Lettre de lecteur :
+@Neu_Buchstabe_Name
+Drive letter when opening
+Laufwerksbuchstabe beim Öffnen
+Letra de unidad al abrir
+Lettre de lecteur à l’ouverture
+@Hinweis_Buchstabe
+remembered and used every time the container is opened
+wird gemerkt und bei jedem Öffnen verwendet
+se recuerda y se usa cada vez que se abre el contenedor
+mémorisée et utilisée à chaque ouverture du conteneur
+@Spalte_Buchstabe
+Drive
+Laufwerk
+Unidad
+Lecteur
+@Knopf_Buchstabe
+Drive &letter …
+Laufwerks&buchstabe …
+&Letra de unidad …
+Le&ttre de lecteur …
+@Buchstabe_Titel
+Drive letter
+Laufwerksbuchstabe
+Letra de unidad
+Lettre de lecteur
+@Buchstabe_Text
+Drive letter that {0} gets when it is opened. With “automatic”, Windows chooses the next free letter.
+Laufwerksbuchstabe, den {0} beim Öffnen bekommt. Bei „automatisch“ wählt Windows den nächsten freien Buchstaben.
+Letra de unidad que recibe {0} al abrirse. Con «automática», Windows elige la siguiente letra libre.
+Lettre de lecteur attribuée à {0} à l’ouverture. Avec « automatique », Windows choisit la prochaine lettre libre.
+@Buchstabe_BelegtKurz
+{0} (in use)
+{0} (belegt)
+{0} (en uso)
+{0} (occupée)
+@Knopf_Uebernehmen
+A&pply
+Ü&bernehmen
+A&plicar
+A&ppliquer
+@Frage_BuchstabeBelegt
+Drive letter {0} is already in use.¶¶Open {1} as {2} instead?¶¶To change the remembered letter permanently, use “Drive letter …” while the container is closed.
+Der Laufwerksbuchstabe {0} ist bereits belegt.¶¶{1} stattdessen als {2} öffnen?¶¶Den gemerkten Buchstaben dauerhaft ändern: bei geschlossenem Container über „Laufwerksbuchstabe …“.
+La letra de unidad {0} ya está en uso.¶¶¿Abrir {1} como {2} en su lugar?¶¶Para cambiar la letra recordada de forma permanente, use «Letra de unidad …» con el contenedor cerrado.
+La lettre de lecteur {0} est déjà utilisée.¶¶Ouvrir {1} sous {2} à la place ?¶¶Pour changer durablement la lettre mémorisée, utilisez « Lettre de lecteur … » lorsque le conteneur est fermé.
+@Meldung_KeinBuchstabe
+All drive letters from D: to Z: are in use. Please free a drive letter first.
+Alle Laufwerksbuchstaben von D: bis Z: sind belegt. Bitte zuerst einen Laufwerksbuchstaben freigeben.
+Todas las letras de unidad de D: a Z: están en uso. Libere primero una letra de unidad.
+Toutes les lettres de lecteur de D: à Z: sont utilisées. Veuillez d’abord libérer une lettre de lecteur.
+@Status_Buchstabe
+{0}: drive {1} from now on.
+{0}: künftig Laufwerk {1}.
+{0}: unidad {1} en adelante.
+{0} : désormais lecteur {1}.
+@Status_BuchstabeAuto
+{0}: drive letter now automatic.
+{0}: Laufwerksbuchstabe künftig automatisch.
+{0}: letra de unidad automática en adelante.
+{0} : lettre de lecteur désormais automatique.

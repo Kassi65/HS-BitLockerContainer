@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.0.1
+﻿HS-BitLockerContainer 1.1.0
 ===========================
 HubeSoft – MIT License – https://hubesoft.de
 
@@ -52,6 +52,11 @@ How to use
    code or the recovery key.
 6. "Add existing …" adds a .vhdx file to the list; you can also drag it
    onto the window.
+7. Drive letter: you can choose it when creating (default "automatic").
+   The program remembers it for each container, shows it in the
+   "Drive" column and uses it again when opening. If it is in use, the
+   program suggests the next free letter. While a container is closed,
+   "Drive letter …" changes it or sets it back to "automatic".
 
 Network drives
 --------------
@@ -94,8 +99,10 @@ Website: https://hubesoft.de
 
 Versions
 --------
-1.0.1  No more "You need to format the disk" message from Windows while
-       creating a container. When opening, the input field of the
+1.1.0  Drive letter selectable per container, remembered and shown in
+       the list; if it is in use, the program suggests the next free
+       one. No more "You need to format the disk" message from Windows
+       while creating a container. When opening, the input field of the
        unlock dialog has the focus right away.
 1.0.0  First regular version, tested on Windows 11 Pro. After unlocking,
        Explorer now shows the container drive; Explorer windows on

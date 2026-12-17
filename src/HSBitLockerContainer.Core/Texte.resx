@@ -302,4 +302,24 @@ Keep this document in a safe place, separately from the container.</value></data
   <data name="Fehler_NetzDynamisch" xml:space="preserve"><value>This network location does not support dynamic containers. Please choose “fixed size”.
 
 Details: {0}</value></data>
+  <data name="Buchstabe_Automatisch" xml:space="preserve"><value>automatic</value></data>
+  <data name="Log_Buchstabe" xml:space="preserve"><value>Drive letter</value></data>
+  <data name="Log_BuchstabeAnders" xml:space="preserve"><value>Drive letter {0} was not available; {1} is used instead.</value></data>
+  <data name="Neu_Buchstabe" xml:space="preserve"><value>Dr&amp;ive letter:</value></data>
+  <data name="Neu_Buchstabe_Name" xml:space="preserve"><value>Drive letter when opening</value></data>
+  <data name="Hinweis_Buchstabe" xml:space="preserve"><value>remembered and used every time the container is opened</value></data>
+  <data name="Spalte_Buchstabe" xml:space="preserve"><value>Drive</value></data>
+  <data name="Knopf_Buchstabe" xml:space="preserve"><value>Drive &amp;letter …</value></data>
+  <data name="Buchstabe_Titel" xml:space="preserve"><value>Drive letter</value></data>
+  <data name="Buchstabe_Text" xml:space="preserve"><value>Drive letter that {0} gets when it is opened. With “automatic”, Windows chooses the next free letter.</value></data>
+  <data name="Buchstabe_BelegtKurz" xml:space="preserve"><value>{0} (in use)</value></data>
+  <data name="Knopf_Uebernehmen" xml:space="preserve"><value>A&amp;pply</value></data>
+  <data name="Frage_BuchstabeBelegt" xml:space="preserve"><value>Drive letter {0} is already in use.
+
+Open {1} as {2} instead?
+
+To change the remembered letter permanently, use “Drive letter …” while the container is closed.</value></data>
+  <data name="Meldung_KeinBuchstabe" xml:space="preserve"><value>All drive letters from D: to Z: are in use. Please free a drive letter first.</value></data>
+  <data name="Status_Buchstabe" xml:space="preserve"><value>{0}: drive {1} from now on.</value></data>
+  <data name="Status_BuchstabeAuto" xml:space="preserve"><value>{0}: drive letter now automatic.</value></data>
 </root>

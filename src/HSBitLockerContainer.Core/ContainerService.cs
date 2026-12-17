@@ -65,6 +65,7 @@ namespace HubeSoft.BitLockerContainer
             log.Detail("Log_Dateisystem", o.FileSystemName);
             log.Detail("Log_Verfahren", o.SkipEncryption ? Texte.T("Log_OhneBitLocker") : ContainerOptions.MethodName(o.Method));
             log.Detail("Log_Codeherkunft", Texte.T(o.PassphraseGenerated ? "Log_CodeErzeugt" : "Log_CodeEigen"));
+            log.Detail("Log_Buchstabe", o.DriveLetter.HasValue ? DriveLetters.Display(o.DriveLetter.Value) : Texte.T("Buchstabe_Automatisch"));
             if (PathRules.IsNetworkPath(path)) log.Detail("Log_Speicherort", Texte.T("Log_Netzwerk"));
 
             double createShare = o.FixedSize ? 0.5 : 0.05;   // Anteil des Anlegens am Gesamtfortschritt
@@ -86,8 +87,10 @@ namespace HubeSoft.BitLockerContainer
 
                 log.Step("Schritt_Formatieren");
                 progress?.Report(new StepProgress("Schritt_Formatieren", createShare + 0.05));
-                DataVolume volume = DiskSetup.PrepareNewDisk(disk, o.FileSystemName, PathRules.VolumeLabel(path, o.FileSystem), token);
+                DataVolume volume = DiskSetup.PrepareNewDisk(disk, o.FileSystemName, PathRules.VolumeLabel(path, o.FileSystem), token, o.DriveLetter);
                 log.Step("Log_Laufwerk", volume.Drive ?? "–");
+                if (o.DriveLetter.HasValue && volume.DriveLetter != char.ToUpperInvariant(o.DriveLetter.Value))
+                    log.Step("Log_BuchstabeAnders", DriveLetters.Display(o.DriveLetter.Value), volume.Drive ?? "–");
                 token.ThrowIfCancellationRequested();
 
                 var result = new CreateResult
@@ -180,11 +183,16 @@ namespace HubeSoft.BitLockerContainer
             return ok;
         }
 
-        /// <summary>Öffnen, Teil 3: Laufwerksbuchstabe sicherstellen; liefert z. B. „E:“.</summary>
-        public static string Finish(OpenState state, OperationLog log)
+        /// <summary>
+        /// Öffnen, Teil 3: Laufwerksbuchstabe sicherstellen – <paramref name="wanted"/>, wenn angegeben und frei,
+        /// sonst automatisch; hatte der Container schon einen Buchstaben, bleibt dieser. Liefert z. B. „E:“.
+        /// </summary>
+        public static string Finish(OpenState state, OperationLog log, char? wanted = null)
         {
-            char letter = DiskSetup.AssignDriveLetter(state.Volume.DiskNumber, state.Volume.PartitionNumber);
+            char letter = DiskSetup.AssignDriveLetter(state.Volume.DiskNumber, state.Volume.PartitionNumber, wanted);
             log.Step("Log_Laufwerk", letter + ":");
+            if (wanted.HasValue && letter != char.ToUpperInvariant(wanted.Value))
+                log.Step("Log_BuchstabeAnders", DriveLetters.Display(wanted.Value), letter + ":");
             log.Finish(Outcome.Erfolgreich);
             return letter + ":";
         }

@@ -302,4 +302,24 @@ Guarde este documento en un lugar seguro, separado del contenedor.</value></data
   <data name="Fehler_NetzDynamisch" xml:space="preserve"><value>Esta ubicación de red no admite contenedores dinámicos. Elija «tamaño fijo».
 
 Detalles: {0}</value></data>
+  <data name="Buchstabe_Automatisch" xml:space="preserve"><value>automática</value></data>
+  <data name="Log_Buchstabe" xml:space="preserve"><value>Letra de unidad</value></data>
+  <data name="Log_BuchstabeAnders" xml:space="preserve"><value>La letra de unidad {0} no estaba libre; se usa {1}.</value></data>
+  <data name="Neu_Buchstabe" xml:space="preserve"><value>Letr&amp;a de unidad:</value></data>
+  <data name="Neu_Buchstabe_Name" xml:space="preserve"><value>Letra de unidad al abrir</value></data>
+  <data name="Hinweis_Buchstabe" xml:space="preserve"><value>se recuerda y se usa cada vez que se abre el contenedor</value></data>
+  <data name="Spalte_Buchstabe" xml:space="preserve"><value>Unidad</value></data>
+  <data name="Knopf_Buchstabe" xml:space="preserve"><value>&amp;Letra de unidad …</value></data>
+  <data name="Buchstabe_Titel" xml:space="preserve"><value>Letra de unidad</value></data>
+  <data name="Buchstabe_Text" xml:space="preserve"><value>Letra de unidad que recibe {0} al abrirse. Con «automática», Windows elige la siguiente letra libre.</value></data>
+  <data name="Buchstabe_BelegtKurz" xml:space="preserve"><value>{0} (en uso)</value></data>
+  <data name="Knopf_Uebernehmen" xml:space="preserve"><value>A&amp;plicar</value></data>
+  <data name="Frage_BuchstabeBelegt" xml:space="preserve"><value>La letra de unidad {0} ya está en uso.
+
+¿Abrir {1} como {2} en su lugar?
+
+Para cambiar la letra recordada de forma permanente, use «Letra de unidad …» con el contenedor cerrado.</value></data>
+  <data name="Meldung_KeinBuchstabe" xml:space="preserve"><value>Todas las letras de unidad de D: a Z: están en uso. Libere primero una letra de unidad.</value></data>
+  <data name="Status_Buchstabe" xml:space="preserve"><value>{0}: unidad {1} en adelante.</value></data>
+  <data name="Status_BuchstabeAuto" xml:space="preserve"><value>{0}: letra de unidad automática en adelante.</value></data>
 </root>

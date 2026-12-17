@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.0.1
+﻿HS-BitLockerContainer 1.1.0
 ===========================
 HubeSoft – MIT-Lizenz – https://hubesoft.de
 
@@ -55,6 +55,12 @@ Bedienung
    Zugangscode oder dem Wiederherstellungsschlüssel.
 6. "Vorhandenen hinzufügen …" nimmt eine .vhdx-Datei in die Liste auf;
    sie kann auch auf das Fenster gezogen werden.
+7. Laufwerksbuchstabe: Beim Erstellen lässt er sich festlegen
+   (Standard "automatisch"). Das Programm merkt ihn sich je Container,
+   zeigt ihn in der Spalte "Laufwerk" und verwendet ihn beim Öffnen
+   wieder. Ist er belegt, schlägt es den nächsten freien Buchstaben vor.
+   Bei geschlossenem Container ändert "Laufwerksbuchstabe …" ihn oder
+   stellt ihn auf "automatisch" zurück.
 
 Netzlaufwerke
 -------------
@@ -98,9 +104,11 @@ Webseite: https://hubesoft.de
 
 Versionen
 ---------
-1.0.1  Beim Erstellen erscheint keine Windows-Meldung "Datenträger
-       formatieren?" mehr. Beim Öffnen steht der Cursor im Dialog
-       "Container entsperren" sofort im Eingabefeld.
+1.1.0  Laufwerksbuchstabe je Container wählbar, gemerkt und in der Liste
+       angezeigt; ist er belegt, schlägt das Programm den nächsten
+       freien vor. Beim Erstellen erscheint keine Windows-Meldung
+       "Datenträger formatieren?" mehr. Beim Öffnen steht der Cursor
+       im Dialog "Container entsperren" sofort im Eingabefeld.
 1.0.0  Erste reguläre Version, unter Windows 11 Pro getestet. Nach dem
        Entsperren zeigt der Explorer jetzt das Container-Laufwerk;
        Explorer-Fenster auf dem Container verhindern das Schließen

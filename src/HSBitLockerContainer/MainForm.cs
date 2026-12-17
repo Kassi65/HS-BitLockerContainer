@@ -20,10 +20,10 @@ namespace HubeSoft.BitLockerContainer
     internal sealed class MainForm : ThemedForm
     {
         // Tastenkürzel (je Sprache eindeutig, stehen in Texte*.resx):
-        //   de: D A P X H (Menü) · N Z E (Liste) · L F/C (Aktionsleiste)
-        //   en: F A G T H · N X R · D O/C/E
-        //   es: A R I H Y · N X Q · M B/C/E
-        //   fr: F A G O D · N X R · L V/M/E
+        //   de: D A P X H (Menü) · N Z E (Liste) · B L F/C (Aktionsleiste)
+        //   en: F A G T H · N X R · L D O/C/E
+        //   es: A R I H Y · N X Q · L M B/C/E
+        //   fr: F A G O D · N X R · T L V/M/E
         // Alle sichtbaren Texte setzt ApplyTexts() – nur so wirkt ein Sprachwechsel sofort.
 
         /// <summary>Ein Container in der Liste.</summary>
@@ -33,6 +33,9 @@ namespace HubeSoft.BitLockerContainer
             public string Path { get; }
             public ContainerStatus Status { get; set; }
             public bool Checking { get; set; }
+
+            /// <summary>Gemerkter Laufwerksbuchstabe für das Öffnen; null = automatisch.</summary>
+            public char? Letter { get; set; }
 
             public bool IsOpen => Status?.State == ContainerState.Geoeffnet || Status?.State == ContainerState.Gesperrt;
         }
@@ -75,6 +78,7 @@ namespace HubeSoft.BitLockerContainer
         private readonly Label lblStatus = new Label { AutoSize = false, AutoEllipsis = true, UseMnemonic = false };
         private readonly HintLabel lblDetail = new HintLabel { AutoSize = false, AutoEllipsis = true, UseMnemonic = false };
         private readonly SlimProgressBar progress = new SlimProgressBar();
+        private readonly Button btnLetter = new Button();
         private readonly Button btnDrive = new Button();
         private readonly Button btnMain = new Button();
 
@@ -136,8 +140,9 @@ namespace HubeSoft.BitLockerContainer
             btnAdd.Text = T("Knopf_Hinzufuegen");
             btnRemove.Text = T("Knopf_Entfernen");
             list.Columns[0].Text = T("Spalte_Container");
-            list.Columns[1].Text = T("Spalte_Groesse");
-            list.Columns[2].Text = T("Spalte_Zustand");
+            list.Columns[1].Text = T("Spalte_Buchstabe");
+            list.Columns[2].Text = T("Spalte_Groesse");
+            list.Columns[3].Text = T("Spalte_Zustand");
             list.AccessibleName = T("Liste_Name");
             list.AccessibleDescription = T("Liste_Info");
             dropZone.MainText = T("Ablage_Haupt");
@@ -154,6 +159,7 @@ namespace HubeSoft.BitLockerContainer
             lblDetail.AccessibleName = T("Name_Aktuell");
             progress.AccessibleName = T("Name_Fortschritt");
             btnDrive.Text = T("Knopf_Laufwerk");
+            btnLetter.Text = T("Knopf_Buchstabe");
 
             foreach (ListViewItem item in list.Items) ShowEntry(item);
             UpdateUi();
@@ -255,12 +261,13 @@ namespace HubeSoft.BitLockerContainer
             list.AllowDrop = true;
             list.MultiSelect = false;
             list.SetRowHeight(34);
-            list.Columns.Add("", S(440));
-            list.Columns.Add("", S(150));
+            list.Columns.Add("", S(330));
+            list.Columns.Add("", S(120));
+            list.Columns.Add("", S(160));
             list.Columns.Add("", S(220));
             list.PathColumn = 0;
-            list.SubtleColumns = new[] { 1 };
-            list.StatusColumn = 2;
+            list.SubtleColumns = new[] { 2 };
+            list.StatusColumn = 3;
             list.StatusOf = item => KindOf((Entry)item.Tag);
 
             dropZone.Dock = DockStyle.Fill;
@@ -278,8 +285,9 @@ namespace HubeSoft.BitLockerContainer
 
         private TableLayoutPanel BuildActionBar()
         {
-            var bar = new TableLayoutPanel { AutoSize = true, ColumnCount = 3, RowCount = 3 };
+            var bar = new TableLayoutPanel { AutoSize = true, ColumnCount = 4, RowCount = 3 };
             bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            bar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             bar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             bar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             for (int i = 0; i < 3; i++) bar.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -296,6 +304,9 @@ namespace HubeSoft.BitLockerContainer
             progress.Margin = new Padding(S(2), 0, S(24), 0);
             progress.Maximum = 1000;
 
+            PrepareButton(btnLetter);
+            btnLetter.Anchor = AnchorStyles.Right;
+            btnLetter.Margin = new Padding(0, 0, S(10), 0);
             PrepareButton(btnDrive);
             btnDrive.Anchor = AnchorStyles.Right;
             btnDrive.Margin = new Padding(0, 0, S(10), 0);
@@ -306,8 +317,10 @@ namespace HubeSoft.BitLockerContainer
             bar.Controls.Add(lblStatus, 0, 0);
             bar.Controls.Add(lblDetail, 0, 1);
             bar.Controls.Add(progress, 0, 2);
-            bar.Controls.Add(btnDrive, 1, 0);
-            bar.Controls.Add(btnMain, 2, 0);
+            bar.Controls.Add(btnLetter, 1, 0);
+            bar.Controls.Add(btnDrive, 2, 0);
+            bar.Controls.Add(btnMain, 3, 0);
+            bar.SetRowSpan(btnLetter, 3);
             bar.SetRowSpan(btnDrive, 3);
             bar.SetRowSpan(btnMain, 3);
             return bar;
@@ -361,6 +374,7 @@ namespace HubeSoft.BitLockerContainer
             btnNew.Click += (s, e) => CreateContainer();
             btnAdd.Click += (s, e) => ChooseContainers();
             btnRemove.Click += (s, e) => RemoveSelected();
+            btnLetter.Click += (s, e) => ChangeLetter();
             btnDrive.Click += (s, e) => ShowDrive(Selected);
             btnMain.Click += (s, e) => MainAction();
 
@@ -402,11 +416,15 @@ namespace HubeSoft.BitLockerContainer
             _ = RefreshAllAsync();
         }
 
-        private void AddContainers(IEnumerable<string> paths, bool save)
+        private void AddContainers(IEnumerable<string> paths, bool save) =>
+            AddContainers(paths.Select(p => (p, (char?)null)), save);
+
+        /// <summary>Container in die Liste aufnehmen; ein angegebener Buchstabe ersetzt den gemerkten.</summary>
+        private void AddContainers(IEnumerable<(string Path, char? Letter)> entries, bool save)
         {
             ListViewItem last = null;
             list.BeginUpdate();
-            foreach (string raw in paths)
+            foreach ((string raw, char? letter) in entries)
             {
                 string path;
                 try { path = Path.GetFullPath(raw.Trim('"')); }
@@ -414,8 +432,13 @@ namespace HubeSoft.BitLockerContainer
                 string ext = Path.GetExtension(path);
                 if (!ext.Equals(".vhdx", StringComparison.OrdinalIgnoreCase) && !ext.Equals(".vhd", StringComparison.OrdinalIgnoreCase)) continue;
                 last = ItemOf(path);
-                if (last != null) continue;
-                last = new ListViewItem(path) { Tag = new Entry(path), ToolTipText = path };
+                if (last != null)
+                {
+                    if (letter.HasValue) { ((Entry)last.Tag).Letter = letter; ShowEntry(last); }
+                    continue;
+                }
+                last = new ListViewItem(path) { Tag = new Entry(path) { Letter = letter }, ToolTipText = path };
+                last.SubItems.Add("");
                 last.SubItems.Add("");
                 last.SubItems.Add("");
                 list.Items.Add(last);
@@ -435,7 +458,8 @@ namespace HubeSoft.BitLockerContainer
 
         private void SaveList()
         {
-            if (!Program.Demo) Settings.SaveContainers(list.Items.Cast<ListViewItem>().Select(i => ((Entry)i.Tag).Path));
+            if (!Program.Demo)
+                Settings.SaveContainers(list.Items.Cast<ListViewItem>().Select(i => (((Entry)i.Tag).Path, ((Entry)i.Tag).Letter)));
         }
 
         private void RemoveSelected()
@@ -451,8 +475,9 @@ namespace HubeSoft.BitLockerContainer
         private void ShowEntry(ListViewItem item)
         {
             var e = (Entry)item.Tag;
-            item.SubItems[1].Text = e.Status == null || e.Status.State == ContainerState.Fehlt ? "" : Format.Bytes(e.Status.SizeBytes);
-            item.SubItems[2].Text = StateText(e);
+            item.SubItems[1].Text = e.Letter.HasValue ? DriveLetters.Display(e.Letter.Value) : T("Buchstabe_Automatisch");
+            item.SubItems[2].Text = e.Status == null || e.Status.State == ContainerState.Fehlt ? "" : Format.Bytes(e.Status.SizeBytes);
+            item.SubItems[3].Text = StateText(e);
         }
 
         private static string StateText(Entry e)
@@ -519,6 +544,8 @@ namespace HubeSoft.BitLockerContainer
             mnuRefresh.Enabled = !busy;
             mnuLanguage.Enabled = !busy;
             btnDrive.Enabled = !busy && e?.Status?.State == ContainerState.Geoeffnet && e.Status.Drive != null;
+            // Buchstabe nur bei geschlossenem Container ändern (ein geöffneter behält seinen bis zum Schließen)
+            btnLetter.Enabled = !busy && e != null && !e.Checking && e.Status?.State == ContainerState.Geschlossen;
 
             if (cts != null)
             {
@@ -597,7 +624,7 @@ namespace HubeSoft.BitLockerContainer
             if (result != null)
             {
                 progress.Value = 1000;
-                AddContainers(new[] { result.Path }, save: true);
+                AddContainers(new[] { (result.Path, options.DriveLetter) }, save: true);
                 ListViewItem item = ItemOf(result.Path);
                 ((Entry)item.Tag).Status = new ContainerStatus { State = ContainerState.Geoeffnet, Drive = result.Drive, SizeBytes = SafeLength(result.Path) };
                 ShowEntry(item);
@@ -647,6 +674,7 @@ namespace HubeSoft.BitLockerContainer
 
         private async Task OpenContainerAsync(Entry e)
         {
+            if (!ChooseOpenLetter(e, out char? wanted)) return;
             var log = new OperationLog(Operation.Oeffnen, e.Path);
             SetBusy(true);
             SetStatus(lblStatus, () => F("Status_Oeffne", Path.GetFileName(e.Path)), announce: true);
@@ -679,7 +707,7 @@ namespace HubeSoft.BitLockerContainer
                         message = T(isKey ? "Entsperren_FalscherSchluessel" : "Entsperren_FalscherCode");
                     }
                 }
-                if (state != null) drive = await Task.Run(() => ContainerService.Finish(state, log));
+                if (state != null) drive = await Task.Run(() => ContainerService.Finish(state, log, wanted));
             }
             catch (Exception ex)
             {
@@ -703,6 +731,49 @@ namespace HubeSoft.BitLockerContainer
                 ShowError(F("Fehler_Oeffnen", error.Message), logFile);
             }
             else SetStatus(lblStatus, () => T("Status_OeffnenAbgebrochen"), announce: true);
+        }
+
+        /// <summary>
+        /// Buchstabe für das Öffnen: der gemerkte, wenn frei; ist er belegt, den nächsten freien vorschlagen.
+        /// false = nicht öffnen (abgelehnt oder kein Buchstabe frei).
+        /// </summary>
+        private bool ChooseOpenLetter(Entry e, out char? wanted)
+        {
+            wanted = e.Letter;
+            // ein schon angehängter Container behält seinen Buchstaben
+            if (!wanted.HasValue || VirtualDisk.IsAttached(e.Path)) return true;
+            HashSet<char> used = DriveLetters.Used();
+            if (!used.Contains(wanted.Value)) return true;
+
+            char? next = DriveLetters.NextFree(wanted.Value, used);
+            if (next == null)
+            {
+                MessageBox.Show(this, T("Meldung_KeinBuchstabe"), AppInfo.Name, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (MessageBox.Show(this, F("Frage_BuchstabeBelegt", DriveLetters.Display(wanted.Value), Path.GetFileName(e.Path),
+                    DriveLetters.Display(next.Value)), AppInfo.Name, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return false;
+            wanted = next;
+            return true;
+        }
+
+        /// <summary>Gemerkten Laufwerksbuchstaben eines geschlossenen Containers ändern.</summary>
+        private void ChangeLetter()
+        {
+            Entry e = Selected;
+            if (busy || e == null || e.Status?.State != ContainerState.Geschlossen) return;
+            using (var dlg = new DriveLetterDialog(ThemeMode, e.Path, e.Letter))
+            {
+                if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                e.Letter = dlg.Letter;
+            }
+            SaveList();
+            ShowEntry(ItemOf(e.Path));
+            string name = Path.GetFileName(e.Path);
+            char? letter = e.Letter;
+            SetStatus(lblStatus, () => letter.HasValue ? F("Status_Buchstabe", name, DriveLetters.Display(letter.Value)) : F("Status_BuchstabeAuto", name),
+                announce: true);
         }
 
         /// <returns>true, wenn der Container danach geschlossen ist.</returns>
@@ -832,7 +903,8 @@ namespace HubeSoft.BitLockerContainer
         /// <summary>Neutrale Beispielinhalte für Screenshots (nur Debug-Build, /demo).</summary>
         private void FillDemo()
         {
-            AddContainers(new[] { @"D:\Demo\Tresor.vhdx", @"E:\Projekte.vhdx", @"\\NAS\Sicherung\Archiv.vhdx" }, save: false);
+            AddContainers(new (string, char?)[] { (@"D:\Demo\Tresor.vhdx", 'T'), (@"E:\Projekte.vhdx", 'P'), (@"\\NAS\Sicherung\Archiv.vhdx", null) },
+                save: false);
             var states = new[]
             {
                 new ContainerStatus { State = ContainerState.Geoeffnet, Drive = "T:", SizeBytes = 1288490189 },

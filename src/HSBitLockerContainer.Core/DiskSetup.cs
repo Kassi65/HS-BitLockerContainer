@@ -36,7 +36,7 @@ namespace HubeSoft.BitLockerContainer
         /// formatiert mit <paramref name="fileSystem"/> („NTFS“ oder „exFAT“) und erst danach mit
         /// Laufwerksbuchstaben (sonst bietet der Explorer an, das noch rohe Laufwerk zu formatieren).
         /// </summary>
-        public static DataVolume PrepareNewDisk(int diskNumber, string fileSystem, string label, CancellationToken token)
+        public static DataVolume PrepareNewDisk(int diskNumber, string fileSystem, string label, CancellationToken token, char? driveLetter = null)
         {
             using (ManagementObject disk = WaitForDisk(diskNumber))
             {
@@ -76,7 +76,7 @@ namespace HubeSoft.BitLockerContainer
                     format["Force"] = true;
                     Check(v.InvokeMethod("Format", format, null), "Fehler_Formatieren");
                 }
-                volume.DriveLetter = AssignDriveLetter(diskNumber, partitionNumber);
+                volume.DriveLetter = AssignDriveLetter(diskNumber, partitionNumber, driveLetter);
                 return volume;
             }
         }
@@ -101,16 +101,36 @@ namespace HubeSoft.BitLockerContainer
             }
         }
 
-        /// <summary>Vergibt den nächsten freien Laufwerksbuchstaben, falls die Partition noch keinen hat.</summary>
-        public static char AssignDriveLetter(int diskNumber, int partitionNumber)
+        /// <summary>
+        /// Vergibt einen Laufwerksbuchstaben, falls die Partition noch keinen hat: <paramref name="wanted"/>, wenn
+        /// angegeben und möglich, sonst den nächsten freien (Windows wählt). Liefert den tatsächlichen Buchstaben –
+        /// weicht er von <paramref name="wanted"/> ab, war der Wunschbuchstabe nicht zu vergeben.
+        /// </summary>
+        public static char AssignDriveLetter(int diskNumber, int partitionNumber, char? wanted = null)
         {
             using (ManagementObject partition = FindPartition(diskNumber, partitionNumber))
             {
                 char letter = Letter(partition["DriveLetter"]);
                 if (letter != '\0') return letter;
-                ManagementBaseObject add = partition.GetMethodParameters("AddAccessPath");
-                add["AssignDriveLetter"] = true;
-                Check(partition.InvokeMethod("AddAccessPath", add, null), "Fehler_Laufwerksbuchstabe");
+                bool done = false;
+                if (wanted.HasValue)
+                {
+                    try
+                    {
+                        ManagementBaseObject path = partition.GetMethodParameters("AddAccessPath");
+                        path["AccessPath"] = char.ToUpperInvariant(wanted.Value) + ":\\";
+                        Check(partition.InvokeMethod("AddAccessPath", path, null), "Fehler_Laufwerksbuchstabe");
+                        done = true;
+                    }
+                    catch (Exception ex) when (ex is ContainerException || ex is ManagementException)
+                    { /* belegt oder reserviert → automatisch */ }
+                }
+                if (!done)
+                {
+                    ManagementBaseObject add = partition.GetMethodParameters("AddAccessPath");
+                    add["AssignDriveLetter"] = true;
+                    Check(partition.InvokeMethod("AddAccessPath", add, null), "Fehler_Laufwerksbuchstabe");
+                }
             }
             for (int i = 0; i < 20; i++)
             {

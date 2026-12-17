@@ -17,6 +17,7 @@ A container is a single `.vhdx` file on an SSD, a USB stick or a network drive. 
 - Access code generated (recommended) or chosen by you
 - Shows the access code and the 48-digit BitLocker recovery key – copy, save as text file or print; warns if you save the key inside the container or on the same drive
 - Opens containers with the access code or the recovery key, closes (locks and detaches) them with one click
+- Drive letter per container, chosen by you or automatic; the program remembers it, shows it in the list and suggests the next free letter if it is in use
 - Containers on local drives, USB sticks and network drives (with a note on network limitations)
 - Log of every operation – without secrets, only the key ID
 - User interface and installer in German, English, Spanish and French

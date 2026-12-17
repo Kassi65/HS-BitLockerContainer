@@ -12,10 +12,10 @@ namespace HubeSoft.BitLockerContainer
     internal sealed class CreateDialog : ThemedForm
     {
         // Tastenkürzel (je Sprache eindeutig):
-        //   de: S U G M F Y V E W C O A H R
-        //   en: L R S D X Y N G W C P H A E
-        //   es: U X T N J S F G P C R M L E
-        //   fr: A P T D X S C G O R M H N E
+        //   de: S U G M F Y V L E W C O A H R
+        //   en: L R S D X Y N I G W C P H A E
+        //   es: U X T N J S F A G P C R M L E
+        //   fr: A P T D X S C L G O R M H N E
 
         private readonly Label lblPath = new Label();
         private readonly TextBox txtPath = new TextBox { BorderStyle = BorderStyle.FixedSingle };
@@ -35,6 +35,9 @@ namespace HubeSoft.BitLockerContainer
         private readonly Label lblMethod = new Label();
         private readonly ComboBox cmbMethod = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
         private readonly HintLabel lblMethodHint = new HintLabel();
+        private readonly Label lblLetter = new Label();
+        private readonly ComboBox cmbLetter = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+        private readonly HintLabel lblLetterHint = new HintLabel();
         private readonly Label lblCodeMode = new Label();
         private readonly RadioButton rbGenerate = new RadioButton { AutoSize = true, Checked = true };
         private readonly RadioButton rbOwn = new RadioButton { AutoSize = true };
@@ -55,6 +58,7 @@ namespace HubeSoft.BitLockerContainer
         {
             InitThemeMode(mode);
             BuildUi();
+            LetterChoices.Fill(cmbLetter, null);
             ApplyTexts();
             txtPath.Text = initialPath ?? SuggestPath(lastFolder);
             WireEvents();
@@ -94,6 +98,11 @@ namespace HubeSoft.BitLockerContainer
             cmbMethod.SelectedIndex = m;
             lblMethodHint.Text = T("Hinweis_Verschluesselung");
             cmbMethod.AccessibleDescription = lblMethodHint.Text;
+            lblLetter.Text = T("Neu_Buchstabe");
+            cmbLetter.AccessibleName = T("Neu_Buchstabe_Name");
+            LetterChoices.Fill(cmbLetter, LetterChoices.Selected(cmbLetter));
+            lblLetterHint.Text = T("Hinweis_Buchstabe");
+            cmbLetter.AccessibleDescription = lblLetterHint.Text;
             lblCodeMode.Text = T("Neu_Zugangscode");
             rbGenerate.Text = T("Code_Erzeugen");
             rbOwn.Text = T("Code_Eigen");
@@ -106,7 +115,7 @@ namespace HubeSoft.BitLockerContainer
             txtCode.AccessibleDescription = lblCodeHint.Text;
             btnCancel.Text = T("Knopf_AbbrechenDialog");
             btnCreate.Text = T("Knopf_Erstellen");
-            AlignLabels(lblPath, lblSize, lblKind, lblFs, lblMethod, lblCodeMode, lblCode, lblRepeat);
+            AlignLabels(lblPath, lblSize, lblKind, lblFs, lblMethod, lblLetter, lblCodeMode, lblCode, lblRepeat);
             UpdateUi();
         }
 
@@ -125,6 +134,7 @@ namespace HubeSoft.BitLockerContainer
             numSize.TextAlign = HorizontalAlignment.Right;
             cmbFs.Width = S(160);
             cmbMethod.Width = S(160);
+            cmbLetter.Width = S(160);
             txtCode.Width = S(300);
             txtRepeat.Width = S(300);
             lblNote.MaximumSize = new Size(S(680), 0);
@@ -135,6 +145,7 @@ namespace HubeSoft.BitLockerContainer
                 SettingsRow(3, lblKind, rbDynamic, rbFixed),
                 SettingsRow(3, lblFs, cmbFs, lblFsHint),
                 SettingsRow(3, lblMethod, cmbMethod, lblMethodHint),
+                SettingsRow(3, lblLetter, cmbLetter, lblLetterHint),
                 SettingsRow(3, lblCodeMode, rbGenerate, rbOwn),
                 SettingsRow(3, lblCode, txtCode, chkShow),
                 SettingsRow(3, lblRepeat, txtRepeat, lblCodeHint),
@@ -164,7 +175,7 @@ namespace HubeSoft.BitLockerContainer
             buttons.TabIndex = 1;
             Controls.Add(root);
 
-            ClientSize = new Size(S(860), S(560));
+            ClientSize = new Size(S(920), S(600));
             Shown += (s, e) =>
             {
                 // Höhe an den Inhalt anpassen (Texte sind je Sprache unterschiedlich lang)
@@ -249,6 +260,7 @@ namespace HubeSoft.BitLockerContainer
                 FixedSize = rbFixed.Checked,
                 FileSystem = cmbFs.SelectedIndex == 1 ? ContainerFileSystem.ExFat : ContainerFileSystem.Ntfs,
                 Method = Methods[Math.Max(0, cmbMethod.SelectedIndex)],
+                DriveLetter = LetterChoices.Selected(cmbLetter),
                 PassphraseGenerated = rbGenerate.Checked,
                 Passphrase = rbGenerate.Checked ? null : txtCode.Text,
             };

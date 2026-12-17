@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.0.1
+﻿HS-BitLockerContainer 1.1.0
 ===========================
 HubeSoft – Licence MIT – https://hubesoft.de
 
@@ -56,6 +56,12 @@ Utilisation
    d’accès ou la clé de récupération.
 6. « Ajouter un conteneur existant … » ajoute un fichier .vhdx à la
    liste ; vous pouvez aussi le faire glisser sur la fenêtre.
+7. Lettre de lecteur : elle peut être choisie à la création (par défaut
+   « automatique »). Le programme la mémorise pour chaque conteneur,
+   l’affiche dans la colonne « Lecteur » et la réutilise à l’ouverture.
+   Si elle est occupée, il propose la lettre libre suivante. Conteneur
+   fermé, « Lettre de lecteur … » la modifie ou la remet sur
+   « automatique ».
 
 Lecteurs réseau
 ---------------
@@ -100,7 +106,10 @@ Site web : https://hubesoft.de
 
 Versions
 --------
-1.0.1  Lors de la création d’un conteneur, Windows n’affiche plus le
+1.1.0  Lettre de lecteur au choix pour chaque conteneur, mémorisée et
+       affichée dans la liste ; si elle est occupée, le programme
+       propose la suivante libre. Lors de la création d’un conteneur,
+       Windows n’affiche plus le
        message « Vous devez formater le disque ». À l’ouverture, le
        champ de saisie du déverrouillage a immédiatement le focus.
 1.0.0  Première version stable, testée sous Windows 11 Professionnel.

@@ -17,6 +17,7 @@ Un contenedor es un único archivo `.vhdx` en un SSD, una memoria USB o una unid
 - Código de acceso generado (recomendado) o elegido por usted
 - Muestra el código de acceso y la clave de recuperación BitLocker de 48 dígitos – copiar, guardar como archivo de texto o imprimir; avisa si la clave se guarda dentro del contenedor o en la misma unidad
 - Abre contenedores con el código de acceso o la clave de recuperación, los cierra (bloquea y desconecta) con un clic
+- Letra de unidad por contenedor, elegida por usted o automática; el programa la recuerda, la muestra en la lista y propone la siguiente libre si está en uso
 - Contenedores en unidades locales, memorias USB y unidades de red (con aviso sobre las limitaciones de red)
 - Registro de cada operación – sin secretos, solo con el ID de la clave
 - Interfaz e instalador en alemán, inglés, español y francés

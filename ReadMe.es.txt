@@ -1,4 +1,4 @@
-﻿HS-BitLockerContainer 1.0.1
+﻿HS-BitLockerContainer 1.1.0
 ===========================
 HubeSoft – Licencia MIT – https://hubesoft.de
 
@@ -55,6 +55,11 @@ Uso
    o la clave de recuperación.
 6. "Añadir existente …" agrega un archivo .vhdx a la lista; también se
    puede arrastrar a la ventana.
+7. Letra de unidad: se puede elegir al crear (por defecto
+   "automática"). El programa la recuerda para cada contenedor, la
+   muestra en la columna "Unidad" y la vuelve a usar al abrir. Si está
+   en uso, propone la siguiente letra libre. Con el contenedor cerrado,
+   "Letra de unidad …" la cambia o la vuelve a poner en "automática".
 
 Unidades de red
 ---------------
@@ -99,9 +104,12 @@ Sitio web: https://hubesoft.de
 
 Versiones
 ---------
-1.0.1  Al crear un contenedor ya no aparece el mensaje de Windows
-       "Debe formatear el disco". Al abrir, el campo de entrada del
-       diálogo de desbloqueo tiene el foco de inmediato.
+1.1.0  Letra de unidad seleccionable por contenedor, recordada y
+       mostrada en la lista; si está en uso, el programa propone la
+       siguiente libre. Al crear un contenedor ya no aparece el
+       mensaje de Windows "Debe formatear el disco". Al abrir, el
+       campo de entrada del diálogo de desbloqueo tiene el foco de
+       inmediato.
 1.0.0  Primera versión estable, probada en Windows 11 Pro. Tras el
        desbloqueo, el Explorador muestra ahora la unidad del
        contenedor; las ventanas del Explorador abiertas en el
