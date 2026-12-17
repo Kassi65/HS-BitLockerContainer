@@ -12,10 +12,10 @@ namespace HubeSoft.BitLockerContainer
     internal sealed class CreateDialog : ThemedForm
     {
         // Tastenkürzel (je Sprache eindeutig):
-        //   de: S U G M F Y V L E W C O A H R
-        //   en: L R S D X Y N I G W C P H A E
-        //   es: U X T N J S F A G P C R M L E
-        //   fr: A P T D X S C L G O R M H N E
+        //   de: S U G M F Y V L E W C O A H R T K
+        //   en: L R S D X Y N I G W C P H A E T M
+        //   es: U X T N J S F A G P C R M L E O I
+        //   fr: A P T D X S C L G O R M H N E I U
 
         private readonly Label lblPath = new Label();
         private readonly TextBox txtPath = new TextBox { BorderStyle = BorderStyle.FixedSingle };
@@ -38,6 +38,11 @@ namespace HubeSoft.BitLockerContainer
         private readonly Label lblLetter = new Label();
         private readonly ComboBox cmbLetter = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
         private readonly HintLabel lblLetterHint = new HintLabel();
+        private readonly Label lblProtect = new Label();
+        private readonly ComboBox cmbProtect = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+        private readonly Label lblCard = new Label();
+        private readonly ComboBox cmbCard = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+        private readonly HintLabel lblCardHint = new HintLabel { UseMnemonic = false };
         private readonly Label lblCodeMode = new Label();
         private readonly RadioButton rbGenerate = new RadioButton { AutoSize = true, Checked = true };
         private readonly RadioButton rbOwn = new RadioButton { AutoSize = true };
@@ -50,6 +55,8 @@ namespace HubeSoft.BitLockerContainer
         private readonly HintLabel lblNote = new HintLabel { AutoSize = true, UseMnemonic = false };
         private readonly Button btnCancel = new Button { DialogResult = DialogResult.Cancel };
         private readonly Button btnCreate = new Button();
+
+        private int cardCount;
 
         private static readonly EncryptionMethod[] Methods =
             { EncryptionMethod.XtsAes256, EncryptionMethod.XtsAes128, EncryptionMethod.AesCbc256, EncryptionMethod.AesCbc128 };
@@ -103,6 +110,17 @@ namespace HubeSoft.BitLockerContainer
             LetterChoices.Fill(cmbLetter, LetterChoices.Selected(cmbLetter));
             lblLetterHint.Text = T("Hinweis_Buchstabe");
             cmbLetter.AccessibleDescription = lblLetterHint.Text;
+            lblProtect.Text = T("Neu_Schutz");
+            cmbProtect.AccessibleName = T("Neu_Schutz_Name");
+            int pm = Math.Max(0, cmbProtect.SelectedIndex);
+            cmbProtect.Items.Clear();
+            cmbProtect.Items.AddRange(new object[] { T("Schutz_Code"), T("Schutz_SmartcardCode"), T("Schutz_Smartcard") });
+            cmbProtect.SelectedIndex = pm;
+            lblCard.Text = T("Neu_Smartcard");
+            cmbCard.AccessibleName = T("Smartcard_Zertifikat_Name");
+            cardCount = SmartCardChoices.Fill(cmbCard, SmartCardChoices.Selected(cmbCard));
+            lblCardHint.Text = T(cardCount == 0 ? "Hinweis_KeineSmartcard" : "Hinweis_Smartcard");
+            cmbCard.AccessibleDescription = lblCardHint.Text;
             lblCodeMode.Text = T("Neu_Zugangscode");
             rbGenerate.Text = T("Code_Erzeugen");
             rbOwn.Text = T("Code_Eigen");
@@ -115,7 +133,7 @@ namespace HubeSoft.BitLockerContainer
             txtCode.AccessibleDescription = lblCodeHint.Text;
             btnCancel.Text = T("Knopf_AbbrechenDialog");
             btnCreate.Text = T("Knopf_Erstellen");
-            AlignLabels(lblPath, lblSize, lblKind, lblFs, lblMethod, lblLetter, lblCodeMode, lblCode, lblRepeat);
+            AlignLabels(lblPath, lblSize, lblKind, lblFs, lblMethod, lblLetter, lblProtect, lblCard, lblCodeMode, lblCode, lblRepeat);
             UpdateUi();
         }
 
@@ -135,6 +153,9 @@ namespace HubeSoft.BitLockerContainer
             cmbFs.Width = S(160);
             cmbMethod.Width = S(160);
             cmbLetter.Width = S(160);
+            cmbProtect.Width = S(300);
+            cmbCard.Width = S(420);
+            lblCardHint.MaximumSize = new Size(S(260), 0);
             txtCode.Width = S(300);
             txtRepeat.Width = S(300);
             lblNote.MaximumSize = new Size(S(680), 0);
@@ -146,6 +167,8 @@ namespace HubeSoft.BitLockerContainer
                 SettingsRow(3, lblFs, cmbFs, lblFsHint),
                 SettingsRow(3, lblMethod, cmbMethod, lblMethodHint),
                 SettingsRow(3, lblLetter, cmbLetter, lblLetterHint),
+                SettingsRow(1, lblProtect, cmbProtect),
+                SettingsRow(3, lblCard, cmbCard, lblCardHint),
                 SettingsRow(3, lblCodeMode, rbGenerate, rbOwn),
                 SettingsRow(3, lblCode, txtCode, chkShow),
                 SettingsRow(3, lblRepeat, txtRepeat, lblCodeHint),
@@ -193,6 +216,7 @@ namespace HubeSoft.BitLockerContainer
             rbFixed.CheckedChanged += (s, e) => UpdateUi();
             rbOwn.CheckedChanged += (s, e) => UpdateUi();
             cmbFs.SelectedIndexChanged += (s, e) => UpdateUi();
+            cmbProtect.SelectedIndexChanged += (s, e) => UpdateUi();
             chkShow.CheckedChanged += (s, e) =>
             {
                 txtCode.UseSystemPasswordChar = txtRepeat.UseSystemPasswordChar = !chkShow.Checked;
@@ -234,8 +258,13 @@ namespace HubeSoft.BitLockerContainer
 
         private void UpdateUi()
         {
-            bool own = rbOwn.Checked;
-            txtCode.Enabled = txtRepeat.Enabled = chkShow.Enabled = own;
+            var protection = (ProtectionMode)Math.Max(0, cmbProtect.SelectedIndex);
+            bool withCode = protection != ProtectionMode.SmartCardOnly;
+            bool withCard = protection != ProtectionMode.Code;
+            lblCard.Enabled = cmbCard.Enabled = withCard && cardCount > 0;
+            lblCodeMode.Enabled = rbGenerate.Enabled = rbOwn.Enabled = withCode;
+            bool own = withCode && rbOwn.Checked;
+            lblCode.Enabled = lblRepeat.Enabled = txtCode.Enabled = txtRepeat.Enabled = chkShow.Enabled = own;
 
             string path = PathRules.NormalizeContainerPath(txtPath.Text);
             string folder = path == null ? null : Path.GetDirectoryName(path);
@@ -247,6 +276,11 @@ namespace HubeSoft.BitLockerContainer
             string note = network ? T("Hinweis_NetzwerkDialog") : "";
             if (network && PathRules.IsMappedDrive(path)) note += " " + T("Hinweis_Laufwerksbuchstabe");
             if (rbFixed.Checked) note = (note + " " + T("Hinweis_Fest")).Trim();
+            if (withCard)
+            {
+                note = (note + " " + T(withCode ? "Hinweis_SchutzBeides" : "Hinweis_SchutzNurKarte")).Trim();
+                if (!BitLocker.SelfSignedCertificatesAllowed) note += " " + T("Hinweis_Richtlinie");
+            }
             lblNote.Text = note;
             lblNote.Visible = note.Length > 0;
         }
@@ -263,9 +297,20 @@ namespace HubeSoft.BitLockerContainer
                 DriveLetter = LetterChoices.Selected(cmbLetter),
                 PassphraseGenerated = rbGenerate.Checked,
                 Passphrase = rbGenerate.Checked ? null : txtCode.Text,
+                Protection = (ProtectionMode)Math.Max(0, cmbProtect.SelectedIndex),
+                CertificateThumbprint = SmartCardChoices.Selected(cmbCard),
             };
 
-            if (rbOwn.Checked)
+            if (o.UsesSmartCard && o.CertificateThumbprint == null)
+            {
+                MessageBox.Show(this, T(cardCount == 0 ? "Hinweis_KeineSmartcard" : "Pruefung_KeineSmartcard"), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cmbProtect.Focus();
+                return;
+            }
+            if (!o.UsesSmartCard) o.CertificateThumbprint = null;
+            if (!o.UsesCode) { o.Passphrase = null; o.PassphraseGenerated = false; }
+
+            if (o.UsesCode && rbOwn.Checked)
             {
                 string problem = Passwords.Validate(txtCode.Text, txtRepeat.Text);
                 if (problem != null)
@@ -290,7 +335,7 @@ namespace HubeSoft.BitLockerContainer
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 return;
 
-            if (o.PassphraseGenerated) o.Passphrase = Passwords.Generate();
+            if (o.UsesCode && o.PassphraseGenerated) o.Passphrase = Passwords.Generate();
             txtCode.Text = txtRepeat.Text = "";
             Options = o;
             DialogResult = DialogResult.OK;

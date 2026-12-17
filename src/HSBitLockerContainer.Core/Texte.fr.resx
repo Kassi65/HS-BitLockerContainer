@@ -340,4 +340,35 @@ Pour changer durablement la lettre mémorisée, utilisez « Lettre de lecteur �
   <data name="Fehler_KennwortEntfernenWindows" xml:space="preserve"><value>Le code d’accès n’a pas pu être supprimé : {0} ({1})</value></data>
   <data name="Fehler_NichtGeoeffnet" xml:space="preserve"><value>Le conteneur doit pour cela être ouvert (déverrouillé).</value></data>
   <data name="Pruefung_KeineSmartcard" xml:space="preserve"><value>Veuillez choisir un certificat de carte à puce.</value></data>
+  <data name="Neu_Schutz" xml:space="preserve"><value>Protect&amp;ion :</value></data>
+  <data name="Neu_Schutz_Name" xml:space="preserve"><value>Protection</value></data>
+  <data name="Neu_Smartcard" xml:space="preserve"><value>Carte à p&amp;uce :</value></data>
+  <data name="Smartcard_Zertifikat" xml:space="preserve"><value>&amp;Certificat de la carte à puce :</value></data>
+  <data name="Smartcard_Zertifikat_Name" xml:space="preserve"><value>Certificat de la carte à puce</value></data>
+  <data name="Smartcard_Eintrag" xml:space="preserve"><value>{0} ({1}, jusqu’au {2})</value></data>
+  <data name="Smartcard_Abgelaufen" xml:space="preserve"><value>(expiré)</value></data>
+  <data name="Hinweis_Smartcard" xml:space="preserve"><value>La carte à puce doit être insérée. Windows affiche aussi les certificats de cartes qui ne sont pas insérées.</value></data>
+  <data name="Hinweis_KeineSmartcard" xml:space="preserve"><value>Aucun certificat de carte à puce trouvé. Insérez la carte (p. ex. YubiKey avec certificat PIV) et rouvrez cette fenêtre.</value></data>
+  <data name="Hinweis_SchutzBeides" xml:space="preserve"><value>Le conteneur s’ouvre avec la carte à puce et le code PIN ou avec le code d’accès. Il n’est donc pas plus sûr que le code d’accès.</value></data>
+  <data name="Hinweis_SchutzNurKarte" xml:space="preserve"><value>Seule la carte à puce avec son code PIN ou la clé de récupération ouvrent le conteneur. Conservez bien la clé : sans la carte, c’est le seul accès.</value></data>
+  <data name="Hinweis_Richtlinie" xml:space="preserve"><value>Pour les certificats auto-signés, le programme définit sur ce PC la stratégie Windows « autoriser les certificats auto-signés pour BitLocker ».</value></data>
+  <data name="Smartcard_Titel" xml:space="preserve"><value>Ajouter une carte à puce</value></data>
+  <data name="Smartcard_Text" xml:space="preserve"><value>{0} pourra aussi être ouvert avec la carte à puce choisie et son code PIN.</value></data>
+  <data name="Smartcard_CodeEntfernen" xml:space="preserve"><value>&amp;Supprimer le code d’accès (carte à puce uniquement)</value></data>
+  <data name="Hinweis_CodeEntfernen" xml:space="preserve"><value>Ensuite, seule la carte à puce avec son code PIN ou la clé de récupération ouvrent le conteneur. Tant que le code d’accès existe, le conteneur n’est pas plus sûr que lui.</value></data>
+  <data name="Knopf_SmartcardHinzufuegen" xml:space="preserve"><value>&amp;Ajouter</value></data>
+  <data name="Frage_CodeEntfernen" xml:space="preserve"><value>Supprimer le code d’accès ?
+
+Ensuite, le conteneur ne s’ouvrira plus qu’avec la carte à puce et son code PIN ou avec la clé de récupération. Avez-vous la clé de récupération à portée de main ?</value></data>
+  <data name="Entsperren_Smartcard" xml:space="preserve"><value>Carte à &amp;puce</value></data>
+  <data name="Entsperren_Pin_Name" xml:space="preserve"><value>Code PIN de la carte à puce</value></data>
+  <data name="Hinweis_PinEingabe" xml:space="preserve"><value>code PIN de la carte insérée ; après plusieurs essais erronés, la carte se bloque</value></data>
+  <data name="Pruefung_PinLeer" xml:space="preserve"><value>Veuillez saisir le code PIN de la carte à puce.</value></data>
+  <data name="Entsperren_FalschePin" xml:space="preserve"><value>Le code PIN est incorrect. Attention : après plusieurs essais erronés, la carte à puce se bloque.</value></data>
+  <data name="Menu_Smartcard" xml:space="preserve"><value>Ajouter une &amp;carte à puce …</value></data>
+  <data name="Status_Smartcard" xml:space="preserve"><value>Ajout de la carte à puce à {0} …</value></data>
+  <data name="Status_SmartcardHinzugefuegt" xml:space="preserve"><value>{0} s’ouvre désormais aussi avec la carte à puce.</value></data>
+  <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} ne s’ouvre plus qu’avec la carte à puce ou la clé de récupération.</value></data>
+  <data name="Status_SmartcardFehler" xml:space="preserve"><value>La carte à puce n’a pas pu être ajoutée.</value></data>
+  <data name="Ergebnis_KeinCode" xml:space="preserve"><value>pas de code d’accès : ouverture avec carte à puce et code PIN</value></data>
 </root>

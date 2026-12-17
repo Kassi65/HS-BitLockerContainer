@@ -24,7 +24,7 @@ namespace HubeSoft.BitLockerContainer
 #if DEBUG
             Demo = args.Any(a => a.StartsWith("/demo", StringComparison.OrdinalIgnoreCase));
             NoBitLocker = args.Any(a => a.Equals("/nobitlocker", StringComparison.OrdinalIgnoreCase));
-            // /demo:create, /demo:key, /demo:unlock, /demo:letter zeigen einen Dialog allein mit Beispielinhalten (Screenshots, Prüfung)
+            // /demo:create, /demo:key, /demo:keycard, /demo:unlock, /demo:unlockcard, /demo:smartcard, /demo:letter zeigen einen Dialog allein mit Beispielinhalten (Screenshots, Prüfung)
             string dialog = args.FirstOrDefault(a => a.StartsWith("/demo:", StringComparison.OrdinalIgnoreCase))?.Substring(6).ToLowerInvariant();
             if (dialog != null)
             {
@@ -35,8 +35,18 @@ namespace HubeSoft.BitLockerContainer
                     Passphrase = "h7Kqa-3mRtw-PbX9e-uN4cf", RecoveryKeyId = "3F2A9C1E-7B40-4D6E-9A15-C2E8B07D4F61",
                     RecoveryKey = "111111-222222-333333-444444-555555-666666-077770-088880",
                 };
+                var card = new CreateResult
+                {
+                    Path = sample.Path, Created = sample.Created, Drive = "T:", Encrypted = true, RecoveryKeyId = sample.RecoveryKeyId,
+                    RecoveryKey = sample.RecoveryKey, Protection = ProtectionMode.SmartCardOnly,
+                    CertificateThumbprint = "0123456789ABCDEF0123456789ABCDEF01234567",
+                };
                 Form form = dialog == "key" ? new KeyResultDialog(mode, sample)
+                          : dialog == "keycard" ? new KeyResultDialog(mode, card)
                           : dialog == "unlock" ? new UnlockDialog(mode, sample.Path, null)
+                          : dialog == "unlockcard" ? new UnlockDialog(mode, sample.Path, null,
+                                ProtectorTypes.Certificate | ProtectorTypes.Password | ProtectorTypes.RecoveryKey)
+                          : dialog == "smartcard" ? new SmartCardDialog(mode, sample.Path)
                           : dialog == "letter" ? new DriveLetterDialog(mode, sample.Path, 'T')
                           : (Form)new CreateDialog(mode, null, @"D:\Demo\Tresor.vhdx");
                 Application.Run(form);

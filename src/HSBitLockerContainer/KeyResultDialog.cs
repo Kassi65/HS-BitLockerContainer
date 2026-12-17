@@ -70,7 +70,8 @@ namespace HubeSoft.BitLockerContainer
             lblKeyIdValue.Text = result.RecoveryKeyId ?? "–";
             lblCode.Text = T("Ergebnis_Code");
             txtCode.AccessibleName = T("Ergebnis_Code_Name");
-            lblCodeHint.Text = T(result.PassphraseGenerated ? "Ergebnis_CodeErzeugt" : "Ergebnis_CodeEigen");
+            lblCodeHint.Text = T(string.IsNullOrEmpty(result.Passphrase) ? "Ergebnis_KeinCode"
+                : result.PassphraseGenerated ? "Ergebnis_CodeErzeugt" : "Ergebnis_CodeEigen");
             txtCode.AccessibleDescription = lblCodeHint.Text;
             chkInclude.Text = T("Ergebnis_CodeAufnehmen");
             chkInclude.AccessibleDescription = T("Ergebnis_CodeAufnehmen_Info");
@@ -94,7 +95,8 @@ namespace HubeSoft.BitLockerContainer
             txtCode.Font = mono;
             txtKey.Text = result.RecoveryKey ?? "–";
             // Der selbst gewählte Code wird nicht noch einmal angezeigt
-            txtCode.Text = result.PassphraseGenerated ? result.Passphrase : new string('•', 12);
+            // ohne Zugangscode (nur Smartcard) bleibt das Feld leer
+            txtCode.Text = string.IsNullOrEmpty(result.Passphrase) ? "–" : result.PassphraseGenerated ? result.Passphrase : new string('•', 12);
             txtKey.Width = TextRenderer.MeasureText(new string('0', 58), mono).Width;
             txtCode.Width = TextRenderer.MeasureText(new string('W', 26), mono).Width;
             lblIntro.MaximumSize = new Size(S(760), 0);

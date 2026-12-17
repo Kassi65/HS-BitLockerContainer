@@ -340,4 +340,35 @@ Den gemerkten Buchstaben dauerhaft ändern: bei geschlossenem Container über �
   <data name="Fehler_KennwortEntfernenWindows" xml:space="preserve"><value>Der Zugangscode konnte nicht entfernt werden: {0} ({1})</value></data>
   <data name="Fehler_NichtGeoeffnet" xml:space="preserve"><value>Der Container muss dafür geöffnet (entsperrt) sein.</value></data>
   <data name="Pruefung_KeineSmartcard" xml:space="preserve"><value>Bitte ein Smartcard-Zertifikat wählen.</value></data>
+  <data name="Neu_Schutz" xml:space="preserve"><value>Schu&amp;tz:</value></data>
+  <data name="Neu_Schutz_Name" xml:space="preserve"><value>Schutz</value></data>
+  <data name="Neu_Smartcard" xml:space="preserve"><value>Smartcard-Zertifi&amp;kat:</value></data>
+  <data name="Smartcard_Zertifikat" xml:space="preserve"><value>Smartcard-&amp;Zertifikat:</value></data>
+  <data name="Smartcard_Zertifikat_Name" xml:space="preserve"><value>Smartcard-Zertifikat</value></data>
+  <data name="Smartcard_Eintrag" xml:space="preserve"><value>{0} ({1}, bis {2})</value></data>
+  <data name="Smartcard_Abgelaufen" xml:space="preserve"><value>(abgelaufen)</value></data>
+  <data name="Hinweis_Smartcard" xml:space="preserve"><value>Die Smartcard muss gesteckt sein. Windows listet auch Zertifikate von Karten, die gerade nicht stecken.</value></data>
+  <data name="Hinweis_KeineSmartcard" xml:space="preserve"><value>Kein Smartcard-Zertifikat gefunden. Smartcard einstecken (z. B. YubiKey mit PIV-Zertifikat) und dieses Fenster erneut öffnen.</value></data>
+  <data name="Hinweis_SchutzBeides" xml:space="preserve"><value>Der Container öffnet sich mit Smartcard und PIN oder mit dem Zugangscode. Er ist damit nur so sicher wie der Zugangscode.</value></data>
+  <data name="Hinweis_SchutzNurKarte" xml:space="preserve"><value>Nur die Smartcard mit PIN oder der Wiederherstellungsschlüssel öffnen den Container. Den Schlüssel gut aufbewahren: Ohne Karte ist er der einzige Zugang.</value></data>
+  <data name="Hinweis_Richtlinie" xml:space="preserve"><value>Für selbstsignierte Zertifikate setzt das Programm auf diesem PC die Windows-Richtlinie „selbstsignierte Zertifikate für BitLocker erlauben“.</value></data>
+  <data name="Smartcard_Titel" xml:space="preserve"><value>Smartcard hinzufügen</value></data>
+  <data name="Smartcard_Text" xml:space="preserve"><value>{0} lässt sich danach auch mit der gewählten Smartcard und ihrer PIN öffnen.</value></data>
+  <data name="Smartcard_CodeEntfernen" xml:space="preserve"><value>Zugangscode &amp;entfernen (nur noch Smartcard)</value></data>
+  <data name="Hinweis_CodeEntfernen" xml:space="preserve"><value>Danach öffnen nur noch Smartcard mit PIN oder der Wiederherstellungsschlüssel den Container. Solange der Zugangscode besteht, ist der Container nur so sicher wie dieser.</value></data>
+  <data name="Knopf_SmartcardHinzufuegen" xml:space="preserve"><value>Hinzu&amp;fügen</value></data>
+  <data name="Frage_CodeEntfernen" xml:space="preserve"><value>Zugangscode entfernen?
+
+Danach öffnet sich der Container nur noch mit Smartcard und PIN oder mit dem Wiederherstellungsschlüssel. Liegt der Wiederherstellungsschlüssel bereit?</value></data>
+  <data name="Entsperren_Smartcard" xml:space="preserve"><value>Smart&amp;card</value></data>
+  <data name="Entsperren_Pin_Name" xml:space="preserve"><value>Smartcard-PIN</value></data>
+  <data name="Hinweis_PinEingabe" xml:space="preserve"><value>PIN der gesteckten Smartcard; nach mehreren Fehlversuchen sperrt sich die Karte</value></data>
+  <data name="Pruefung_PinLeer" xml:space="preserve"><value>Bitte die PIN der Smartcard eingeben.</value></data>
+  <data name="Entsperren_FalschePin" xml:space="preserve"><value>Die PIN stimmt nicht. Achtung: Nach mehreren Fehlversuchen sperrt sich die Smartcard.</value></data>
+  <data name="Menu_Smartcard" xml:space="preserve"><value>&amp;Smartcard hinzufügen …</value></data>
+  <data name="Status_Smartcard" xml:space="preserve"><value>Smartcard wird zu {0} hinzugefügt …</value></data>
+  <data name="Status_SmartcardHinzugefuegt" xml:space="preserve"><value>{0} öffnet sich jetzt auch mit der Smartcard.</value></data>
+  <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} öffnet sich jetzt nur noch mit Smartcard oder Wiederherstellungsschlüssel.</value></data>
+  <data name="Status_SmartcardFehler" xml:space="preserve"><value>Die Smartcard konnte nicht hinzugefügt werden.</value></data>
+  <data name="Ergebnis_KeinCode" xml:space="preserve"><value>kein Zugangscode – geöffnet wird mit Smartcard und PIN</value></data>
 </root>

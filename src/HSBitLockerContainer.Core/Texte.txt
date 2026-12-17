@@ -1464,3 +1464,148 @@ Please choose a smart card certificate.
 Bitte ein Smartcard-Zertifikat wählen.
 Elija un certificado de tarjeta inteligente.
 Veuillez choisir un certificat de carte à puce.
+@Neu_Schutz
+Pro&tection:
+Schu&tz:
+Pr&otección:
+Protect&ion :
+@Neu_Schutz_Name
+Protection
+Schutz
+Protección
+Protection
+@Neu_Smartcard
+S&mart card:
+Smartcard-Zertifi&kat:
+Tarjeta &inteligente:
+Carte à p&uce :
+@Smartcard_Zertifikat
+Smart card &certificate:
+Smartcard-&Zertifikat:
+&Certificado de la tarjeta inteligente:
+&Certificat de la carte à puce :
+@Smartcard_Zertifikat_Name
+Smart card certificate
+Smartcard-Zertifikat
+Certificado de la tarjeta inteligente
+Certificat de la carte à puce
+@Smartcard_Eintrag
+{0} ({1}, until {2})
+{0} ({1}, bis {2})
+{0} ({1}, hasta {2})
+{0} ({1}, jusqu’au {2})
+@Smartcard_Abgelaufen
+(expired)
+(abgelaufen)
+(caducado)
+(expiré)
+@Hinweis_Smartcard
+The smart card must be inserted. Windows also lists certificates of cards that are not inserted.
+Die Smartcard muss gesteckt sein. Windows listet auch Zertifikate von Karten, die gerade nicht stecken.
+La tarjeta inteligente debe estar insertada. Windows también muestra certificados de tarjetas que no están insertadas.
+La carte à puce doit être insérée. Windows affiche aussi les certificats de cartes qui ne sont pas insérées.
+@Hinweis_KeineSmartcard
+No smart card certificate found. Insert the smart card (e.g. YubiKey with a PIV certificate) and open this window again.
+Kein Smartcard-Zertifikat gefunden. Smartcard einstecken (z. B. YubiKey mit PIV-Zertifikat) und dieses Fenster erneut öffnen.
+No se ha encontrado ningún certificado de tarjeta inteligente. Inserte la tarjeta (p. ej., YubiKey con certificado PIV) y vuelva a abrir esta ventana.
+Aucun certificat de carte à puce trouvé. Insérez la carte (p. ex. YubiKey avec certificat PIV) et rouvrez cette fenêtre.
+@Hinweis_SchutzBeides
+The container opens with the smart card and PIN or with the access code. It is only as secure as the access code.
+Der Container öffnet sich mit Smartcard und PIN oder mit dem Zugangscode. Er ist damit nur so sicher wie der Zugangscode.
+El contenedor se abre con la tarjeta inteligente y el PIN o con el código de acceso. Por tanto, solo es tan seguro como el código de acceso.
+Le conteneur s’ouvre avec la carte à puce et le code PIN ou avec le code d’accès. Il n’est donc pas plus sûr que le code d’accès.
+@Hinweis_SchutzNurKarte
+Only the smart card with PIN or the recovery key opens the container. Keep the recovery key safe: without the card it is the only way in.
+Nur die Smartcard mit PIN oder der Wiederherstellungsschlüssel öffnen den Container. Den Schlüssel gut aufbewahren: Ohne Karte ist er der einzige Zugang.
+Solo la tarjeta inteligente con PIN o la clave de recuperación abren el contenedor. Guarde bien la clave: sin la tarjeta es el único acceso.
+Seule la carte à puce avec son code PIN ou la clé de récupération ouvrent le conteneur. Conservez bien la clé : sans la carte, c’est le seul accès.
+@Hinweis_Richtlinie
+For self-signed certificates, the program sets the Windows policy “allow self-signed certificates for BitLocker” on this PC.
+Für selbstsignierte Zertifikate setzt das Programm auf diesem PC die Windows-Richtlinie „selbstsignierte Zertifikate für BitLocker erlauben“.
+Para certificados autofirmados, el programa establece en este equipo la directiva de Windows «permitir certificados autofirmados para BitLocker».
+Pour les certificats auto-signés, le programme définit sur ce PC la stratégie Windows « autoriser les certificats auto-signés pour BitLocker ».
+@Smartcard_Titel
+Add smart card
+Smartcard hinzufügen
+Añadir tarjeta inteligente
+Ajouter une carte à puce
+@Smartcard_Text
+{0} will also open with the chosen smart card and its PIN.
+{0} lässt sich danach auch mit der gewählten Smartcard und ihrer PIN öffnen.
+{0} se podrá abrir también con la tarjeta inteligente elegida y su PIN.
+{0} pourra aussi être ouvert avec la carte à puce choisie et son code PIN.
+@Smartcard_CodeEntfernen
+&Remove access code (smart card only)
+Zugangscode &entfernen (nur noch Smartcard)
+&Eliminar el código de acceso (solo tarjeta inteligente)
+&Supprimer le code d’accès (carte à puce uniquement)
+@Hinweis_CodeEntfernen
+Afterwards only the smart card with PIN or the recovery key opens the container. As long as the access code exists, the container is only as secure as the code.
+Danach öffnen nur noch Smartcard mit PIN oder der Wiederherstellungsschlüssel den Container. Solange der Zugangscode besteht, ist der Container nur so sicher wie dieser.
+Después, solo la tarjeta inteligente con PIN o la clave de recuperación abren el contenedor. Mientras exista el código de acceso, el contenedor solo es tan seguro como él.
+Ensuite, seule la carte à puce avec son code PIN ou la clé de récupération ouvrent le conteneur. Tant que le code d’accès existe, le conteneur n’est pas plus sûr que lui.
+@Knopf_SmartcardHinzufuegen
+A&dd
+Hinzu&fügen
+Aña&dir
+&Ajouter
+@Frage_CodeEntfernen
+Remove the access code?¶¶Afterwards the container opens only with the smart card and PIN or with the recovery key. Do you have the recovery key at hand?
+Zugangscode entfernen?¶¶Danach öffnet sich der Container nur noch mit Smartcard und PIN oder mit dem Wiederherstellungsschlüssel. Liegt der Wiederherstellungsschlüssel bereit?
+¿Eliminar el código de acceso?¶¶Después, el contenedor solo se abrirá con la tarjeta inteligente y el PIN o con la clave de recuperación. ¿Tiene a mano la clave de recuperación?
+Supprimer le code d’accès ?¶¶Ensuite, le conteneur ne s’ouvrira plus qu’avec la carte à puce et son code PIN ou avec la clé de récupération. Avez-vous la clé de récupération à portée de main ?
+@Entsperren_Smartcard
+&Smart card
+Smart&card
+&Tarjeta inteligente
+Carte à &puce
+@Entsperren_Pin_Name
+Smart card PIN
+Smartcard-PIN
+PIN de la tarjeta inteligente
+Code PIN de la carte à puce
+@Hinweis_PinEingabe
+PIN of the inserted smart card; after several wrong attempts the card locks itself
+PIN der gesteckten Smartcard; nach mehreren Fehlversuchen sperrt sich die Karte
+PIN de la tarjeta insertada; tras varios intentos fallidos la tarjeta se bloquea
+code PIN de la carte insérée ; après plusieurs essais erronés, la carte se bloque
+@Pruefung_PinLeer
+Please enter the PIN of the smart card.
+Bitte die PIN der Smartcard eingeben.
+Introduzca el PIN de la tarjeta inteligente.
+Veuillez saisir le code PIN de la carte à puce.
+@Entsperren_FalschePin
+The PIN is not correct. Caution: after several wrong attempts the smart card locks itself.
+Die PIN stimmt nicht. Achtung: Nach mehreren Fehlversuchen sperrt sich die Smartcard.
+El PIN no es correcto. Atención: tras varios intentos fallidos la tarjeta inteligente se bloquea.
+Le code PIN est incorrect. Attention : après plusieurs essais erronés, la carte à puce se bloque.
+@Menu_Smartcard
+Add &smart card …
+&Smartcard hinzufügen …
+Añadir &tarjeta inteligente …
+Ajouter une &carte à puce …
+@Status_Smartcard
+Adding smart card to {0} …
+Smartcard wird zu {0} hinzugefügt …
+Añadiendo tarjeta inteligente a {0} …
+Ajout de la carte à puce à {0} …
+@Status_SmartcardHinzugefuegt
+{0} now also opens with the smart card.
+{0} öffnet sich jetzt auch mit der Smartcard.
+{0} ahora también se abre con la tarjeta inteligente.
+{0} s’ouvre désormais aussi avec la carte à puce.
+@Status_SmartcardNurKarte
+{0} now opens only with the smart card or the recovery key.
+{0} öffnet sich jetzt nur noch mit Smartcard oder Wiederherstellungsschlüssel.
+{0} ahora solo se abre con la tarjeta inteligente o la clave de recuperación.
+{0} ne s’ouvre plus qu’avec la carte à puce ou la clé de récupération.
+@Status_SmartcardFehler
+The smart card could not be added.
+Die Smartcard konnte nicht hinzugefügt werden.
+No se ha podido añadir la tarjeta inteligente.
+La carte à puce n’a pas pu être ajoutée.
+@Ergebnis_KeinCode
+no access code – opens with smart card and PIN
+kein Zugangscode – geöffnet wird mit Smartcard und PIN
+sin código de acceso: se abre con tarjeta inteligente y PIN
+pas de code d’accès : ouverture avec carte à puce et code PIN

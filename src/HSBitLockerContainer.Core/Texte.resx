@@ -340,4 +340,35 @@ To change the remembered letter permanently, use “Drive letter …” while th
   <data name="Fehler_KennwortEntfernenWindows" xml:space="preserve"><value>The access code could not be removed: {0} ({1})</value></data>
   <data name="Fehler_NichtGeoeffnet" xml:space="preserve"><value>The container must be open (unlocked) for this.</value></data>
   <data name="Pruefung_KeineSmartcard" xml:space="preserve"><value>Please choose a smart card certificate.</value></data>
+  <data name="Neu_Schutz" xml:space="preserve"><value>Pro&amp;tection:</value></data>
+  <data name="Neu_Schutz_Name" xml:space="preserve"><value>Protection</value></data>
+  <data name="Neu_Smartcard" xml:space="preserve"><value>S&amp;mart card:</value></data>
+  <data name="Smartcard_Zertifikat" xml:space="preserve"><value>Smart card &amp;certificate:</value></data>
+  <data name="Smartcard_Zertifikat_Name" xml:space="preserve"><value>Smart card certificate</value></data>
+  <data name="Smartcard_Eintrag" xml:space="preserve"><value>{0} ({1}, until {2})</value></data>
+  <data name="Smartcard_Abgelaufen" xml:space="preserve"><value>(expired)</value></data>
+  <data name="Hinweis_Smartcard" xml:space="preserve"><value>The smart card must be inserted. Windows also lists certificates of cards that are not inserted.</value></data>
+  <data name="Hinweis_KeineSmartcard" xml:space="preserve"><value>No smart card certificate found. Insert the smart card (e.g. YubiKey with a PIV certificate) and open this window again.</value></data>
+  <data name="Hinweis_SchutzBeides" xml:space="preserve"><value>The container opens with the smart card and PIN or with the access code. It is only as secure as the access code.</value></data>
+  <data name="Hinweis_SchutzNurKarte" xml:space="preserve"><value>Only the smart card with PIN or the recovery key opens the container. Keep the recovery key safe: without the card it is the only way in.</value></data>
+  <data name="Hinweis_Richtlinie" xml:space="preserve"><value>For self-signed certificates, the program sets the Windows policy “allow self-signed certificates for BitLocker” on this PC.</value></data>
+  <data name="Smartcard_Titel" xml:space="preserve"><value>Add smart card</value></data>
+  <data name="Smartcard_Text" xml:space="preserve"><value>{0} will also open with the chosen smart card and its PIN.</value></data>
+  <data name="Smartcard_CodeEntfernen" xml:space="preserve"><value>&amp;Remove access code (smart card only)</value></data>
+  <data name="Hinweis_CodeEntfernen" xml:space="preserve"><value>Afterwards only the smart card with PIN or the recovery key opens the container. As long as the access code exists, the container is only as secure as the code.</value></data>
+  <data name="Knopf_SmartcardHinzufuegen" xml:space="preserve"><value>A&amp;dd</value></data>
+  <data name="Frage_CodeEntfernen" xml:space="preserve"><value>Remove the access code?
+
+Afterwards the container opens only with the smart card and PIN or with the recovery key. Do you have the recovery key at hand?</value></data>
+  <data name="Entsperren_Smartcard" xml:space="preserve"><value>&amp;Smart card</value></data>
+  <data name="Entsperren_Pin_Name" xml:space="preserve"><value>Smart card PIN</value></data>
+  <data name="Hinweis_PinEingabe" xml:space="preserve"><value>PIN of the inserted smart card; after several wrong attempts the card locks itself</value></data>
+  <data name="Pruefung_PinLeer" xml:space="preserve"><value>Please enter the PIN of the smart card.</value></data>
+  <data name="Entsperren_FalschePin" xml:space="preserve"><value>The PIN is not correct. Caution: after several wrong attempts the smart card locks itself.</value></data>
+  <data name="Menu_Smartcard" xml:space="preserve"><value>Add &amp;smart card …</value></data>
+  <data name="Status_Smartcard" xml:space="preserve"><value>Adding smart card to {0} …</value></data>
+  <data name="Status_SmartcardHinzugefuegt" xml:space="preserve"><value>{0} now also opens with the smart card.</value></data>
+  <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} now opens only with the smart card or the recovery key.</value></data>
+  <data name="Status_SmartcardFehler" xml:space="preserve"><value>The smart card could not be added.</value></data>
+  <data name="Ergebnis_KeinCode" xml:space="preserve"><value>no access code – opens with smart card and PIN</value></data>
 </root>

@@ -20,10 +20,10 @@ namespace HubeSoft.BitLockerContainer
     internal sealed class MainForm : ThemedForm
     {
         // Tastenkürzel (je Sprache eindeutig, stehen in Texte*.resx):
-        //   de: D A P X H (Menü) · N Z E (Liste) · B L F/C (Aktionsleiste)
-        //   en: F A G T H · N X R · L D O/C/E
-        //   es: A R I H Y · N X Q · L M B/C/E
-        //   fr: F A G O D · N X R · T L V/M/E
+        //   de: D A P X H (Menü) · N Z E (Liste) · B L F/C (Aktionsleiste); Extras: A S L P
+        //   en: F A G T H · N X R · L D O/C/E; Tools: R S L F
+        //   es: A R I H Y · N X Q · L M B/C/E; Herramientas: A T L R
+        //   fr: F A G O D · N X R · T L V/M/E; Outils: A C D J
         // Alle sichtbaren Texte setzt ApplyTexts() – nur so wirkt ein Sprachwechsel sofort.
 
         /// <summary>Ein Container in der Liste.</summary>
@@ -48,6 +48,7 @@ namespace HubeSoft.BitLockerContainer
         private readonly ToolStripMenuItem mnuExit = new ToolStripMenuItem();
         private readonly ToolStripMenuItem mnuTools = new ToolStripMenuItem();
         private readonly ToolStripMenuItem mnuRefresh = new ToolStripMenuItem { ShortcutKeys = Keys.F5 };
+        private readonly ToolStripMenuItem mnuSmartCard = new ToolStripMenuItem();
         private readonly ToolStripMenuItem mnuLastLog = new ToolStripMenuItem();
         private readonly ToolStripMenuItem mnuLogs = new ToolStripMenuItem();
         private readonly ToolStripMenuItem mnuHelp = new ToolStripMenuItem();
@@ -124,6 +125,7 @@ namespace HubeSoft.BitLockerContainer
             mnuLanguage.Text = T("Menu_Sprache");
             mnuTools.Text = T("Menu_Extras");
             mnuRefresh.Text = T("Menu_Aktualisieren");
+            mnuSmartCard.Text = T("Menu_Smartcard");
             mnuLastLog.Text = T("Menu_LetztesProtokoll");
             mnuLogs.Text = T("Menu_Protokolle");
             mnuHelp.Text = T("Menu_Hilfe");
@@ -177,7 +179,7 @@ namespace HubeSoft.BitLockerContainer
             if (appIcon != null) Icon = appIcon;
 
             mnuFile.DropDownItems.AddRange(new ToolStripItem[] { mnuNew, mnuAdd, new ToolStripSeparator(), mnuExit });
-            mnuTools.DropDownItems.AddRange(new ToolStripItem[] { mnuRefresh, new ToolStripSeparator(), mnuLastLog, mnuLogs });
+            mnuTools.DropDownItems.AddRange(new ToolStripItem[] { mnuRefresh, mnuSmartCard, new ToolStripSeparator(), mnuLastLog, mnuLogs });
             mnuHelp.DropDownItems.AddRange(new ToolStripItem[] { mnuReadme, mnuWebsite, new ToolStripSeparator(), mnuAbout });
             mnuTheme = CreateThemeMenu();
             mnuLanguage = CreateLanguageMenu();
@@ -383,6 +385,7 @@ namespace HubeSoft.BitLockerContainer
             mnuExit.Click += (s, e) => Close();
             mnuRefresh.Click += async (s, e) => await RefreshAllAsync();
             mnuLastLog.Click += (s, e) => OpenLastLog();
+            mnuSmartCard.Click += async (s, e) => await AddSmartCardAsync();
             mnuLogs.Click += (s, e) => OpenPath(AppInfo.LogFolder, createFolder: true);
             mnuReadme.Click += (s, e) => OpenPath(AppInfo.ReadmeUrl);
             mnuWebsite.Click += (s, e) => OpenPath(AppInfo.Website);
@@ -542,6 +545,7 @@ namespace HubeSoft.BitLockerContainer
             btnNew.Enabled = mnuNew.Enabled = !busy;
             btnAdd.Enabled = mnuAdd.Enabled = !busy;
             mnuRefresh.Enabled = !busy;
+            mnuSmartCard.Enabled = !busy && e != null && !e.Checking && e.Status?.State == ContainerState.Geoeffnet && !Program.Demo;
             mnuLanguage.Enabled = !busy;
             btnDrive.Enabled = !busy && e?.Status?.State == ContainerState.Geoeffnet && e.Status.Drive != null;
             // Buchstabe nur bei geschlossenem Container ändern (ein geöffneter behält seinen bis zum Schließen)
@@ -687,11 +691,12 @@ namespace HubeSoft.BitLockerContainer
                 if (state.Locked)
                 {
                     string message = null;
+                    UnlockMethod? last = null;
                     while (true)
                     {
                         string secret;
-                        bool isKey;
-                        using (var dlg = new UnlockDialog(ThemeMode, e.Path, message))
+                        UnlockMethod how;
+                        using (var dlg = new UnlockDialog(ThemeMode, e.Path, message, state.Protectors, last))
                         {
                             if (dlg.ShowDialog(this) != DialogResult.OK)
                             {
@@ -700,11 +705,20 @@ namespace HubeSoft.BitLockerContainer
                                 break;
                             }
                             secret = dlg.Secret;
-                            isKey = dlg.IsRecoveryKey;
+                            how = dlg.Method;
                         }
-                        bool ok = await Task.Run(() => ContainerService.Unlock(state, secret, isKey, log));
-                        if (ok) break;
-                        message = T(isKey ? "Entsperren_FalscherSchluessel" : "Entsperren_FalscherCode");
+                        last = how;
+                        OpenState st = state;
+                        try
+                        {
+                            if (await Task.Run(() => ContainerService.Unlock(st, secret, how, log))) break;
+                            message = T(how == UnlockMethod.RecoveryKey ? "Entsperren_FalscherSchluessel"
+                                      : how == UnlockMethod.SmartCard ? "Entsperren_FalschePin" : "Entsperren_FalscherCode");
+                        }
+                        catch (ContainerException ex) when (ex.Key == "Fehler_KeineSmartcard")
+                        {
+                            message = ex.Message;   // Karte nicht gesteckt: erneut fragen
+                        }
                     }
                 }
                 if (state != null) drive = await Task.Run(() => ContainerService.Finish(state, log, wanted));
@@ -731,6 +745,37 @@ namespace HubeSoft.BitLockerContainer
                 ShowError(F("Fehler_Oeffnen", error.Message), logFile);
             }
             else SetStatus(lblStatus, () => T("Status_OeffnenAbgebrochen"), announce: true);
+        }
+
+        /// <summary>Smartcard-Schutz zu einem geöffneten Container hinzufügen, auf Wunsch den Zugangscode entfernen.</summary>
+        private async Task AddSmartCardAsync()
+        {
+            Entry e = Selected;
+            if (busy || e == null || e.Status?.State != ContainerState.Geoeffnet) return;
+            string thumbprint;
+            bool remove;
+            using (var dlg = new SmartCardDialog(ThemeMode, e.Path))
+            {
+                if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                thumbprint = dlg.Thumbprint;
+                remove = dlg.RemovePassword;
+            }
+            var log = new OperationLog(Operation.Schuetzen, e.Path);
+            SetBusy(true);
+            SetStatus(lblStatus, () => F("Status_Smartcard", Path.GetFileName(e.Path)), announce: true);
+            Exception error = null;
+            try { await Task.Run(() => ContainerService.AddSmartCard(e.Path, thumbprint, remove, log)); }
+            catch (Exception ex) { error = ex; }
+            finally { SetBusy(false); }
+            string logFile = ContainerLog.Write(log);
+            string name = Path.GetFileName(e.Path);
+            if (error == null)
+                SetStatus(lblStatus, () => F(remove ? "Status_SmartcardNurKarte" : "Status_SmartcardHinzugefuegt", name), announce: true);
+            else
+            {
+                SetStatus(lblStatus, () => T("Status_SmartcardFehler"), announce: true);
+                ShowError(error.Message, logFile);
+            }
         }
 
         /// <summary>

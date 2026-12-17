@@ -7,11 +7,11 @@ using static HubeSoft.BitLockerContainer.Texte;
 
 namespace HubeSoft.BitLockerContainer
 {
-    /// <summary>Fragt Zugangscode oder Wiederherstellungsschlüssel zum Entsperren ab.</summary>
+    /// <summary>Fragt Zugangscode, Smartcard-PIN oder Wiederherstellungsschlüssel zum Entsperren ab.</summary>
     internal sealed class UnlockDialog : ThemedForm
     {
         // Tastenkürzel (je Sprache eindeutig):
-        //   de: Z W E A H S · en: A R I H E U · es: C R E M L D · fr: C R S H N D
+        //   de: Z W C E A H S · en: A R S I H E U · es: C R T E M L D · fr: C R P S H N D
 
         private readonly string containerPath;
         private readonly string message;
@@ -20,6 +20,7 @@ namespace HubeSoft.BitLockerContainer
         private readonly Label lblWith = new Label { UseMnemonic = false };
         private readonly RadioButton rbCode = new RadioButton { AutoSize = true, Checked = true };
         private readonly RadioButton rbKey = new RadioButton { AutoSize = true };
+        private readonly RadioButton rbCard = new RadioButton { AutoSize = true };
         private readonly Label lblInput = new Label();
         private readonly TextBox txtInput = new TextBox { BorderStyle = BorderStyle.FixedSingle, UseSystemPasswordChar = true, MaxLength = Passwords.MaxLength };
         private readonly CheckBox chkShow = new CheckBox { AutoSize = true };
@@ -27,14 +28,26 @@ namespace HubeSoft.BitLockerContainer
         private readonly Button btnCancel = new Button { DialogResult = DialogResult.Cancel };
         private readonly Button btnUnlock = new Button();
 
-        public UnlockDialog(ThemeMode mode, string containerPath, string message)
+        /// <param name="protectors">Womit der Container sich entsperren lässt; nur diese Wege werden angeboten.</param>
+        /// <param name="preferred">Zuletzt genutzter Weg (z. B. nach falscher Eingabe).</param>
+        public UnlockDialog(ThemeMode mode, string containerPath, string message, ProtectorTypes protectors = ProtectorTypes.None,
+            UnlockMethod? preferred = null)
         {
             this.containerPath = containerPath;
             this.message = message;
             InitThemeMode(mode);
             BuildUi();
+            // ohne Angaben (älterer Aufruf): Zugangscode und Wiederherstellungsschlüssel anbieten
+            bool hasCode = protectors == ProtectorTypes.None || protectors.HasFlag(ProtectorTypes.Password);
+            bool hasCard = protectors.HasFlag(ProtectorTypes.Certificate);
+            rbCode.Visible = hasCode;
+            rbCard.Visible = hasCard;
+            // Vorauswahl: zuletzt genutzter Weg, sonst Smartcard vor Zugangscode vor Wiederherstellungsschlüssel
+            UnlockMethod first = preferred ?? (hasCard ? UnlockMethod.SmartCard : hasCode ? UnlockMethod.Code : UnlockMethod.RecoveryKey);
+            (first == UnlockMethod.SmartCard && hasCard ? rbCard : first == UnlockMethod.Code && hasCode ? rbCode : rbKey).Checked = true;
             ApplyTexts();
             rbKey.CheckedChanged += (s, e) => { ApplyTexts(); txtInput.Focus(); };
+            rbCard.CheckedChanged += (s, e) => { ApplyTexts(); txtInput.Focus(); };
             chkShow.CheckedChanged += (s, e) => txtInput.UseSystemPasswordChar = !chkShow.Checked;
             btnUnlock.Click += (s, e) => Confirm();
         }
@@ -43,6 +56,8 @@ namespace HubeSoft.BitLockerContainer
         public string Secret { get; private set; }
 
         public bool IsRecoveryKey => rbKey.Checked;
+
+        public UnlockMethod Method => rbKey.Checked ? UnlockMethod.RecoveryKey : rbCard.Checked ? UnlockMethod.SmartCard : UnlockMethod.Code;
 
         protected override void ApplyTexts()
         {
@@ -54,9 +69,10 @@ namespace HubeSoft.BitLockerContainer
             lblWith.Text = T("Entsperren_Mit");
             rbCode.Text = T("Entsperren_Code");
             rbKey.Text = T("Entsperren_Schluessel");
+            rbCard.Text = T("Entsperren_Smartcard");
             lblInput.Text = T("Entsperren_Eingabe");
-            txtInput.AccessibleName = T(rbKey.Checked ? "Entsperren_Schluessel_Name" : "Entsperren_Code_Name");
-            lblHint.Text = T(rbKey.Checked ? "Hinweis_Schluesselformat" : "Hinweis_CodeEingabe");
+            txtInput.AccessibleName = T(rbKey.Checked ? "Entsperren_Schluessel_Name" : rbCard.Checked ? "Entsperren_Pin_Name" : "Entsperren_Code_Name");
+            lblHint.Text = T(rbKey.Checked ? "Hinweis_Schluesselformat" : rbCard.Checked ? "Hinweis_PinEingabe" : "Hinweis_CodeEingabe");
             txtInput.AccessibleDescription = lblHint.Text;
             chkShow.Text = T("Code_AnzeigenKurz");
             btnCancel.Text = T("Knopf_AbbrechenDialog");
@@ -84,7 +100,7 @@ namespace HubeSoft.BitLockerContainer
             txtInput.Width = S(460);
 
             CardTable card = NewSettingsCard(
-                SettingsRow(3, lblWith, rbCode, rbKey),
+                SettingsRow(4, lblWith, rbCard, rbCode, rbKey),
                 SettingsRow(2, lblInput, txtInput, chkShow),
                 SettingsRow(1, new Label(), lblHint));
             card.Margin = new Padding(0, S(12), 0, S(14));
@@ -146,7 +162,7 @@ namespace HubeSoft.BitLockerContainer
             {
                 if (string.IsNullOrEmpty(input))
                 {
-                    MessageBox.Show(this, T("Pruefung_CodeLeerEingabe"), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(this, T(rbCard.Checked ? "Pruefung_PinLeer" : "Pruefung_CodeLeerEingabe"), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtInput.Focus();
                     return;
                 }

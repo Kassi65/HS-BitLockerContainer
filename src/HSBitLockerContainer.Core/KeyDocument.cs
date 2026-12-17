@@ -17,6 +17,8 @@ namespace HubeSoft.BitLockerContainer
             Line(sb, T("Schluessel_Container"), r.Path);
             Line(sb, T("Schluessel_Erstellt"), r.Created.ToString("G", Sprache.Kultur));
             Line(sb, T("Schluessel_Kennung"), r.RecoveryKeyId ?? "–");
+            if (r.Protection != ProtectionMode.Code) Line(sb, T("Log_Schutz"), T(ContainerOptions.ProtectionKey(r.Protection)));
+            if (!string.IsNullOrEmpty(r.CertificateThumbprint)) Line(sb, T("Log_Zertifikat"), r.CertificateThumbprint);
             sb.Append("\r\n").Append(T("Schluessel_Schluessel")).Append(":\r\n    ").Append(r.RecoveryKey ?? "–").Append("\r\n");
             if (includePassphrase && !string.IsNullOrEmpty(r.Passphrase))
                 sb.Append("\r\n").Append(T("Schluessel_Code")).Append(":\r\n    ").Append(r.Passphrase).Append("\r\n");

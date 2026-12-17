@@ -340,4 +340,35 @@ Para cambiar la letra recordada de forma permanente, use «Letra de unidad …»
   <data name="Fehler_KennwortEntfernenWindows" xml:space="preserve"><value>No se ha podido eliminar el código de acceso: {0} ({1})</value></data>
   <data name="Fehler_NichtGeoeffnet" xml:space="preserve"><value>Para ello, el contenedor debe estar abierto (desbloqueado).</value></data>
   <data name="Pruefung_KeineSmartcard" xml:space="preserve"><value>Elija un certificado de tarjeta inteligente.</value></data>
+  <data name="Neu_Schutz" xml:space="preserve"><value>Pr&amp;otección:</value></data>
+  <data name="Neu_Schutz_Name" xml:space="preserve"><value>Protección</value></data>
+  <data name="Neu_Smartcard" xml:space="preserve"><value>Tarjeta &amp;inteligente:</value></data>
+  <data name="Smartcard_Zertifikat" xml:space="preserve"><value>&amp;Certificado de la tarjeta inteligente:</value></data>
+  <data name="Smartcard_Zertifikat_Name" xml:space="preserve"><value>Certificado de la tarjeta inteligente</value></data>
+  <data name="Smartcard_Eintrag" xml:space="preserve"><value>{0} ({1}, hasta {2})</value></data>
+  <data name="Smartcard_Abgelaufen" xml:space="preserve"><value>(caducado)</value></data>
+  <data name="Hinweis_Smartcard" xml:space="preserve"><value>La tarjeta inteligente debe estar insertada. Windows también muestra certificados de tarjetas que no están insertadas.</value></data>
+  <data name="Hinweis_KeineSmartcard" xml:space="preserve"><value>No se ha encontrado ningún certificado de tarjeta inteligente. Inserte la tarjeta (p. ej., YubiKey con certificado PIV) y vuelva a abrir esta ventana.</value></data>
+  <data name="Hinweis_SchutzBeides" xml:space="preserve"><value>El contenedor se abre con la tarjeta inteligente y el PIN o con el código de acceso. Por tanto, solo es tan seguro como el código de acceso.</value></data>
+  <data name="Hinweis_SchutzNurKarte" xml:space="preserve"><value>Solo la tarjeta inteligente con PIN o la clave de recuperación abren el contenedor. Guarde bien la clave: sin la tarjeta es el único acceso.</value></data>
+  <data name="Hinweis_Richtlinie" xml:space="preserve"><value>Para certificados autofirmados, el programa establece en este equipo la directiva de Windows «permitir certificados autofirmados para BitLocker».</value></data>
+  <data name="Smartcard_Titel" xml:space="preserve"><value>Añadir tarjeta inteligente</value></data>
+  <data name="Smartcard_Text" xml:space="preserve"><value>{0} se podrá abrir también con la tarjeta inteligente elegida y su PIN.</value></data>
+  <data name="Smartcard_CodeEntfernen" xml:space="preserve"><value>&amp;Eliminar el código de acceso (solo tarjeta inteligente)</value></data>
+  <data name="Hinweis_CodeEntfernen" xml:space="preserve"><value>Después, solo la tarjeta inteligente con PIN o la clave de recuperación abren el contenedor. Mientras exista el código de acceso, el contenedor solo es tan seguro como él.</value></data>
+  <data name="Knopf_SmartcardHinzufuegen" xml:space="preserve"><value>Aña&amp;dir</value></data>
+  <data name="Frage_CodeEntfernen" xml:space="preserve"><value>¿Eliminar el código de acceso?
+
+Después, el contenedor solo se abrirá con la tarjeta inteligente y el PIN o con la clave de recuperación. ¿Tiene a mano la clave de recuperación?</value></data>
+  <data name="Entsperren_Smartcard" xml:space="preserve"><value>&amp;Tarjeta inteligente</value></data>
+  <data name="Entsperren_Pin_Name" xml:space="preserve"><value>PIN de la tarjeta inteligente</value></data>
+  <data name="Hinweis_PinEingabe" xml:space="preserve"><value>PIN de la tarjeta insertada; tras varios intentos fallidos la tarjeta se bloquea</value></data>
+  <data name="Pruefung_PinLeer" xml:space="preserve"><value>Introduzca el PIN de la tarjeta inteligente.</value></data>
+  <data name="Entsperren_FalschePin" xml:space="preserve"><value>El PIN no es correcto. Atención: tras varios intentos fallidos la tarjeta inteligente se bloquea.</value></data>
+  <data name="Menu_Smartcard" xml:space="preserve"><value>Añadir &amp;tarjeta inteligente …</value></data>
+  <data name="Status_Smartcard" xml:space="preserve"><value>Añadiendo tarjeta inteligente a {0} …</value></data>
+  <data name="Status_SmartcardHinzugefuegt" xml:space="preserve"><value>{0} ahora también se abre con la tarjeta inteligente.</value></data>
+  <data name="Status_SmartcardNurKarte" xml:space="preserve"><value>{0} ahora solo se abre con la tarjeta inteligente o la clave de recuperación.</value></data>
+  <data name="Status_SmartcardFehler" xml:space="preserve"><value>No se ha podido añadir la tarjeta inteligente.</value></data>
+  <data name="Ergebnis_KeinCode" xml:space="preserve"><value>sin código de acceso: se abre con tarjeta inteligente y PIN</value></data>
 </root>
