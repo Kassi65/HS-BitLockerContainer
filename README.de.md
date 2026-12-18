@@ -180,17 +180,6 @@ dotnet build src\HSBitLockerContainer.Core
 .\tools\Test-Integration.ps1      # Als Administrator: legt Test-Container an, öffnet und schließt sie
 ```
 
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-- Committers and reviewers: [Kassi65](https://github.com/Kassi65)
-- Approvers: [Kassi65](https://github.com/Kassi65)
-
-Programmdateien und Setup werden von GitHub Actions aus diesem Repository gebaut ([release.yml](.github/workflows/release.yml)) und über SignPath signiert; jede Signierung wird von Hand freigegeben.
-
-Datenschutz: Das Programm überträgt keine Daten an andere Systeme im Netzwerk, außer der Benutzer oder die Person, die es installiert oder bedient, verlangt das ausdrücklich. (Original: „This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.“)
-
 ## Lizenz
 
 HS-BitLockerContainer ist kostenlos und steht unter der [MIT-Lizenz](LICENSE.txt) – © 2026 [HubeSoft](https://hubesoft.de).
